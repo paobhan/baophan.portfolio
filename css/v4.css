@@ -114,5 +114,15 @@ button.contact{text-align:left;width:100%;cursor:pointer}
 .props.fixed{position:fixed;inset:0;z-index:1}
 .stage{position:relative;z-index:3;overflow:visible}
 .lightstring{z-index:2}
-/* index tabs sit on the left page, away from the top-bar buttons */
-.tabs{left:calc(var(--pw) * -0.5 + 26px)}
+/* index tabs on the right page; the book sits low enough to clear the top-bar buttons */
+.tabs{left:calc(var(--pw) * .5 + 26px)}
+.stage{padding-top:190px}
+:root{--pw:min(440px, 44vw, calc((100vh - 285px) / 1.42))}
+@media (max-width:820px){ :root{--pw:min(92vw, 440px)} }
+.stage{justify-content:flex-start}
+@media (max-width:820px){ .stage{justify-content:center} }
+.topbar{padding-top:58px}
+.book-wrap{margin-top:24px}
+@media (max-width:820px){ .topbar{padding-top:70px} .book-wrap{margin-top:0} }
+:root{--pw:min(440px, 44vw, calc((100vh - 315px) / 1.42))}
+@media (max-width:820px){ :root{--pw:min(92vw, 440px)} }
