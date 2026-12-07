@@ -21,9 +21,9 @@
       `<div class="tags">${d.tags.map((x) => `<span>${x}</span>`).join("")}</div></div>` +
       `<div class="price-tag"><b>${t(d.price)}</b><span>${t(d.unit).toUpperCase()}</span></div>`;
     grid.innerHTML = d.videos.map((v, i) => {
-      const th = K.ytThumb(v), has = v.yt || v.drive, r = ((i * 37) % 5) - 2;
+      const th = K.ytThumb(v), has = K.playable(v), r = ((i * 37) % 5) - 2;
       return `<article class="card" style="--r:${r}deg">` +
-        `<div class="thumb ${v.vertical ? "v" : ""}" data-i="${i}" style="${th ? `background-image:url('${th}')` : ""}">` +
+        `<div class="thumb ${v.vertical || /^(4\/5|1\/1|3\/4)$/.test(v.ar || "") ? "v" : ""}" data-i="${i}" style="${th ? `background-image:url('${th}')` : ""}">` +
         (has ? play : `<div class="soon">🎄<br>${u("soon")}</div>`) + `</div>` +
         `<h3>${t(v.title)}</h3><div class="who">${v.client} · ${v.year}</div>` +
         `<div class="acts"><button class="btn red" data-i="${i}" ${has ? "" : "disabled"}>${u("watch")}</button>` +
@@ -40,8 +40,7 @@
     if (b && !b.disabled) { const v = d.videos[+b.dataset.b]; open(v.breakdown, false, `Breakdown · ${t(v.title)}`); return; }
     if (w && !w.disabled) {
       const v = d.videos[+w.dataset.i];
-      if (v.yt) open(v.yt, v.vertical, t(v.title));
-      else if (v.drive) window.open(v.drive, "_blank", "noopener");
+      open(v, w.closest(".card")?.querySelector(".thumb"));
     }
   });
   I.onChange(build);

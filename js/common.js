@@ -94,11 +94,15 @@
   }
 
   function ytThumb(v) {
+    if (!v) return "";
     if (v.thumb) return v.thumb;
+    if (v.gd) return `https://drive.google.com/thumbnail?id=${v.gd}&sz=w800`;
     return v.yt ? `https://i.ytimg.com/vi/${v.yt}/hqdefault.jpg` : "";
   }
+  const playable = (v) => !!(v && (v.yt || v.gd || v.drive));
+  const ratio = (v) => (v && (v.vertical ? "9/16" : v.ar)) || "16/9";
 
-  // shared YouTube modal player
+  // shared modal player — YouTube or Google Drive; opens with a zoom from `fromEl` if given
   function player() {
     let modal = document.getElementById("modal");
     if (!modal) {
@@ -112,16 +116,33 @@
     modal.querySelector(".close").onclick = close;
     modal.onclick = (e) => { if (e.target === modal) close(); };
     addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
-    return (ytId, vertical, label) => {
+    // open(videoObject, fromEl)  or legacy open(ytId, vertical, label)
+    return (v, a, b) => {
+      let vid, fromEl = null, label;
+      if (typeof v === "string") { vid = { yt: v, vertical: a }; label = b; }
+      else { vid = v; fromEl = a && a.getBoundingClientRect ? a : null; label = (window.I18N ? I18N.t(v.title) : v.title); }
+      if (!vid.yt && !vid.gd) { if (vid.drive) window.open(vid.drive, "_blank", "noopener"); return; }
       box.querySelector("iframe")?.remove();
-      box.classList.toggle("v", !!vertical);
+      const r = ratio(vid), [rw, rh] = r.split("/").map(Number);
+      box.classList.toggle("v", rw < rh);
+      box.style.setProperty("--ar", r);
       const f = document.createElement("iframe");
-      f.src = `https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0`;
+      f.src = vid.yt ? `https://www.youtube.com/embed/${vid.yt}?autoplay=1&rel=0` : `https://drive.google.com/file/d/${vid.gd}/preview`;
       f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
       f.allowFullscreen = true;
       box.prepend(f); lbl.textContent = label || ""; modal.classList.add("on");
+      if (fromEl) {
+        const s = fromEl.getBoundingClientRect(), e = box.getBoundingClientRect();
+        box.style.transition = "none"; modal.style.transition = "none"; modal.style.backgroundColor = "rgba(10,5,3,0)";
+        box.style.transformOrigin = "0 0";
+        box.style.transform = `translate(${s.left - e.left}px,${s.top - e.top}px) scale(${s.width / e.width},${s.height / e.height})`;
+        box.offsetWidth;
+        box.style.transition = "transform .5s cubic-bezier(.2,.8,.2,1)";
+        modal.style.transition = "background-color .45s";
+        box.style.transform = ""; modal.style.backgroundColor = "";
+      }
     };
   }
 
-  window.KIT = { ICONS, WREATH, contactsHTML, lights, snow, ytThumb, player };
+  window.KIT = { ICONS, WREATH, contactsHTML, lights, snow, ytThumb, playable, player };
 })();

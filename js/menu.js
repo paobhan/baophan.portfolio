@@ -113,7 +113,7 @@
     tabs.querySelectorAll("button").forEach((b) => b.classList.toggle("on", +b.dataset.go === cur));
     if (cur > 0) wrap.style.transform = "rotateX(3deg)";
   }
-  function go(n) { cur = Math.max(0, Math.min(leaves.length, n)); render(); }
+  function go(n) { cur = Math.max(0, Math.min(leaves.length, n)); hideNote(true); render(); }
 
   book.addEventListener("click", (e) => {
     if (e.target.closest("a,button,summary,details,iframe")) return;
@@ -138,7 +138,75 @@
     wrap.style.transform = `rotateX(${(14 - y * 6).toFixed(2)}deg) rotateY(${(x * 18).toFixed(2)}deg)`;
   });
 
+  /* ---------- hover note: chef's pick video slides out beside the page ---------- */
+  const openVideo = K.player();
+  const note = document.createElement("aside");
+  note.className = "chefnote"; note.setAttribute("aria-hidden", "true");
+  document.body.appendChild(note);
+  const canHover = matchMedia("(hover: hover) and (pointer: fine)");
+  let noteDish = null, hideT = 0;
+  const playSvg = `<svg width="22" height="22" viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z" fill="#f4e7c9"/></svg>`;
+
+  function fillNote(d) {
+    const v = d.videos[d.best || 0] || d.videos[0], th = K.ytThumb(v), ok = K.playable(v);
+    const r = (v.vertical ? "9/16" : v.ar) || "16/9", [rw, rh] = r.split("/").map(Number);
+    note.innerHTML =
+      `<i class="tape"></i><div class="nk">★ ${u("chefPick")}</div>` +
+      `<button class="nshot ${rw < rh ? "tall" : ""}" ${ok ? "" : "disabled"} style="${th ? `background-image:url('${th}')` : ""}" aria-label="${u("playNow")}">` +
+      (ok ? `<span class="nplay">${playSvg}</span>` : `<span class="nsoon">🎄<br>${u("soon")}</span>`) + `</button>` +
+      `<div class="nt">${t(v.title)}</div><div class="nw">${v.client} · ${v.year}</div>` +
+      `<a class="nmore" href="dish.html?d=${d.id}">${u("seeAll")} (${d.videos.length}) →</a>`;
+    note._v = v;
+  }
+  function placeNote(row) {
+    const face = row.closest(".face"), fr = face.getBoundingClientRect(), rr = row.getBoundingClientRect();
+    const W = note.offsetWidth, H = note.offsetHeight, gap = 16;
+    const right = (rr.left + rr.width / 2) > (wrap.getBoundingClientRect().left + wrap.getBoundingClientRect().width / 2) || cur === 1;
+    let x = right ? fr.right + gap : fr.left - W - gap;
+    if (x < 8 || x + W > innerWidth - 8) return false;
+    const y = Math.max(70, Math.min(innerHeight - H - 12, rr.top + rr.height / 2 - H / 2));
+    note.style.left = x + "px"; note.style.top = y + "px";
+    note.classList.toggle("left", !right);
+    return true;
+  }
+  function showNote(row) {
+    clearTimeout(hideT);
+    const d = S.dishes.find((x) => row.getAttribute("href") === `dish.html?d=${x.id}`);
+    if (!d) return;
+    if (noteDish === d && note.classList.contains("on")) return;
+    const swap = note.classList.contains("on");
+    noteDish = d; fillNote(d);
+    if (!placeNote(row)) { hideNote(true); return; }
+    window.DECOR && DECOR.shade && DECOR.shade();
+    if (swap) { note.classList.remove("pop"); note.offsetWidth; note.classList.add("pop"); }
+    note.classList.add("on");
+  }
+  function hideNote(now) {
+    clearTimeout(hideT);
+    const h = () => { note.classList.remove("on", "pop"); noteDish = null; };
+    if (now === true) h(); else hideT = setTimeout(h, 260);
+  }
+  book.addEventListener("mouseover", (e) => {
+    if (!canHover.matches) return;
+    const row = e.target.closest(".dish");
+    if (row && book.contains(row)) showNote(row);
+  });
+  book.addEventListener("mouseout", (e) => {
+    const row = e.target.closest(".dish");
+    if (row && !row.contains(e.relatedTarget) && !note.contains(e.relatedTarget)) hideNote();
+  });
+  note.addEventListener("mouseenter", () => clearTimeout(hideT));
+  note.addEventListener("mouseleave", () => hideNote());
+  note.addEventListener("click", (e) => {
+    const b = e.target.closest(".nshot");
+    if (!b || b.disabled || !note._v) return;
+    openVideo(note._v, b);
+    hideNote(true);
+  });
+  addEventListener("resize", () => hideNote(true));
+
   I.onChange(() => {
+    hideNote(true);
     book.classList.add("no-anim");
     build();
     requestAnimationFrame(() => requestAnimationFrame(() => book.classList.remove("no-anim")));
