@@ -4,6 +4,9 @@ A retro Christmas "menu" portfolio: a 3D menu book on the home page, one page pe
 
 - `index.html` — the 3D menu book (stacked pages on mobile)
 - `dish.html?d=<id>` — samples for one dish, with Watch / Breakdown buttons
+- `library.html` — favourite pieces hung on strings (edit `library` in `js/data.js`)
+- Language: EN / VI toggle in the top bar; text in `js/data.js` can be `{ en: "…", vi: "…" }`, UI strings live in `js/i18n.js`
+- Tool logos: drop official logo files into `assets/logos/` and set `logo:` on the tool tiles in `js/data.js`
 - `js/data.js` — **all content**: prices, dishes, videos, breakdowns, reviews, contacts. Edit this file only.
 - `css/style.css`, `js/common.js`, `js/menu.js`, `js/dish.js` — look & behaviour
 

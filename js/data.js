@@ -1,6 +1,9 @@
 /* =========================================================
-   BAO'S MOTION KITCHEN — all site content lives here.
+   BAO PHAN'S MOTION KITCHEN — all site content lives here.
    Edit this file to change prices, dishes, videos and contacts.
+
+   Text can be a plain string (same in both languages)
+   or { en: "...", vi: "..." } for English / Vietnamese.
 
    Video fields:
      yt        : YouTube video id (the part after watch?v= or /shorts/)
@@ -13,71 +16,79 @@
 
 window.SITE = {
   name: "Bao Phan",
-  kitchen: "Bao's Motion Kitchen",
-  tagline: "Video editing & 2D animation, served fresh",
+  kitchen: "Bao Phan's Motion Kitchen",
+  tagline: { en: "Video editing & 2D animation", vi: "Dựng video & hoạt hình 2D" },
   established: "Est. 2019",
-  location: "Ho Chi Minh City, Vietnam (GMT+7)",
-  languages: "English · Vietnamese",
-  availability: "Now taking orders for January 2027",
-  turnaround: "Most orders served in 24–72 hours",
+  location: { en: "Ho Chi Minh City, Vietnam (GMT+7)", vi: "TP. Hồ Chí Minh, Việt Nam (GMT+7)" },
+  languages: { en: "English · Vietnamese", vi: "Tiếng Anh · Tiếng Việt" },
+  availability: { en: "Now taking orders", vi: "Đang nhận đơn" },
+  turnaround: { en: "Most orders served in 24–72 hours", vi: "Phần lớn đơn giao trong 24–72 giờ" },
 
+  /* First tile = experience. The others = tools.
+     logo: put the official logo file (from the brand's press kit) in assets/logos/
+     and write its path here, e.g. "assets/logos/after-effects.svg".
+     Without a logo file the tile shows the tool name. */
   stats: [
-    { value: "7+", label: "years in the kitchen" },
-    { value: "49", label: "jobs done on Upwork" },
-    { value: "90%", label: "Job Success Score" },
-    { value: "1000+", label: "videos edited" }
+    { value: "7+", label: { en: "years in the kitchen", vi: "năm kinh nghiệm" } },
+    { tool: "After Effects", logo: null, color: "#2b1b4a" },
+    { tool: "Photoshop", logo: null, color: "#0f2b4a" },
+    { tool: "Blender", logo: null, color: "#4a2a10" }
   ],
 
-  tools: ["After Effects", "Duik Angela", "Premiere Pro", "Photoshop", "Illustrator", "Blender (basic)"],
+  tools: ["Premiere Pro", "Illustrator", "Spine 2D", "Unity Engine"],
 
-  chefNote:
-    "Hi, I'm Bao — a motion designer and animator who has spent the last 7 years cooking videos for " +
-    "YouTube channels, mobile game studios and brands around the world. I rig and animate characters " +
-    "with Duik in After Effects, build punchy motion graphics, and cut fast-paced edits made to keep " +
-    "viewers watching. Pick a dish below, and I'll serve it the way you like it.",
+  chefNote: {
+    en: "Hi, I'm Bao Phan — a motion designer and animator who has spent the last 7 years cooking videos for " +
+        "YouTube channels, mobile game studios and brands around the world. I rig and animate characters " +
+        "with Spine 2D and Duik Angela (After Effects), build punchy motion graphics, and cut fast-paced edits " +
+        "made to keep viewers watching.",
+    vi: "Chào bạn, mình là Bao Phan — motion designer và animator với 7 năm \"nấu\" video cho các kênh YouTube, " +
+        "studio game mobile và thương hiệu khắp thế giới. Mình rig và animate nhân vật bằng Spine 2D và " +
+        "Duik Angela (After Effects), làm motion graphic bắt mắt và dựng video nhịp nhanh giữ chân người xem."
+  },
 
   contacts: [
-    { id: "zalo",     label: "Zalo",     value: "+84 xxx xxx xxx",            href: "https://zalo.me/0000000000" },          /* PLACEHOLDER */
-    { id: "facebook", label: "Facebook", value: "baophan.2411",               href: "https://www.facebook.com/baophan.2411/" },
-    { id: "upwork",   label: "Upwork",   value: "Top Rated · Thai Bao P.",    href: "https://www.upwork.com/freelancers/~01620cf0ac615ef7c3" },
-    { id: "email",    label: "Email",    value: "your-email@example.com",     href: "mailto:your-email@example.com" },       /* PLACEHOLDER */
-    { id: "whatsapp", label: "WhatsApp", value: "+84 xxx xxx xxx",            href: "https://wa.me/84000000000" },           /* PLACEHOLDER */
-    { id: "github",   label: "GitHub",   value: "paobhan",                    href: "https://github.com/paobhan" }
+    { id: "zalo",     label: "Zalo",     value: "+84 923 375 933",           href: "https://zalo.me/0923375933" },
+    { id: "whatsapp", label: "WhatsApp", value: "+84 923 375 933",           href: "https://wa.me/84923375933" },
+    { id: "email",    label: "Email",    value: "phanthaibao5933@gmail.com", href: "mailto:phanthaibao5933@gmail.com" },
+    { id: "discord",  label: "Discord",  value: "Paul (Bao Phan) · .baophan", copy: ".baophan" },
+    { id: "facebook", label: "Facebook", value: "baophan.2411",              href: "https://www.facebook.com/baophan.2411/" },
+    { id: "upwork",   label: "Upwork",   value: "Top Rated · Thai Bao P.",   href: "https://www.upwork.com/freelancers/~01620cf0ac615ef7c3" }
   ],
 
-  showreel: { yt: null, note: "Showreel coming soon" },  /* PLACEHOLDER: put your showreel YouTube id */
+  showreel: { yt: null },  /* PLACEHOLDER: put your showreel YouTube id */
 
-  /* ---------- MAIN COURSES ---------- */
+  /* ---------- MAIN COURSES (starting prices) ---------- */
   dishes: [
     {
-      id: "stickman",
-      name: "Stick Simple Explainer",
-      icon: "stick",
-      desc: "Clean stickman / doodle animation for 'Why It Sucks to Be…' and history explainers.",
-      price: "from $60", unit: "per minute",
+      id: "stickman", icon: "stick",
+      name: { en: "Stick Simple Explainer", vi: "Explainer người que" },
+      desc: { en: "Clean stickman / doodle animation for 'Why It Sucks to Be…' and history explainers.",
+              vi: "Hoạt hình người que / doodle cho kênh 'Why It Sucks to Be…' và video lịch sử." },
+      price: "from $25", unit: { en: "per minute", vi: "mỗi phút" },
       tags: ["YouTube", "2D", "Duik"],
       videos: [
         { title: "Stickman explainer sample", client: "YouTube channel", year: 2026, yt: null, breakdown: null } /* PLACEHOLDER */
       ]
     },
     {
-      id: "anime",
-      name: "Anime Explainer",
-      icon: "anime",
-      desc: "Faceless anime YouTube edits: scene sourcing, avatar host, callouts, SFX & pacing for retention.",
-      price: "from $35", unit: "per minute",
+      id: "anime", icon: "anime",
+      name: { en: "Anime Explainer", vi: "Video Anime Explainer" },
+      desc: { en: "Faceless anime YouTube edits: scene sourcing, avatar host, callouts, SFX & pacing for retention.",
+              vi: "Dựng video anime YouTube: tìm cảnh, avatar dẫn chuyện, chữ callout, SFX và nhịp giữ chân người xem." },
+      price: "from $15", unit: { en: "per minute", vi: "mỗi phút" },
       tags: ["YouTube", "Long-form", "SFX"],
       videos: [
         { title: "The Strongest Pirate From Each of the Four Blues", client: "TheDonPiece", year: 2026, yt: null, breakdown: null } /* PLACEHOLDER */
       ]
     },
     {
-      id: "gameads",
-      name: "Mobile Game Ads",
-      icon: "game",
-      desc: "Playable-style CPI ads: character animation, gameplay mockups, FX and every ad size.",
-      price: "from $120", unit: "per ad",
-      tags: ["CPI", "Character", "4 sizes"],
+      id: "gameads", icon: "game",
+      name: { en: "Mobile Game Ads", vi: "Quảng cáo game mobile" },
+      desc: { en: "Playable-style CPI ads: character animation, gameplay mockups, FX and every ad size.",
+              vi: "Video CPI dạng gameplay: animate nhân vật, dựng gameplay giả lập, hiệu ứng và đủ mọi kích thước." },
+      price: "from $150", unit: { en: "per ad", vi: "mỗi video" },
+      tags: ["CPI", "Spine 2D", "4 sizes"],
       videos: [
         { title: "Goods Mansion — Ad #8", client: "7Swords Studio", year: 2025, yt: "1p-kqajYlFI", vertical: true, breakdown: null },
         { title: "Train Blast — CPI videos", client: "7Swords Studio", year: 2024, drive: "https://drive.google.com/drive/folders/1c9qLR6ncicTX5e1cYzvZ7DObsu9EHftq?usp=sharing", thumb: "assets/trainblast.jpg", breakdown: null },
@@ -86,92 +97,142 @@ window.SITE = {
       ]
     },
     {
-      id: "motion",
-      name: "Motion Graphics",
-      icon: "motion",
-      desc: "Flat 2D vector animation, kinetic type and brand explainers that move with purpose.",
-      price: "from $80", unit: "per 15 sec",
+      id: "motion", icon: "motion",
+      name: { en: "Motion Graphics", vi: "Motion Graphic" },
+      desc: { en: "Flat 2D vector animation, kinetic type and brand explainers that move with purpose.",
+              vi: "Hoạt hình vector 2D, chữ chuyển động và video giải thích cho thương hiệu." },
+      price: "from $100", unit: { en: "per 30 sec", vi: "mỗi 30 giây" },
       tags: ["Vector", "Brand", "Explainer"],
       videos: [
         { title: "International Women's Day animation", client: "The Story Communication", year: 2020, yt: "ygnVhhF7jbU", breakdown: null }
       ]
     },
     {
-      id: "apppromo",
-      name: "App Promo & Templates",
-      icon: "phone",
-      desc: "App promo videos, AE template customising and landscape → portrait conversions.",
-      price: "from $50", unit: "per video",
+      id: "talking", icon: "talk",
+      name: { en: "Talking Head Video", vi: "Video Talking Head" },
+      desc: { en: "Punchy cuts, captions, zooms, B-roll and sound for podcasts, coaches and founders.",
+              vi: "Cắt nhịp nhanh, phụ đề, zoom, chèn B-roll và âm thanh cho podcast, coach, founder." },
+      price: "from $30", unit: { en: "per video", vi: "mỗi video" },
+      tags: ["Captions", "B-roll", "Podcast"],
+      videos: [
+        { title: "Talking head sample", client: "Coming soon", year: 2026, yt: null, vertical: true, breakdown: null } /* PLACEHOLDER */
+      ]
+    },
+    {
+      id: "motion3d", icon: "cube",
+      name: { en: "3D Motion", vi: "Chuyển động 3D" },
+      desc: { en: "Blender product shots, 3D props and loops composited in After Effects.",
+              vi: "Dựng sản phẩm, đạo cụ và vòng lặp 3D bằng Blender, ghép trong After Effects." },
+      price: "from $150", unit: { en: "per 15 sec", vi: "mỗi 15 giây" },
+      tags: ["Blender", "Product", "Loop"],
+      videos: [
+        { title: "3D donut & beach render", client: "Personal", year: 2025, yt: null, breakdown: null } /* PLACEHOLDER */
+      ]
+    },
+    {
+      id: "apppromo", icon: "phone",
+      name: { en: "App Promo & Templates", vi: "Video giới thiệu app" },
+      desc: { en: "App promo videos, AE template customising and landscape → portrait conversions.",
+              vi: "Video quảng bá app, chỉnh template AE và chuyển khung ngang sang dọc." },
+      price: "from $80", unit: { en: "per video", vi: "mỗi video" },
       tags: ["App", "Template", "Resize"],
       videos: [
         { title: "App promo — portrait conversion", client: "Upwork client", year: 2024, yt: "75vYshG4dUg", vertical: true, breakdown: null }
       ]
     },
     {
-      id: "shorts",
-      name: "Shorts & Reels",
-      icon: "short",
-      desc: "Vertical short-form edits with captions, character overlays and hooks in the first second.",
-      price: "from $40", unit: "per short",
+      id: "shorts", icon: "short",
+      name: { en: "Shorts & Reels", vi: "Shorts & Reels" },
+      desc: { en: "Vertical short-form edits with captions, character overlays and hooks in the first second.",
+              vi: "Video dọc ngắn có phụ đề, nhân vật overlay và hook ngay giây đầu." },
+      price: "from $25", unit: { en: "per short", vi: "mỗi video" },
       tags: ["9:16", "Captions", "Hooks"],
       videos: [
         { title: "Shorts sample", client: "Coming soon", year: 2026, yt: null, vertical: true, breakdown: null } /* PLACEHOLDER */
       ]
     },
     {
-      id: "sticker",
-      name: "Stickers & Lottie",
-      icon: "sticker",
-      desc: "Animated stickers, GIFs and Lottie loops for apps, chats and websites.",
-      price: "from $25", unit: "per sticker",
+      id: "sticker", icon: "sticker",
+      name: { en: "Stickers & Lottie", vi: "Sticker & Lottie" },
+      desc: { en: "Animated stickers, GIFs and Lottie loops for apps, chats and websites.",
+              vi: "Sticker động, GIF và Lottie cho app, chat và website." },
+      price: "from $20", unit: { en: "per sticker", vi: "mỗi sticker" },
       tags: ["GIF", "Lottie", "Loop"],
       videos: [
-        { title: "Sticker animation set", client: "Coming soon", year: 2026, yt: null, breakdown: null } /* PLACEHOLDER */
+        { title: "Nuania sticker animation", client: "Facebook sticker", year: 2021, yt: null, breakdown: null } /* PLACEHOLDER */
       ]
     },
     {
-      id: "vfx",
-      name: "VFX & Clean-up",
-      icon: "vfx",
-      desc: "Logo / text removal, tracking, compositing and screen replacements.",
-      price: "from $30", unit: "per shot",
+      id: "vfx", icon: "vfx",
+      name: { en: "VFX & Clean-up", vi: "VFX & Xử lý hậu kỳ" },
+      desc: { en: "Logo / text removal, tracking, compositing and screen replacements.",
+              vi: "Xoá logo / chữ, tracking, ghép cảnh và thay màn hình." },
+      price: "from $25", unit: { en: "per shot", vi: "mỗi cảnh" },
       tags: ["Tracking", "Compositing"],
       videos: [
-        { title: "Remove logo / text in product video", client: "Coming soon", year: 2026, yt: null, breakdown: null } /* PLACEHOLDER */
+        { title: "Remove logo / text in product video", client: "Upwork client", year: 2025, yt: null, breakdown: null } /* PLACEHOLDER */
       ]
     }
   ],
 
   /* ---------- SIDES & ADD-ONS ---------- */
   sides: [
-    { name: "Extra ad size (9:16 / 1:1 / 4:5)", price: "+$25" },
-    { name: "Burned-in captions", price: "+$10 / min" },
-    { name: "Custom character rig (Duik)", price: "from $80" },
-    { name: "Rush delivery (24h)", price: "+30%" },
-    { name: "Extra revision round", price: "+$15" },
-    { name: "Project files (.aep)", price: "+$30" },
-    { name: "Voice-over (AI, ElevenLabs)", price: "from $10" }
+    { name: { en: "Extra ad size (9:16 / 1:1 / 4:5)", vi: "Thêm kích thước (9:16 / 1:1 / 4:5)" }, price: "+$20" },
+    { name: { en: "Burned-in captions", vi: "Phụ đề gắn sẵn" }, price: { en: "+$5 / min", vi: "+$5 / phút" } },
+    { name: { en: "Character rig (Spine 2D or Duik Angela – After Effects)", vi: "Rig nhân vật (Spine 2D hoặc Duik Angela – After Effects)" }, price: "from $80" },
+    { name: { en: "Rush delivery (24h)", vi: "Giao gấp (24h)" }, price: "+30%" },
+    { name: { en: "Extra revision round", vi: "Thêm 1 lượt chỉnh sửa" }, price: "+$15" },
+    { name: { en: "Project files (.aep / .spine)", vi: "File project (.aep / .spine)" }, price: "+$30" },
+    { name: { en: "AI voice-over (ElevenLabs)", vi: "Lồng tiếng AI (ElevenLabs)" }, price: "from $10" }
   ],
 
-  /* ---------- REVIEWS (use real client words only) ---------- */
+  /* ---------- REVIEWS — real 5★ feedback from Upwork (keep them real) ---------- */
   reviews: [
-    { quote: "Will rehire again.", who: "Upwork client" },
-    { quote: "Another job well done from Thai Bao.", who: "Upwork client · repeat hire" },
-    { quote: "Incredible job, will rehire again.", who: "Upwork client · Meta video ads" }
+    { quote: "Its been great working with Thai Bao. He's easy to reach when I need to. Responds promptly and clearly. He's also pro active in giving me updates. Highly recommended. Will rehire him again.",
+      vi: "Làm việc với Thai Bao rất tuyệt. Liên lạc dễ, trả lời nhanh và rõ ràng, lại chủ động cập nhật tiến độ. Rất đáng thuê, tôi sẽ thuê lại.",
+      who: "Upwork client · Social media video · 2025" },
+    { quote: "Thai is an editing wizard. He's fast, prompt, and does great work. I've already hired him again for more motion animation.",
+      vi: "Thai là phù thuỷ dựng phim. Nhanh, đúng hẹn và làm rất tốt. Tôi đã thuê lại anh ấy cho thêm nhiều motion animation.",
+      who: "Upwork client · Motion animation · 2023" },
+    { quote: "Thai Bao has done an incredible job. Will rehire again.",
+      vi: "Thai Bao đã làm một công việc tuyệt vời. Sẽ thuê lại.",
+      who: "Upwork client · Meta video ads · 2026" },
+    { quote: "Great at taking direction and delivering final product.",
+      vi: "Nắm ý rất tốt và giao sản phẩm hoàn chỉnh.",
+      who: "Upwork client · After Effects editing & animation · 2026" },
+    { quote: "Great work from Thai Bao. Will hire him again.",
+      vi: "Thai Bao làm rất tốt. Sẽ thuê lại.",
+      who: "Upwork client · Muscat videos · 2025" },
+    { quote: "Another job smoothly completed. Thanks Thai Bao!",
+      vi: "Thêm một dự án hoàn thành trơn tru. Cảm ơn Thai Bao!",
+      who: "Upwork client · School stats videos · 2025" }
   ],
 
   /* ---------- HOW TO ORDER ---------- */
   steps: [
-    { title: "Pick a dish", text: "Tell me the video type, length and a reference you love." },
-    { title: "Get a quote", text: "I reply within 24h with price, timeline and questions." },
-    { title: "First taste", text: "A storyboard or first cut so we lock the flavour early." },
-    { title: "Served", text: "Final video in every size you need, plus revisions." }
+    { title: { en: "Pick a dish", vi: "Chọn món" }, text: { en: "Tell me the video type, length and a reference you love.", vi: "Cho mình biết loại video, độ dài và một video mẫu bạn thích." } },
+    { title: { en: "Get a quote", vi: "Nhận báo giá" }, text: { en: "I reply within 24h with price, timeline and questions.", vi: "Mình phản hồi trong 24h với giá, thời gian và vài câu hỏi." } },
+    { title: { en: "First taste", vi: "Nếm thử" }, text: { en: "A storyboard or first cut so we lock the flavour early.", vi: "Storyboard hoặc bản dựng đầu để chốt hướng sớm." } },
+    { title: { en: "Served", vi: "Lên món" }, text: { en: "Final video in every size you need, plus revisions.", vi: "Video hoàn chỉnh đủ kích thước bạn cần, kèm chỉnh sửa." } }
   ],
 
   faq: [
-    { q: "Do you take small test orders?", a: "Yes — paid tests are welcome so you can taste the work first." },
-    { q: "Which time zone are you in?", a: "GMT+7. I work while you sleep, so drafts land in your inbox by morning." },
-    { q: "How do I pay?", a: "Through Upwork for full payment protection, or bank transfer for local clients." },
-    { q: "How many revisions?", a: "Two rounds are included in every dish. More are available as a side." }
+    { q: { en: "Do you take small test orders?", vi: "Có nhận đơn test nhỏ không?" }, a: { en: "Yes — paid tests are welcome so you can taste the work first.", vi: "Có — mình nhận test có trả phí để bạn thử trước." } },
+    { q: { en: "Which time zone are you in?", vi: "Bạn ở múi giờ nào?" }, a: { en: "GMT+7. I work while you sleep, so drafts land in your inbox by morning.", vi: "GMT+7. Mình làm trong lúc bạn ngủ, sáng ra là có bản nháp." } },
+    { q: { en: "How do I pay?", vi: "Thanh toán thế nào?" }, a: { en: "Through Upwork for full payment protection, or bank transfer for local clients.", vi: "Qua Upwork để được bảo vệ thanh toán, hoặc chuyển khoản với khách trong nước." } },
+    { q: { en: "How many revisions?", vi: "Được sửa mấy lần?" }, a: { en: "Two rounds are included in every dish. More are available as a side.", vi: "Mỗi món có sẵn 2 lượt sửa. Muốn thêm thì gọi món phụ." } }
+  ],
+
+  /* ---------- LIBRARY: your favourite pieces, hung on the line ---------- */
+  library: [
+    { title: "Favourite #1", note: { en: "Your best piece here", vi: "Video tâm đắc nhất" }, yt: null }, /* PLACEHOLDER */
+    { title: "Favourite #2", note: { en: "Coming soon", vi: "Sắp có" }, yt: null },
+    { title: "Favourite #3", note: { en: "Coming soon", vi: "Sắp có" }, yt: null },
+    { title: "Favourite #4", note: { en: "Coming soon", vi: "Sắp có" }, yt: null },
+    { title: "Favourite #5", note: { en: "Coming soon", vi: "Sắp có" }, yt: null },
+    { title: "Favourite #6", note: { en: "Coming soon", vi: "Sắp có" }, yt: null },
+    { title: "Favourite #7", note: { en: "Coming soon", vi: "Sắp có" }, yt: null },
+    { title: "Favourite #8", note: { en: "Coming soon", vi: "Sắp có" }, yt: null },
+    { title: "Favourite #9", note: { en: "Coming soon", vi: "Sắp có" }, yt: null }
   ]
 };
