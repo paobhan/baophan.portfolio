@@ -11,28 +11,27 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/decor.css">
   <link rel="stylesheet" href="css/polish.css">
+  <link rel="stylesheet" href="css/v4.css">
 </head>
 <body>
   <div class="topbar">
     <a class="brand" href="index.html">BAO PHAN<small>MOTION KITCHEN</small></a>
-    <a class="pill" href="index.html#contact"><span class="dot"></span><span id="avail"></span></a>
+    <div class="top-right"><a class="pill ghost" href="library.html" id="libLink">📚</a><div class="lang" id="lang"></div><a class="pill" href="index.html#contact"><span class="dot"></span><span id="avail"></span></a></div>
   </div>
 
   <div class="dish-page">
-    <a class="back-link" href="index.html#menu">◀ Back to the menu</a>
+    <a class="back-link" href="index.html#menu" id="backlink"></a>
     <header class="dish-head" id="head"></header>
     <section class="grid" id="grid" aria-label="Sample videos"></section>
-    <section class="other"><h2>Also on the menu</h2><div class="chips" id="other"></div></section>
-    <section class="cta"><h2>Hungry for this dish?</h2><p>Send me your script or reference — I'll reply with a quote within 24 hours.</p><div class="contacts" id="cta"></div></section>
+    <section class="other"><h2 id="alsoT"></h2><div class="chips" id="other"></div></section>
+    <section class="cta"><h2 id="hungryT"></h2><p id="hungryP"></p><div class="contacts" id="cta"></div></section>
+  </div>
   </div>
 
-  <div class="modal" id="modal" role="dialog" aria-modal="true">
-    <div class="box" id="box"><button class="close" id="close" aria-label="Close">✕</button><div class="label" id="mlabel"></div></div>
-  </div>
-
-  <footer class="foot">© <span id="yr"></span> Bao Phan · Bao's Motion Kitchen</footer>
+  <footer class="foot">© <span id="yr"></span> Bao Phan · Bao Phan's Motion Kitchen</footer>
 
   <script src="js/data.js"></script>
+  <script src="js/i18n.js"></script>
   <script src="js/decor.js"></script>
   <script src="js/common.js"></script>
   <script src="js/dish.js"></script>

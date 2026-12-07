@@ -1,98 +1,104 @@
-/* Builds the 3D menu book from SITE data */
+/* Builds the 3D menu book from SITE data (EN / VI) */
 (function () {
-  const S = window.SITE, K = window.KIT;
+  const S = window.SITE, K = window.KIT, I = window.I18N, t = I.t, u = I.u;
   K.lights(); K.snow();
-  document.getElementById("avail").textContent = S.availability;
+  I.renderToggle();
+
+  const upwork = S.contacts.find((c) => c.id === "upwork").href;
+  const LEAVES = [["cover", "chef"], ["mains1", "mains2"], ["sides", "special"], ["reviews", "order"], ["contact", "backcover"]];
+  const TAB_GO = [[1, "#8e1f24"], [2, "#1d3b2a"], [3, "#8a6a25"], [4, "#0068ff"]];
+  const book = document.getElementById("book"), tabs = document.getElementById("tabs");
+  let leaves = [], cur = 0;
 
   const dishRow = (d) =>
     `<a class="dish" href="dish.html?d=${d.id}">${K.ICONS[d.icon] || K.ICONS.default}` +
-    `<span><span class="row"><span class="nm">${d.name}</span><span class="dots"></span><span class="pr">${d.price}</span></span>` +
-    `<span class="ds">${d.desc}</span><span class="un">/ ${d.unit}</span></span></a>`;
+    `<span class="txt"><span class="row"><span class="nm">${t(d.name)}</span><span class="dots"></span><span class="pr">${t(d.price)}</span></span>` +
+    `<span class="ds">${t(d.desc)}</span><span class="un">/ ${t(d.unit)}</span></span></a>`;
+  const head = (k, ti) => `<div class="kicker">${k}</div><h2 class="ptitle">${ti}</h2><span class="flourish"></span>`;
+  const statTile = (s) => s.tool
+    ? `<div class="stat tool" style="--tc:${s.color || "#2b1d14"}">${s.logo ? `<img src="${s.logo}" alt="${s.tool}">` : `<i>${s.tool.split(" ").map((w) => w[0]).join("")}</i>`}<span>${s.tool}</span></div>`
+    : `<div class="stat"><b>${s.value}</b><span>${t(s.label)}</span></div>`;
 
-  const half = Math.ceil(S.dishes.length / 2);
-  const head = (k, t) => `<div class="kicker">${k}</div><h2 class="ptitle">${t}</h2><span class="flourish"></span>`;
+  function pages() {
+    const half = Math.ceil(S.dishes.length / 2);
+    return {
+      cover:
+        `<div class="face front cover" data-open><i class="leather-stitch"></i><i class="leather-panel"></i><i class="corner tr"></i><i class="corner br"></i>` +
+        `${K.WREATH}<div class="est">${S.established}</div>` +
+        `<h1>${S.kitchen.replace("'s ", "'s<br>")}</h1><div class="rule"></div>` +
+        `<div class="sub">${t(S.tagline)}</div><div class="plate">${u("holiday")}</div><div class="tap">${u("tapOpen")}</div></div>`,
 
-  // each entry = one face (page); order = reading order
-  const P = {
-    cover:
-      `<div class="face front cover" data-open><i class="leather-stitch"></i><i class="leather-panel"></i><i class="corner tr"></i><i class="corner br"></i>` +
-      `${K.WREATH}<div class="est">${S.established}</div>` +
-      `<h1>${S.kitchen.replace("'s ", "'s<br>")}</h1><div class="rule"></div>` +
-      `<div class="sub">${S.tagline}</div><div class="plate">HOLIDAY MENU</div><div class="tap">TAP TO OPEN</div></div>`,
+      chef:
+        `<div class="face back page">${head(u("chefKicker"), u("chefTitle"))}` +
+        `<div class="chef"><img src="assets/chef.jpg" alt="Bao Phan"><div class="ptext">${t(S.chefNote)}<div class="sign">— Bao Phan</div></div></div>` +
+        `<div class="stats">${S.stats.map(statTile).join("")}</div>` +
+        `<div class="small" style="text-align:center">${t(S.location)} · ${t(S.languages)}</div>` +
+        `<div class="tools">${S.tools.map((x) => `<span>${x}</span>`).join("")}</div><div class="page-num">— i —</div></div>`,
 
-    chef:
-      `<div class="face back page">${head("A note from the chef", "Welcome in")}` +
-      `<div class="chef"><img src="assets/chef.jpg" alt="Bao Phan"><div class="ptext">${S.chefNote}<div class="sign">— Bao</div></div></div>` +
-      `<div class="stats">${S.stats.map((s) => `<div class="stat"><b>${s.value}</b><span>${s.label}</span></div>`).join("")}</div>` +
-      `<div class="small" style="text-align:center">${S.location} · ${S.languages}</div>` +
-      `<div class="tools">${S.tools.map((t) => `<span>${t}</span>`).join("")}</div><div class="page-num">— i —</div></div>`,
+      mains1:
+        `<div class="face front page">${head(u("mainsKicker"), u("mains1"))}` +
+        `<div class="dishes">${S.dishes.slice(0, half).map(dishRow).join("")}</div>` +
+        `<a class="libbtn" href="library.html"><span class="pins"></span>${u("visitLib")} →</a>` +
+        `<div class="order-hint">${u("tapDish")}</div><div class="page-num">— 1 —</div></div>`,
 
-    mains1:
-      `<div class="face front page">${head("Main courses", "Signature Dishes")}` +
-      `<div class="dishes">${S.dishes.slice(0, half).map(dishRow).join("")}</div>` +
-      `<div class="order-hint">Tap a dish to taste the samples</div><div class="page-num">— 1 —</div></div>`,
+      mains2:
+        `<div class="face back page">${head(u("mainsKicker"), u("mains2"))}` +
+        `<div class="dishes">${S.dishes.slice(half).map(dishRow).join("")}</div>` +
+        `<div class="order-hint">${u("quoteNote")}</div><div class="page-num">— 2 —</div></div>`,
 
-    mains2:
-      `<div class="face back page">${head("Main courses", "From the Kitchen")}` +
-      `<div class="dishes">${S.dishes.slice(half).map(dishRow).join("")}</div>` +
-      `<div class="order-hint">Prices are starting points — every order gets a custom quote</div><div class="page-num">— 2 —</div></div>`,
+      sides:
+        `<div class="face front page">${head(u("sidesKicker"), u("sidesTitle"))}` +
+        `<ul class="sides">${S.sides.map((s) => `<li><span>${t(s.name)}</span><span class="dots"></span><b>${t(s.price)}</b></li>`).join("")}</ul>` +
+        `<div class="stamp">${u("stamp")}</div><div class="page-num">— 3 —</div></div>`,
 
-    sides:
-      `<div class="face front page">${head("On the side", "Sides & Add-ons")}` +
-      `<ul class="sides">${S.sides.map((s) => `<li>${s.name}<span class="dots"></span><b>${s.price}</b></li>`).join("")}</ul>` +
-      `<div class="stamp">2 REVISIONS<br>INCLUDED<br>IN EVERY DISH</div><div class="page-num">— 3 —</div></div>`,
+      special:
+        `<div class="face back page">${head(u("specialKicker"), u("specialTitle"))}` +
+        `<div class="reel">${S.showreel.yt
+          ? `<iframe src="https://www.youtube.com/embed/${S.showreel.yt}" title="Showreel" allowfullscreen loading="lazy"></iframe>`
+          : `<div style="text-align:center"><div class="play" style="margin:0 auto 10px"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z" fill="#f4e7c9"/></svg></div>${u("reelSoon")}</div>`}</div>` +
+        `<div class="ribbon">${u("service")}</div><ul class="facts"><li>${t(S.turnaround)}</li><li>${u("sizes")}</li>` +
+        `<li>${u("breakdowns")}</li><li>${t(S.location)}</li></ul><div class="page-num">— 4 —</div></div>`,
 
-    special:
-      `<div class="face back page">${head("Chef's special", "The Showreel")}` +
-      `<div class="reel">${S.showreel.yt
-        ? `<iframe src="https://www.youtube.com/embed/${S.showreel.yt}" title="Showreel" allowfullscreen loading="lazy"></iframe>`
-        : `<div style="text-align:center"><div class="play" style="margin:0 auto 10px"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z" fill="#f4e7c9"/></svg></div>${S.showreel.note}</div>`}</div>` +
-      `<div class="ribbon">TODAY'S SERVICE</div><ul class="facts"><li>${S.turnaround}</li><li>Every ad size: 16:9 · 9:16 · 1:1 · 4:5</li>` +
-      `<li>Project breakdowns for every signature dish</li><li>${S.location}</li></ul><div class="page-num">— 4 —</div></div>`,
+      reviews:
+        `<div class="face front page">${head(u("reviewsKicker"), u("reviewsTitle"))}<div class="reviews">` +
+        S.reviews.map((r) => `<div class="review"><div class="stars">★★★★★</div><q>${I.lang === "vi" && r.vi ? r.vi : r.quote}</q><cite>— ${r.who}</cite></div>`).join("") +
+        `</div><div class="small" style="text-align:center;padding:6px 0 18px">${u("moreReviews")} <a href="${upwork}" target="_blank" rel="noopener">${u("upworkProfile")}</a></div>` +
+        `<div class="page-num">— 5 —</div></div>`,
 
-    reviews:
-      `<div class="face front page">${head("Guest book", "What Diners Say")}` +
-      S.reviews.map((r) => `<div class="review"><div class="stars">★★★★★</div><q>${r.quote}</q><cite>— ${r.who}</cite></div>`).join("") +
-      `<div class="small" style="text-align:center;margin-top:auto;padding-bottom:18px">More reviews on my <a href="${S.contacts.find((c) => c.id === "upwork").href}" target="_blank" rel="noopener">Upwork profile</a></div>` +
-      `<div class="page-num">— 5 —</div></div>`,
+      order:
+        `<div class="face back page">${head(u("orderKicker"), u("orderTitle"))}` +
+        `<ol class="steps">${S.steps.map((s) => `<li><span><b>${t(s.title)}.</b> ${t(s.text)}</span></li>`).join("")}</ol>` +
+        `<div class="faq">${S.faq.map((f) => `<details><summary>${t(f.q)}</summary>${t(f.a)}</details>`).join("")}</div><div class="page-num">— 6 —</div></div>`,
 
-    order:
-      `<div class="face back page">${head("How to order", "From Order to Table")}` +
-      `<ol class="steps">${S.steps.map((s) => `<li><span><b>${s.title}.</b> ${s.text}</span></li>`).join("")}</ol>` +
-      `<div class="faq">${S.faq.map((f) => `<details><summary>${f.q}</summary>${f.a}</details>`).join("")}</div><div class="page-num">— 6 —</div></div>`,
+      contact:
+        `<div class="face front page">${head(u("contactKicker"), u("contactTitle"))}` +
+        `<div class="ptext" style="text-align:center">${u("contactLead")}</div>` +
+        `<div class="contacts">${K.contactsHTML(S.contacts)}</div>` +
+        `<a class="reserve" href="${upwork}" target="_blank" rel="noopener">${u("orderUpwork")}</a>` +
+        `<div class="meta">${t(S.availability)} · ${t(S.location)}</div><div class="page-num">— 7 —</div></div>`,
 
-    contact:
-      `<div class="face front page">${head("Reservations", "Book a Table")}` +
-      `<div class="ptext" style="text-align:center">Tell me what you're craving — I usually reply within a few hours.</div>` +
-      `<div class="contacts">${K.contactsHTML(S.contacts)}</div>` +
-      `<a class="reserve" href="${S.contacts.find((c) => c.id === "upwork").href}" target="_blank" rel="noopener">ORDER ON UPWORK</a>` +
-      `<div class="meta">${S.availability}<br>${S.location}</div><div class="page-num">— 7 —</div></div>`,
+      backcover:
+        `<div class="face back back-cover"><i class="leather-stitch"></i><i class="leather-panel"></i><i class="corner tl"></i><i class="corner bl"></i>` +
+        `<div class="bc-inner">${K.WREATH}<h2>${u("thanks")}</h2><p class="xmas">${u("xmas")}</p><p class="copy">© ${new Date().getFullYear()} ${S.name}</p></div></div>`
+    };
+  }
 
-    backcover:
-      `<div class="face back back-cover"><i class="leather-stitch"></i><i class="leather-panel"></i><i class="corner tl"></i><i class="corner bl"></i>${K.WREATH}<h2 style="font-family:var(--title);font-size:30px;color:var(--gold-l)">Thank you<br>for dining with us</h2>` +
-      `<p>MERRY CHRISTMAS &amp; HAPPY NEW YEAR</p><p style="font-size:11px">© ${new Date().getFullYear()} ${S.name}</p></div>`
-  };
+  function build() {
+    const P = pages();
+    document.getElementById("avail").textContent = t(S.availability);
+    document.getElementById("foot").textContent = u("foot");
+    book.innerHTML = LEAVES.map((l, i) => `<div class="leaf" data-i="${i}">${P[l[0]]}${P[l[1]]}</div>`).join("") +
+      `<div class="book-edge"></div><div class="ribbon-mark"></div><div class="book-shadow"></div>`;
+    leaves = [...book.querySelectorAll(".leaf")];
+    tabs.innerHTML = TAB_GO.map((g, i) => `<button data-go="${g[0]}" style="--c:${g[1]}">${u("tabs")[i]}</button>`).join("");
+    document.getElementById("mobile").innerHTML = LEAVES.flat().map((k) => P[k]).join("");
+    render();
+    window.DECOR && DECOR.shade();
+  }
 
-  // leaves: [front, back]
-  const LEAVES = [["cover", "chef"], ["mains1", "mains2"], ["sides", "special"], ["reviews", "order"], ["contact", "backcover"]];
-  const TABS = [["Menu", 1, "#8e1f24"], ["Sides", 2, "#1d3b2a"], ["Reviews", 3, "#8a6a25"], ["Contact", 4, "#0068ff"]];
-
-  const book = document.getElementById("book");
-  book.innerHTML = LEAVES.map((l, i) => `<div class="leaf" data-i="${i}">${P[l[0]]}${P[l[1]]}</div>`).join("") +
-    `<div class="book-edge"></div><div class="ribbon-mark"></div><div class="book-shadow"></div>`;
-  const leaves = [...book.querySelectorAll(".leaf")];
-
-  const tabs = document.getElementById("tabs");
-  tabs.innerHTML = TABS.map((t) => `<button data-go="${t[1]}" style="--c:${t[2]}">${t[0]}</button>`).join("");
-
-  // mobile: plain stack of pages
-  document.getElementById("mobile").innerHTML = LEAVES.flat().map((k) => P[k]).join("");
-
-  let cur = 0; // number of flipped leaves
   const prev = document.getElementById("prev"), next = document.getElementById("next"), label = document.getElementById("pg");
-  const names = ["Cover", "Welcome · Mains", "Mains · Sides", "Special · Reviews", "Order · Contact", "Back cover"];
-
   function render() {
+    // no transition while rebuilding: leaves already in place
     leaves.forEach((lf, i) => {
       const flipped = i < cur;
       lf.classList.toggle("flipped", flipped);
@@ -103,8 +109,9 @@
     book.style.transform = cur === leaves.length ? "translateX(calc(var(--pw) * 1))" : "";
     document.querySelector(".controls").classList.toggle("show", cur > 0);
     prev.disabled = cur === 0; next.disabled = cur === leaves.length;
-    label.textContent = names[cur];
+    label.textContent = u("pages")[cur];
     tabs.querySelectorAll("button").forEach((b) => b.classList.toggle("on", +b.dataset.go === cur));
+    if (cur > 0) wrap.style.transform = "rotateX(3deg)";
   }
   function go(n) { cur = Math.max(0, Math.min(leaves.length, n)); render(); }
 
@@ -123,18 +130,22 @@
     if (e.key === "ArrowLeft") go(cur - 1);
   });
 
-  // gentle 3D tilt following the mouse
+  // gentle 3D tilt — only while the menu is closed (an open, moving page makes hover jitter)
   const wrap = document.getElementById("wrap");
   addEventListener("mousemove", (e) => {
+    if (cur !== 0) return;
     const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
-    const base = cur === 0 ? 14 : 4;
-    wrap.style.transform = `rotateX(${(base - y * 6).toFixed(2)}deg) rotateY(${(x * (cur === 0 ? 18 : 6)).toFixed(2)}deg)`;
+    wrap.style.transform = `rotateX(${(14 - y * 6).toFixed(2)}deg) rotateY(${(x * 18).toFixed(2)}deg)`;
   });
 
-  // deep link: index.html#contact
+  I.onChange(() => {
+    book.classList.add("no-anim");
+    build();
+    requestAnimationFrame(() => requestAnimationFrame(() => book.classList.remove("no-anim")));
+  });
+
   const HASH = { "#menu": 1, "#sides": 2, "#reviews": 3, "#contact": 4 };
-  render();
-  window.DECOR && DECOR.shade();
+  build();
   if (HASH[location.hash]) setTimeout(() => go(HASH[location.hash]), 400);
   addEventListener("hashchange", () => { if (HASH[location.hash]) go(HASH[location.hash]); });
 })();

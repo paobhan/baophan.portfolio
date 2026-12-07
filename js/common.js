@@ -17,6 +17,8 @@
     sticker: plate(`<path d="M20 22h20l6 6v16H20z" fill="${Y}" stroke="${K}" stroke-width="2"/><path d="M40 22v6h6" fill="${C}" stroke="${K}" stroke-width="2"/><circle cx="28" cy="32" r="1.8" fill="${K}"/><circle cx="36" cy="32" r="1.8" fill="${K}"/><path d="M27 37q5 4 10 0" stroke="${K}" stroke-width="1.8" fill="none"/>`),
     vfx: plate(`<path d="M32 16l3.5 10.5L46 30l-10.5 3.5L32 44l-3.5-10.5L18 30l10.5-3.5z" fill="${Y}" stroke="${K}" stroke-width="1.5"/><circle cx="45" cy="44" r="3" fill="${R}"/><circle cx="19" cy="45" r="2" fill="${G}"/>`)
   };
+  ICONS.talk = plate(`<circle cx="30" cy="27" r="8" fill="${C}" stroke="${K}" stroke-width="2"/><path d="M16 48c2-9 8-13 14-13s12 4 14 13z" fill="${G}" stroke="${K}" stroke-width="2"/><rect x="40" y="18" width="12" height="9" rx="4" fill="${R}" stroke="${K}" stroke-width="1.5"/><path d="M43 27l-2 4 5-4" fill="${R}"/>`);
+  ICONS.cube = plate(`<path d="M32 16l14 8v16l-14 8-14-8V24z" fill="${Y}" stroke="${K}" stroke-width="2"/><path d="M18 24l14 8 14-8M32 32v16" stroke="${K}" stroke-width="2" fill="none"/><path d="M32 32l14-8v16l-14 8z" fill="${R}" opacity=".85"/>`);
   ICONS.default = ICONS.motion;
 
   const WREATH =
@@ -31,13 +33,23 @@
     }).join("") +
     `<path d="M48 96l12-8 12 8-4 12-8-6-8 6z" fill="${Y}" stroke="#8a6a25"/><circle cx="60" cy="90" r="4" fill="${Y}" stroke="#8a6a25"/></svg>`;
 
-  const CONTACT_ICON = { zalo: "Zalo", facebook: "f", upwork: "Up", email: "@", whatsapp: "W", github: "GH" };
+  const CONTACT_ICON = { zalo: "Zalo", facebook: "f", upwork: "Up", email: "@", whatsapp: "W", github: "GH", discord: "DC" };
 
   function contactsHTML(list) {
-    return list.map((c) =>
-      `<a class="contact" href="${c.href}" target="_blank" rel="noopener"><span class="ic ${c.id}">${CONTACT_ICON[c.id] || "•"}</span>` +
-      `<span><b>${c.label}</b><span>${c.value}</span></span></a>`).join("");
+    return list.map((c) => {
+      const inner = `<span class="ic ${c.id}">${CONTACT_ICON[c.id] || "•"}</span><span><b>${c.label}</b><span>${c.value}</span></span>`;
+      return c.copy
+        ? `<button class="contact" type="button" data-copy="${c.copy}" title="Copy">${inner}</button>`
+        : `<a class="contact" href="${c.href}" target="_blank" rel="noopener">${inner}</a>`;
+    }).join("");
   }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-copy]");
+    if (!b) return;
+    const v = b.dataset.copy, sp = b.querySelector("span span");
+    const done = () => { const o = sp.textContent; sp.textContent = (window.I18N ? I18N.u("copied") : "Copied!") + " " + v; setTimeout(() => (sp.textContent = o), 1600); };
+    try { navigator.clipboard.writeText(v).then(done, done); } catch (err) { done(); }
+  });
 
   function lights() {
     if (window.DECOR) return window.DECOR.init();
@@ -86,5 +98,30 @@
     return v.yt ? `https://i.ytimg.com/vi/${v.yt}/hqdefault.jpg` : "";
   }
 
-  window.KIT = { ICONS, WREATH, contactsHTML, lights, snow, ytThumb };
+  // shared YouTube modal player
+  function player() {
+    let modal = document.getElementById("modal");
+    if (!modal) {
+      modal = document.createElement("div");
+      modal.className = "modal"; modal.id = "modal"; modal.setAttribute("role", "dialog");
+      modal.innerHTML = `<div class="box" id="box"><button class="close" aria-label="Close">✕</button><div class="label"></div></div>`;
+      document.body.appendChild(modal);
+    }
+    const box = modal.querySelector(".box"), lbl = modal.querySelector(".label");
+    const close = () => { modal.classList.remove("on"); box.querySelector("iframe")?.remove(); };
+    modal.querySelector(".close").onclick = close;
+    modal.onclick = (e) => { if (e.target === modal) close(); };
+    addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+    return (ytId, vertical, label) => {
+      box.querySelector("iframe")?.remove();
+      box.classList.toggle("v", !!vertical);
+      const f = document.createElement("iframe");
+      f.src = `https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0`;
+      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      f.allowFullscreen = true;
+      box.prepend(f); lbl.textContent = label || ""; modal.classList.add("on");
+    };
+  }
+
+  window.KIT = { ICONS, WREATH, contactsHTML, lights, snow, ytThumb, player };
 })();

@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bao's Motion Kitchen — Video Editing & 2D Animation Menu</title>
+  <title>Bao Phan's Motion Kitchen — Video Editing & 2D Animation</title>
   <meta name="description" content="Bao Phan — video editor & 2D animator. Order stickman explainers, anime YouTube edits, mobile game ads and motion graphics from a retro holiday menu.">
-  <meta property="og:title" content="Bao's Motion Kitchen — Holiday Menu">
+  <meta property="og:title" content="Bao Phan's Motion Kitchen">
   <meta property="og:description" content="Video editing & 2D animation, served fresh. Stickman, anime explainers, game ads, motion graphics.">
   <meta property="og:image" content="assets/chef.jpg">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
@@ -15,11 +15,12 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/decor.css">
   <link rel="stylesheet" href="css/polish.css">
+  <link rel="stylesheet" href="css/v4.css">
 </head>
 <body>
   <div class="topbar">
     <a class="brand" href="index.html">BAO PHAN<small>MOTION KITCHEN</small></a>
-    <a class="pill" href="#contact"><span class="dot"></span><span id="avail"></span></a>
+    <div class="top-right"><a class="pill ghost" href="library.html" id="libLink">📚</a><div class="lang" id="lang"></div><a class="pill" href="#contact"><span class="dot"></span><span id="avail"></span></a></div>
   </div>
 
   <main class="stage" aria-label="Interactive menu">
@@ -37,9 +38,10 @@
 
   <main class="mobile-menu" id="mobile" aria-label="Menu pages"></main>
 
-  <footer class="foot">Use ◀ ▶ or tap the pages to turn · Built with love &amp; After Effects energy</footer>
+  <footer class="foot" id="foot"></footer>
 
   <script src="js/data.js"></script>
+  <script src="js/i18n.js"></script>
   <script src="js/decor.js"></script>
   <script src="js/common.js"></script>
   <script src="js/menu.js"></script>
