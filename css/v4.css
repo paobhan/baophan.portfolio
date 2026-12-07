@@ -102,3 +102,17 @@ button.contact{text-align:left;width:100%;cursor:pointer}
 .sides li > span:first-child{flex:0 1 auto}
 .dish-page{padding-top:150px}
 @media (max-width:820px){ .dish-page{padding-top:130px} }
+/* lights hang behind the menu, nav button with text */
+.lightstring{z-index:2}
+.stage{z-index:3;padding-top:140px}
+.topbar{z-index:45}
+.pill.ghost{font-size:13px;font-weight:700;padding:8px 14px;background:var(--g-cream);color:#3b2a0c;box-shadow:var(--bevel),0 3px 0 #b89c64,0 8px 14px rgba(0,0,0,.45)}
+@media (max-width:820px){ .pill.ghost{display:inline-flex;padding:6px 10px;font-size:11px} .pill:not(.ghost){display:none} }
+:root{--pw:min(440px, 44vw, calc((100vh - 270px) / 1.42))}
+.stage{padding-top:175px;padding-bottom:40px}
+@media (max-width:820px){ :root{--pw:min(92vw, 440px)} }
+.props.fixed{position:fixed;inset:0;z-index:1}
+.stage{position:relative;z-index:3;overflow:visible}
+.lightstring{z-index:2}
+/* index tabs sit on the left page, away from the top-bar buttons */
+.tabs{left:calc(var(--pw) * -0.5 + 26px)}

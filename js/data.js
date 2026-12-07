@@ -30,9 +30,9 @@ window.SITE = {
      Without a logo file the tile shows the tool name. */
   stats: [
     { value: "7+", label: { en: "years in the kitchen", vi: "năm kinh nghiệm" } },
-    { tool: "After Effects", logo: null, color: "#2b1b4a" },
-    { tool: "Photoshop", logo: null, color: "#0f2b4a" },
-    { tool: "Blender", logo: null, color: "#4a2a10" }
+    { tool: "After Effects", logo: "assets/logos/after-effects.png", color: "#2b1b4a" },
+    { tool: "Photoshop", logo: "assets/logos/photoshop.png", color: "#0f2b4a" },
+    { tool: "Blender", logo: "assets/logos/blender.png", color: "#4a2a10" }
   ],
 
   tools: ["Premiere Pro", "Illustrator", "Spine 2D", "Unity Engine"],

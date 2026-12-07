@@ -130,8 +130,8 @@
       `<div class="prop b2">${PROPS.bauble("#ffd76a", "#a7741a")}</div>` +
       `<div class="prop b3">${PROPS.bauble("#5fd38a", "#155b31")}</div>` +
       Array.from({ length: 18 }, (_, i) => `<i class="confetti" style="left:${(i * 53) % 100}%;top:${55 + ((i * 31) % 40)}%;transform:rotate(${i * 47}deg);background:${["#e8c977", "#c4182b", "#f4e7c9", "#2f8a4a"][i % 4]}"></i>`).join("");
-    const stage = document.querySelector(".stage") || document.body;
-    stage.prepend(box);
+    box.classList.add("fixed");
+    document.body.prepend(box);
   }
 
 
