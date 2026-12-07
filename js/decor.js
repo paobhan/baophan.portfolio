@@ -134,5 +134,40 @@
     stage.prepend(box);
   }
 
-  window.DECOR = { init() { bokeh(); lightString(); if (document.querySelector('.stage')) props(); let t; addEventListener("resize", () => { clearTimeout(t); t = setTimeout(lightString, 200); }); } };
+
+  /* ---------- pseudo-3D bevel for flat SVG shapes ---------- */
+  function filters() {
+    if (document.getElementById("bv")) return;
+    const f = (id, sd, sc) => `<filter id="${id}" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">` +
+      `<feGaussianBlur in="SourceAlpha" stdDeviation="${sd}" result="b"/>` +
+      `<feDiffuseLighting in="b" surfaceScale="${sc}" diffuseConstant="1.15" lighting-color="#fff" result="d"><feDistantLight azimuth="235" elevation="38"/></feDiffuseLighting>` +
+      `<feComposite in="d" in2="SourceAlpha" operator="in" result="d2"/>` +
+      `<feComposite in="SourceGraphic" in2="d2" operator="arithmetic" k1="1.45" k2="0" k3="0" k4="0" result="lit"/>` +
+      `<feSpecularLighting in="b" surfaceScale="${sc}" specularConstant=".75" specularExponent="22" lighting-color="#fff" result="s"><feDistantLight azimuth="235" elevation="42"/></feSpecularLighting>` +
+      `<feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/>` +
+      `<feComposite in="lit" in2="s2" operator="arithmetic" k2="1" k3=".55"/></filter>`;
+    const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    s.setAttribute("width", "0"); s.setAttribute("height", "0"); s.style.position = "absolute";
+    s.innerHTML = `<defs>${f("bv", 3.2, 5)}${f("bvs", 1.6, 3)}</defs>`;
+    document.body.prepend(s);
+  }
+  function shade(root) {
+    filters();
+    const sets = [
+      [".prop:not(.sprig-l):not(.sprig-r) svg", "bv"],
+      [".dish svg, .dish-head svg", "bvs"],
+      [".wreath", "bvs"]
+    ];
+    for (const [sel, id] of sets) {
+      (root || document).querySelectorAll(sel).forEach((svg) => {
+        svg.querySelectorAll("path,circle,ellipse,rect").forEach((el) => {
+          if (el.closest(".flame,.steam,clipPath,defs")) return;
+          if ((el.getAttribute("fill") || "") === "none") return;
+          el.setAttribute("filter", `url(#${id})`);
+        });
+      });
+    }
+  }
+
+  window.DECOR = { shade, init() { bokeh(); lightString(); if (document.querySelector('.stage')) props(); shade(); let t; addEventListener("resize", () => { clearTimeout(t); t = setTimeout(lightString, 200); }); } };
 })();
