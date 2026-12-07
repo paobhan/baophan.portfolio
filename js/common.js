@@ -40,6 +40,7 @@
   }
 
   function lights() {
+    if (window.DECOR) return window.DECOR.init();
     const el = document.createElement("div");
     el.className = "lights";
     const cols = ["#ff5a4f", "#ffd36a", "#5fd38a", "#6ab8ff", "#ff8ad1"];

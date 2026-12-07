@@ -15,9 +15,10 @@
   // each entry = one face (page); order = reading order
   const P = {
     cover:
-      `<div class="face front cover" data-open>${K.WREATH}<div class="est">${S.established}</div>` +
-      `<h1>${S.kitchen.replace("'s ", "'s<br>")}<span>Holiday Menu</span></h1><div class="rule"></div>` +
-      `<div class="sub">${S.tagline}</div><div class="tap">TAP TO OPEN</div></div>`,
+      `<div class="face front cover" data-open><i class="leather-stitch"></i><i class="leather-panel"></i><i class="corner tr"></i><i class="corner br"></i>` +
+      `${K.WREATH}<div class="est">${S.established}</div>` +
+      `<h1>${S.kitchen.replace("'s ", "'s<br>")}</h1><div class="rule"></div>` +
+      `<div class="sub">${S.tagline}</div><div class="plate">HOLIDAY MENU</div><div class="tap">TAP TO OPEN</div></div>`,
 
     chef:
       `<div class="face back page">${head("A note from the chef", "Welcome in")}` +
@@ -68,7 +69,7 @@
       `<div class="meta">${S.availability}<br>${S.location}</div><div class="page-num">— 7 —</div></div>`,
 
     backcover:
-      `<div class="face back back-cover">${K.WREATH}<h2 style="font-family:var(--title);font-size:30px;color:var(--gold-l)">Thank you<br>for dining with us</h2>` +
+      `<div class="face back back-cover"><i class="leather-stitch"></i><i class="leather-panel"></i><i class="corner tl"></i><i class="corner bl"></i>${K.WREATH}<h2 style="font-family:var(--title);font-size:30px;color:var(--gold-l)">Thank you<br>for dining with us</h2>` +
       `<p>MERRY CHRISTMAS &amp; HAPPY NEW YEAR</p><p style="font-size:11px">© ${new Date().getFullYear()} ${S.name}</p></div>`
   };
 
@@ -78,7 +79,7 @@
 
   const book = document.getElementById("book");
   book.innerHTML = LEAVES.map((l, i) => `<div class="leaf" data-i="${i}">${P[l[0]]}${P[l[1]]}</div>`).join("") +
-    `<div class="book-edge"></div><div class="book-shadow"></div>`;
+    `<div class="book-edge"></div><div class="ribbon-mark"></div><div class="book-shadow"></div>`;
   const leaves = [...book.querySelectorAll(".leaf")];
 
   const tabs = document.getElementById("tabs");
@@ -103,6 +104,7 @@
     document.querySelector(".controls").classList.toggle("show", cur > 0);
     prev.disabled = cur === 0; next.disabled = cur === leaves.length;
     label.textContent = names[cur];
+    tabs.querySelectorAll("button").forEach((b) => b.classList.toggle("on", +b.dataset.go === cur));
   }
   function go(n) { cur = Math.max(0, Math.min(leaves.length, n)); render(); }
 
