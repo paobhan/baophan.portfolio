@@ -20,7 +20,7 @@
       back: "◀ Back to the menu", mainCourse: "Main course", watch: "▶ Watch", breakdown: "⚙ Breakdown",
       soon: "FRESH SAMPLE<br>COMING SOON", seeHow: "See how it was made", bdSoon: "Breakdown coming soon",
       alsoMenu: "Also on the menu", hungry: "Hungry for this dish?", hungryLead: "Send me your script or reference — I'll reply with a quote within 24 hours.",
-      library: "Library", libTitle: "The Library", libLead: "My favourite pieces, pegged on the line. Click a photo to play.",
+      library: "Library", menu: "Menu", libTitle: "The Library", libLead: "My favourite pieces, pegged on the line. Click a photo to play.",
       copied: "Copied!", years: "years"
     },
     vi: {
@@ -42,7 +42,7 @@
       back: "◀ Quay lại thực đơn", mainCourse: "Món chính", watch: "▶ Xem", breakdown: "⚙ Breakdown",
       soon: "VIDEO MẪU<br>SẮP CÓ", seeHow: "Xem cách làm", bdSoon: "Breakdown sắp có",
       alsoMenu: "Các món khác", hungry: "Muốn gọi món này?", hungryLead: "Gửi mình kịch bản hoặc video mẫu — mình báo giá trong 24 giờ.",
-      library: "Thư viện", libTitle: "Thư viện", libLead: "Những video mình tâm đắc nhất, kẹp trên dây. Bấm vào ảnh để xem.",
+      library: "Thư viện", menu: "Thực đơn", libTitle: "Thư viện", libLead: "Những video mình tâm đắc nhất, kẹp trên dây. Bấm vào ảnh để xem.",
       copied: "Đã sao chép!", years: "năm"
     }
   };
@@ -68,6 +68,8 @@
   function renderToggle() {
     const el = document.getElementById("lang");
     if (!el) return;
+    const nav = document.getElementById("libLink");
+    if (nav) nav.textContent = nav.getAttribute("href").startsWith("library") ? UI[lang].library : UI[lang].menu;
     el.innerHTML = ["en", "vi"].map((l) => `<button data-l="${l}" class="${l === lang ? "on" : ""}">${l === "en" ? "EN" : "VI"}</button>`).join("");
   }
   document.addEventListener("click", (e) => { const b = e.target.closest("#lang [data-l]"); if (b && b.dataset.l !== lang) setLang(b.dataset.l); });
