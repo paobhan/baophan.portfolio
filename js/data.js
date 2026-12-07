@@ -7,7 +7,10 @@
 
    Video fields:
      yt        : YouTube video id (the part after watch?v= or /shorts/)
-     drive     : Google Drive link (used if there is no yt id)
+     gd        : Google Drive file id (plays in the site player; thumbnail auto)
+    drive     : Google Drive link (opens in a new tab, used if no yt / gd)
+    ar        : aspect ratio when not 16:9 or 9:16, e.g. "4/5", "1/1"
+    best      : (on a dish) index of the video shown on the hover note; default 0
      vertical  : true for 9:16 videos (Shorts / Reels / TikTok)
      breakdown : YouTube id of the breakdown video, or null
      thumb     : optional custom thumbnail path (otherwise YouTube's)
@@ -68,7 +71,13 @@ window.SITE = {
       price: "from $25", unit: { en: "per minute", vi: "mỗi phút" },
       tags: ["YouTube", "2D", "Duik"],
       videos: [
-        { title: "Stickman explainer sample", client: "YouTube channel", year: 2026, yt: null, breakdown: null } /* PLACEHOLDER */
+        { title: "Why It Sucks to Be… Carthage", client: "YouTube history channel", year: 2026, gd: "1JtfFfa3kl3tD-pRVBEQQVwtBYCTxltEF", breakdown: null },
+        { title: "How to Pitch Your Business Idea", client: "Business explainer channel", year: 2025, gd: "1v3RgaSwEbd_65AEtnt2OFln1ei0NcA3q", breakdown: null },
+        { title: "ETFs vs Index Funds — beginner's guide", client: "Finance explainer channel", year: 2025, gd: "10DqJ4j6xsd4qkRTKBfkTREW8mMf8LXSr", breakdown: null },
+        { title: "Accounting explained", client: "Finance explainer channel", year: 2025, gd: "12mUewrYyx5o-auYiProfG3Y1Is5KNluz", breakdown: null },
+        { title: "10 sections — stickman explainer", client: "YouTube channel", year: 2025, gd: "16cASrXSUFKAgnDsP-0cuBoIsOGMrMrD4", breakdown: null },
+        { title: "60-second stickman sample", client: "Upwork client", year: 2025, gd: "1tSDUjDP59MDcPluiGR9a51IwFDk3kc6t", breakdown: null },
+        { title: "Stickman animation sample", client: "Upwork client", year: 2025, gd: "1nUiXyIAKl83rrOO1bXVG0kuX2NJ_WCzJ", breakdown: null }
       ]
     },
     {
@@ -79,6 +88,10 @@ window.SITE = {
       price: "from $15", unit: { en: "per minute", vi: "mỗi phút" },
       tags: ["YouTube", "Long-form", "SFX"],
       videos: [
+        { title: "What if Yoriichi fights Kokushibo", client: "Anime YouTube channel", year: 2024, gd: "1uIKVVPxbD9NCzcHvDY_xVrqvbWEGEHO_", breakdown: null },
+        { title: "What if Tanjiro was the demon instead of Nezuko", client: "Anime YouTube channel", year: 2024, gd: "18JbhAOrxvUh3taxuiXgY1Qgr7JJXvm9N", breakdown: null },
+        { title: "Anime explainer #2", client: "Anime YouTube channel", year: 2024, gd: "1jAHw1fm6FrgCpibSkNk6UJ50UM0kBE8E", breakdown: null },
+        { title: "Anime explainer #4", client: "Anime YouTube channel", year: 2024, gd: "1L0O9o5aw8zNeFHUV6IKqxWBSyAOq-y8K", breakdown: null },
         { title: "The Strongest Pirate From Each of the Four Blues", client: "TheDonPiece", year: 2026, yt: null, breakdown: null } /* PLACEHOLDER */
       ]
     },
@@ -91,9 +104,20 @@ window.SITE = {
       tags: ["CPI", "Spine 2D", "4 sizes"],
       videos: [
         { title: "Goods Mansion — Ad #8", client: "7Swords Studio", year: 2025, yt: "1p-kqajYlFI", vertical: true, breakdown: null },
-        { title: "Train Blast — CPI videos", client: "7Swords Studio", year: 2024, drive: "https://drive.google.com/drive/folders/1c9qLR6ncicTX5e1cYzvZ7DObsu9EHftq?usp=sharing", thumb: "assets/trainblast.jpg", breakdown: null },
+        { title: "Goods Mansion — Promo", client: "7Swords Studio", year: 2025, gd: "1gViXE2gGd9_fbInxX-nGQONhx28ML0lM", vertical: true, breakdown: null },
+        { title: "Match Star 3D — Werewolf", client: "7Swords Studio", year: 2025, gd: "1XOTp9-FJiTSms-CqCciUVtaKTN6V8ZUA", vertical: true, breakdown: null },
+        { title: "Match Star 3D — Detective", client: "7Swords Studio", year: 2025, gd: "1nwEN6Z52quiA84u6K0gj666lLe9ekmha", breakdown: null },
+        { title: "Match Star 3D — Crime Scene", client: "7Swords Studio", year: 2025, gd: "1hKUNSbUCjePXN50r4-hD_DAGe3lbbYGu", breakdown: null },
+        { title: "Match Star 3D — Lost Island", client: "7Swords Studio", year: 2025, gd: "1YTg9jkd-p80nN1eQvSN1V9w0DFZc8cEU", breakdown: null },
+        { title: "Match Star 3D — Wake Up", client: "7Swords Studio", year: 2025, gd: "1oXFsegJ0VLCFF0BLwcHBM_c97y1gu7Hg", breakdown: null },
+        { title: "Match Star 3D — Sad Birthday", client: "7Swords Studio", year: 2025, gd: "17_YGuviQhoz4uOwEWFTsKPbyYJ-bFQXh", vertical: true, breakdown: null },
+        { title: "Match Star 3D — Cheating (v1)", client: "7Swords Studio", year: 2025, gd: "1pWFIVOFpuGDuZMuVo4Pd2kWlkqi2dA5_", vertical: true, breakdown: null },
+        { title: "Match Star 3D — Cheating (v2)", client: "7Swords Studio", year: 2025, gd: "1cJCZigffuOcng8OuQASmQi7EylI52KG5", vertical: true, breakdown: null },
+        { title: "Train Blast — CPI win (9:16)", client: "7Swords Studio", year: 2024, gd: "1NsHog8fAv9EoGRAfxF6DXKxoihIQIisL", vertical: true, breakdown: null },
+        { title: "Train Blast — CPI win (4:5)", client: "7Swords Studio", year: 2024, gd: "1EM5_pc2hvhE40dBjDW-xEzRgDqBYH2-6", ar: "4/5", breakdown: null },
+        { title: "Train Blast — CPI win (1:1)", client: "7Swords Studio", year: 2024, gd: "1mvfdmNejjt6KD_H2iecA0ggQVxpsaXyW", ar: "1/1", breakdown: null },
         { title: "Match Star 3D — Video 2", client: "7Swords Studio", year: 2025, yt: null, breakdown: null }, /* PLACEHOLDER + breakdown */
-        { title: "Match Star 3D — Video 8", client: "7Swords Studio", year: 2025, yt: null, breakdown: null }  /* PLACEHOLDER + breakdown */
+        { title: "Match Star 3D — Video 8", client: "7Swords Studio", year: 2025, yt: null, breakdown: null } /* PLACEHOLDER + breakdown */
       ]
     },
     {
@@ -104,7 +128,14 @@ window.SITE = {
       price: "from $100", unit: { en: "per 30 sec", vi: "mỗi 30 giây" },
       tags: ["Vector", "Brand", "Explainer"],
       videos: [
-        { title: "International Women's Day animation", client: "The Story Communication", year: 2020, yt: "ygnVhhF7jbU", breakdown: null }
+        { title: "EOP explainer video", client: "Upwork client", year: 2025, gd: "15cAm8oq6Tv9tUt4j7aBQqpFkMKK7RM4A", breakdown: null },
+        { title: "International Women's Day animation", client: "The Story Communication", year: 2020, yt: "ygnVhhF7jbU", breakdown: null },
+        { title: "Wolf Co. promotion", client: "Brand promo", year: 2025, gd: "1dOwp1_KgrRazAu8zL54VCkDkkN1BXtZk", vertical: true, breakdown: null },
+        { title: "City promotion", client: "Brand promo", year: 2025, gd: "1w6dxgmAJqshlp-Ww9dvhQBCUQENoCS0Z", vertical: true, breakdown: null },
+        { title: "Map & location animation", client: "Motion graphic test", year: 2025, gd: "1Kj2wQgYt3DmXb-dvpwSi9HHiNbvr_xhp", breakdown: null },
+        { title: "Pickdi motion graphic", client: "Motion graphic test", year: 2025, gd: "1CLEOKbF6zGj4HwMEP2mULldd2WwRts8P", vertical: true, breakdown: null },
+        { title: "Short intro", client: "Brand promo", year: 2025, gd: "10upA8ifopeWNwrsjEdyd2JySrxjP7rPm", breakdown: null },
+        { title: "Character animation workflow", client: "Process reel", year: 2025, gd: "1qsbA2CzN4U7CnaAwZu_qfKyuxbCdHdKP", breakdown: null }
       ]
     },
     {
@@ -115,7 +146,10 @@ window.SITE = {
       price: "from $30", unit: { en: "per video", vi: "mỗi video" },
       tags: ["Captions", "B-roll", "Podcast"],
       videos: [
-        { title: "Talking head sample", client: "Coming soon", year: 2026, yt: null, vertical: true, breakdown: null } /* PLACEHOLDER */
+        { title: "Talking head reel #1", client: "Coach / creator", year: 2025, gd: "17nFIw419KHNA-1MzLXR_IzwIXZEUYU8v", vertical: true, breakdown: null },
+        { title: "Talking head reel #2", client: "Coach / creator", year: 2025, gd: "1MxowqdtZrhhiTFrs5XyLo74AKozElgL3", vertical: true, breakdown: null },
+        { title: "Talking head reel #3", client: "Coach / creator", year: 2025, gd: "1yQzLuQV9NsKMi_KRRAcxw_Olm0HaA04E", ar: "4/5", breakdown: null },
+        { title: "Talking head reel #4", client: "Coach / creator", year: 2025, gd: "1sviJ6GO1fMRlldZEeawzcIzM6EMIV9fy", vertical: true, breakdown: null }
       ]
     },
     {
@@ -126,7 +160,8 @@ window.SITE = {
       price: "from $150", unit: { en: "per 15 sec", vi: "mỗi 15 giây" },
       tags: ["Blender", "Product", "Loop"],
       videos: [
-        { title: "3D donut & beach render", client: "Personal", year: 2025, yt: null, breakdown: null } /* PLACEHOLDER */
+        { title: "Beach island loop", client: "Personal · Blender", year: 2025, gd: "10JHIAd5zNSaQ2FL-KyUrrJnclR20CKJa", ar: "4/3", breakdown: null },
+        { title: "Donut product shot", client: "Personal · Blender", year: 2025, gd: "1qBXtVKq24bIK0vAQT7yYFUJwDytlWVH1", breakdown: null }
       ]
     },
     {
@@ -137,7 +172,10 @@ window.SITE = {
       price: "from $80", unit: { en: "per video", vi: "mỗi video" },
       tags: ["App", "Template", "Resize"],
       videos: [
-        { title: "App promo — portrait conversion", client: "Upwork client", year: 2024, yt: "75vYshG4dUg", vertical: true, breakdown: null }
+        { title: "Website promo", client: "Upwork client", year: 2025, gd: "1kN-9vBhwo99xHS5LVXQE7iLfSmyfjXRw", breakdown: null },
+        { title: "App promotion", client: "Upwork client", year: 2025, gd: "1FIDH5evlSTDT9im_VJsWGdDPn7Hu4q8U", vertical: true, breakdown: null },
+        { title: "App promo — portrait conversion", client: "Upwork client", year: 2024, yt: "75vYshG4dUg", vertical: true, breakdown: null },
+        { title: "Website background loop", client: "Upwork client", year: 2025, gd: "1BEDTu08zWzLKQMKt4_1S5pFE5XuaFm8k", breakdown: null }
       ]
     },
     {

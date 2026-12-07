@@ -21,7 +21,8 @@
       soon: "FRESH SAMPLE<br>COMING SOON", seeHow: "See how it was made", bdSoon: "Breakdown coming soon",
       alsoMenu: "Also on the menu", hungry: "Hungry for this dish?", hungryLead: "Send me your script or reference — I'll reply with a quote within 24 hours.",
       library: "Library", menu: "Menu", libTitle: "The Library", libLead: "My favourite pieces, pegged on the line. Click a photo to play.",
-      copied: "Copied!", years: "years"
+      copied: "Copied!", years: "years",
+      chefPick: "Chef's pick", seeAll: "See all samples", playNow: "Play"
     },
     vi: {
       tapOpen: "CHẠM ĐỂ MỞ", holiday: "THỰC ĐƠN MÙA LỄ",
@@ -43,7 +44,8 @@
       soon: "VIDEO MẪU<br>SẮP CÓ", seeHow: "Xem cách làm", bdSoon: "Breakdown sắp có",
       alsoMenu: "Các món khác", hungry: "Muốn gọi món này?", hungryLead: "Gửi mình kịch bản hoặc video mẫu — mình báo giá trong 24 giờ.",
       library: "Thư viện", menu: "Thực đơn", libTitle: "Thư viện", libLead: "Những video mình tâm đắc nhất, kẹp trên dây. Bấm vào ảnh để xem.",
-      copied: "Đã sao chép!", years: "năm"
+      copied: "Đã sao chép!", years: "năm",
+      chefPick: "Món tâm đắc", seeAll: "Xem tất cả video mẫu", playNow: "Phát"
     }
   };
 

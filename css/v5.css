@@ -1,0 +1,105 @@
+/* v5 — richer hover states, chef's-pick note, Drive/aspect-aware player */
+
+/* ---------- modal: any aspect ratio + zoom-in ---------- */
+.modal .box{aspect-ratio:var(--ar,16/9);will-change:transform}
+.modal .box.v{width:auto;height:min(86vh,900px);aspect-ratio:var(--ar,9/16)}
+
+/* ---------- shared hover language: lift, glow, shine sweep ---------- */
+.pill,.btn,.libbtn,.controls button,.lang button,.tabs button,.contact,.nmore,.dish-page .other a,#other a{
+  transition:transform .22s cubic-bezier(.3,1.6,.5,1),box-shadow .22s ease,filter .22s ease,background-color .22s ease,color .2s ease}
+.pill,.btn,.libbtn{position:relative;overflow:hidden;isolation:isolate}
+.pill::after,.btn::after,.libbtn::after{content:"";position:absolute;inset:-2px;z-index:-1;pointer-events:none;
+  background:linear-gradient(105deg,transparent 30%,rgba(255,250,230,.55) 48%,rgba(255,255,255,.15) 54%,transparent 70%);
+  transform:translateX(-120%);transition:transform .6s ease}
+.pill:hover::after,.btn:not(:disabled):hover::after,.libbtn:hover::after{transform:translateX(120%)}
+
+.pill:hover{transform:translateY(-3px) rotate(-1.2deg);filter:brightness(1.07) saturate(1.1);
+  box-shadow:var(--bevel),0 6px 0 #6e541b,0 14px 22px rgba(0,0,0,.5),0 0 22px rgba(255,214,120,.35)}
+.pill.ghost:hover{box-shadow:var(--bevel),0 6px 0 #b89c64,0 14px 22px rgba(0,0,0,.5),0 0 22px rgba(255,236,190,.35)}
+.pill:active{transform:translateY(1px);transition-duration:.06s}
+.pill .dot{animation:dotPulse 2.2s ease-in-out infinite}
+@keyframes dotPulse{0%,100%{box-shadow:0 0 0 3px rgba(47,138,74,.25)}50%{box-shadow:0 0 0 6px rgba(95,211,138,.12),0 0 10px #5fd38a}}
+
+.btn:not(:disabled):hover{transform:translateY(-3px) scale(1.03);filter:brightness(1.12)}
+.btn.red:not(:disabled):hover{box-shadow:var(--bevel),0 6px 0 #3e0a0d,0 12px 18px rgba(142,31,36,.45)}
+.btn.green:not(:disabled):hover{box-shadow:var(--bevel),0 6px 0 #0a1810,0 12px 18px rgba(29,59,42,.5)}
+.btn:not(:disabled):active{transform:translateY(1px) scale(.98);transition-duration:.06s}
+.btn:disabled{filter:grayscale(.5) opacity(.6);cursor:not-allowed}
+
+.libbtn:hover{transform:translateY(-3px) rotate(-1.5deg) scale(1.04);filter:brightness(1.08)}
+.libbtn:hover .pins{animation:swing .6s ease-in-out}
+@keyframes swing{0%,100%{transform:rotate(0)}30%{transform:rotate(-14deg)}65%{transform:rotate(9deg)}}
+
+.controls button:not(:disabled):hover{transform:translateY(-3px) scale(1.1);filter:brightness(1.1);
+  box-shadow:var(--bevel),0 6px 0 #5e4315,0 10px 16px rgba(0,0,0,.45),0 0 16px rgba(255,214,120,.45)}
+.controls #prev:not(:disabled):hover{transform:translate(-3px,-3px) scale(1.1)}
+.controls #next:not(:disabled):hover{transform:translate(3px,-3px) scale(1.1)}
+
+.lang button:not(.on):hover{color:#fff4d4;background:rgba(232,201,119,.18);transform:translateY(-1px)}
+
+.tabs button:hover{transform:translateY(-6px);filter:brightness(1.15)}
+.tabs button.on:hover{transform:translateY(-2px)}
+
+.contact:hover{transform:translateY(-3px) rotate(-.6deg);box-shadow:0 8px 16px rgba(60,30,10,.25)}
+.contact:hover .ic{animation:icBounce .5s cubic-bezier(.3,1.8,.5,1)}
+@keyframes icBounce{0%{transform:scale(1)}40%{transform:scale(1.18) rotate(-8deg)}100%{transform:scale(1)}}
+
+#other a:hover{transform:translateY(-2px);filter:brightness(1.1)}
+
+/* dish rows: warm highlight bar + icon wiggle */
+.dish{position:relative}
+.dish::before{content:"";position:absolute;left:0;top:18%;bottom:18%;width:3px;border-radius:3px;background:var(--g-red,#8e1f24);
+  transform:scaleY(0);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.dish:hover::before{transform:scaleY(1)}
+.dish svg{transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.dish:hover svg{transform:rotate(-8deg) scale(1.12)}
+.dish:hover .pr{color:#b3262c}
+
+/* dish page cards */
+.thumb .play{transition:transform .25s cubic-bezier(.3,1.6,.5,1),box-shadow .25s}
+.thumb:hover .play{transform:scale(1.15);box-shadow:0 0 0 10px rgba(255,255,255,.18),0 0 24px rgba(255,200,120,.5)}
+.thumb::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,transparent 40%,rgba(0,0,0,.35));opacity:0;transition:opacity .25s}
+.thumb:hover::after{opacity:1}
+
+/* ---------- chef's pick note ---------- */
+.chefnote{position:fixed;z-index:60;left:0;top:0;width:250px;padding:16px 14px 12px;border-radius:3px;color:#2b1d14;
+  font-family:Inter,system-ui,sans-serif;
+  background:var(--tex-paper,none),linear-gradient(180deg,#fdf6e3,#f6ead0 55%,#ecdbb6);background-size:260px 260px,auto;
+  box-shadow:0 1px 0 #fffaf0 inset,0 -2px 0 rgba(150,110,60,.18) inset,0 18px 34px rgba(0,0,0,.5),0 4px 10px rgba(0,0,0,.3);
+  opacity:0;pointer-events:none;visibility:hidden;
+  transform:translateX(-46px) rotate(-6deg) scale(.86);transform-origin:0 50%;
+  transition:opacity .22s ease,transform .38s cubic-bezier(.25,1.5,.45,1),visibility 0s linear .38s}
+.chefnote.left{transform:translateX(46px) rotate(6deg) scale(.86);transform-origin:100% 50%}
+.chefnote.on{opacity:1;pointer-events:auto;visibility:visible;transform:rotate(2deg);transition-delay:0s}
+.chefnote.left.on{transform:rotate(-2deg)}
+.chefnote.pop{animation:notePop .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes notePop{0%{filter:brightness(1.08)}40%{scale:1.04}100%{scale:1}}
+/* ruled-paper lines + folded corner */
+.chefnote::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:repeating-linear-gradient(180deg,transparent 0 21px,rgba(120,90,50,.09) 21px 22px)}
+.chefnote::after{content:"";position:absolute;right:0;bottom:0;width:22px;height:22px;
+  background:linear-gradient(135deg,#d9c497 0 50%,transparent 50%);box-shadow:-2px -2px 4px rgba(0,0,0,.12)}
+.chefnote .tape{position:absolute;left:50%;top:-11px;width:86px;height:24px;transform:translateX(-50%) rotate(-3deg);
+  background:linear-gradient(180deg,rgba(214,73,73,.78),rgba(176,44,48,.78));
+  box-shadow:0 2px 4px rgba(0,0,0,.2);clip-path:polygon(3% 0,97% 4%,100% 50%,97% 100%,2% 96%,0 50%)}
+.chefnote .tape::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 8px,rgba(255,255,255,.18) 8px 10px)}
+.chefnote .nk{position:relative;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#8e1f24;text-align:center;margin:2px 0 8px}
+.chefnote .nshot{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:16/10;border-radius:3px;cursor:pointer;
+  background:#1a120d center/cover no-repeat;border:5px solid #fffdf6;box-shadow:0 3px 8px rgba(0,0,0,.35);overflow:hidden}
+.chefnote .nshot.tall{aspect-ratio:4/5;width:78%;margin:0 auto}
+.chefnote .nshot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.35));transition:opacity .2s}
+.chefnote .nplay{position:relative;z-index:1;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 30%,#c9454b,#8e1f24 55%,#5c1216);box-shadow:0 0 0 5px rgba(255,255,255,.25),0 6px 14px rgba(0,0,0,.45);
+  transition:transform .25s cubic-bezier(.3,1.6,.5,1),box-shadow .25s}
+.chefnote .nshot:hover .nplay{transform:scale(1.15);box-shadow:0 0 0 9px rgba(255,255,255,.2),0 0 26px rgba(255,190,110,.7)}
+.chefnote .nshot:disabled{cursor:default;background-image:repeating-linear-gradient(45deg,#1d3b2a 0 14px,#183224 14px 28px)}
+.chefnote .nsoon{position:relative;z-index:1;color:#f4e7c9;font-size:11px;font-weight:700;letter-spacing:.1em;text-align:center;line-height:1.5}
+.chefnote .nt{position:relative;font-size:14px;font-weight:700;line-height:1.25;margin:9px 2px 2px;letter-spacing:-.01em}
+.chefnote .nw{position:relative;font-size:11px;color:#6b5440;margin:0 2px}
+.chefnote .nmore{position:relative;display:inline-block;margin:8px 2px 0;font-size:11.5px;font-weight:700;color:#1d3b2a;text-decoration:none;border-bottom:1.5px dashed rgba(29,59,42,.5)}
+.chefnote .nmore:hover{color:#8e1f24;border-color:#8e1f24;transform:translateX(3px)}
+
+@media (prefers-reduced-motion: reduce){
+  .chefnote,.chefnote.left{transition:opacity .2s}
+  .pill::after,.btn::after,.libbtn::after{display:none}
+}
