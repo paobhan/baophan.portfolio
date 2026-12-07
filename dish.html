@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bao's Motion Kitchen</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Special+Elite&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="topbar">
+    <a class="brand" href="index.html">BAO PHAN<small>MOTION KITCHEN</small></a>
+    <a class="pill" href="index.html#contact"><span class="dot"></span><span id="avail"></span></a>
+  </div>
+
+  <div class="dish-page">
+    <a class="back-link" href="index.html#menu">◀ Back to the menu</a>
+    <header class="dish-head" id="head"></header>
+    <section class="grid" id="grid" aria-label="Sample videos"></section>
+    <section class="other"><h2>Also on the menu</h2><div class="chips" id="other"></div></section>
+    <section class="cta"><h2>Hungry for this dish?</h2><p>Send me your script or reference — I'll reply with a quote within 24 hours.</p><div class="contacts" id="cta"></div></section>
+  </div>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true">
+    <div class="box" id="box"><button class="close" id="close" aria-label="Close">✕</button><div class="label" id="mlabel"></div></div>
+  </div>
+
+  <footer class="foot">© <span id="yr"></span> Bao Phan · Bao's Motion Kitchen</footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/dish.js"></script>
+</body>
+</html>
