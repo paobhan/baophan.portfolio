@@ -59,4 +59,5 @@
   document.getElementById("other").innerHTML = S.dishes.filter((x) => x.id !== d.id)
     .map((x) => `<a href="dish.html?d=${x.id}">${x.name} · ${x.price}</a>`).join("");
   document.getElementById("cta").innerHTML = K.contactsHTML(S.contacts.filter((c) => c.id !== "github"));
+  window.DECOR && DECOR.shade();
 })();

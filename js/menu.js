@@ -134,6 +134,7 @@
   // deep link: index.html#contact
   const HASH = { "#menu": 1, "#sides": 2, "#reviews": 3, "#contact": 4 };
   render();
+  window.DECOR && DECOR.shade();
   if (HASH[location.hash]) setTimeout(() => go(HASH[location.hash]), 400);
   addEventListener("hashchange", () => { if (HASH[location.hash]) go(HASH[location.hash]); });
 })();
