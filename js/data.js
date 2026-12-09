@@ -88,11 +88,13 @@ window.SITE = {
       price: "from $15", unit: { en: "per minute", vi: "mỗi phút" },
       tags: ["YouTube", "Long-form", "SFX"],
       videos: [
+        { title: "The Strongest Pirate From Each of the Four Blues", client: "TheDonPiece", year: 2026, gd: "1PeBywvP_WuU4lDPAjTxvd3gv_C__fYe8", breakdown: null },
+        { title: "The Biggest Conspiracy Theories in One Piece", client: "TheDonPiece", year: 2026, gd: "16Vx4VCHut7d7TPLaUoYuglkLBi0hJEpP", breakdown: null },
+        { title: "The Worst Devil Fruits (demo)", client: "TheDonPiece", year: 2026, gd: "1bdJRAhvS50nkV17YP91oO_uAUcO44J_y", breakdown: null },
         { title: "What if Yoriichi fights Kokushibo", client: "Anime YouTube channel", year: 2024, gd: "1uIKVVPxbD9NCzcHvDY_xVrqvbWEGEHO_", breakdown: null },
         { title: "What if Tanjiro was the demon instead of Nezuko", client: "Anime YouTube channel", year: 2024, gd: "18JbhAOrxvUh3taxuiXgY1Qgr7JJXvm9N", breakdown: null },
-        { title: "Anime explainer #2", client: "Anime YouTube channel", year: 2024, gd: "1jAHw1fm6FrgCpibSkNk6UJ50UM0kBE8E", breakdown: null },
-        { title: "Anime explainer #4", client: "Anime YouTube channel", year: 2024, gd: "1L0O9o5aw8zNeFHUV6IKqxWBSyAOq-y8K", breakdown: null },
-        { title: "The Strongest Pirate From Each of the Four Blues", client: "TheDonPiece", year: 2026, yt: null, breakdown: null } /* PLACEHOLDER */
+        { title: "What if demons couldn't regenerate", client: "Anime YouTube channel", year: 2024, gd: "1jAHw1fm6FrgCpibSkNk6UJ50UM0kBE8E", breakdown: null },
+        { title: "What if Yoriichi fought Tanjiro", client: "Anime YouTube channel", year: 2024, gd: "1L0O9o5aw8zNeFHUV6IKqxWBSyAOq-y8K", breakdown: null }
       ]
     },
     {
