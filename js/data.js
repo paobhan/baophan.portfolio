@@ -108,7 +108,7 @@ window.SITE = {
         { title: "Goods Mansion — Ad #8", client: "7Swords Studio", year: 2025, yt: "1p-kqajYlFI", vertical: true, breakdown: null },
         { title: "Goods Mansion — Promo", client: "7Swords Studio", year: 2025, gd: "1gViXE2gGd9_fbInxX-nGQONhx28ML0lM", vertical: true, breakdown: null },
         { title: "Match Star 3D — Werewolf", client: "7Swords Studio", year: 2025, gd: "1XOTp9-FJiTSms-CqCciUVtaKTN6V8ZUA", thumb: "assets/thumbs/ms3d-werewolf.jpg", vertical: true, breakdown: null },
-        { title: "Match Star 3D — Detective", client: "7Swords Studio", year: 2025, gd: "1nwEN6Z52quiA84u6K0gj666lLe9ekmha", breakdown: null },
+        { title: "Match Star 3D — Detective", client: "7Swords Studio", year: 2025, yt: "MW4y34fnB1Y", breakdown: null },
         { title: "Match Star 3D — Crime Scene", client: "7Swords Studio", year: 2025, gd: "1hKUNSbUCjePXN50r4-hD_DAGe3lbbYGu", breakdown: null },
         { title: "Match Star 3D — Lost Island", client: "7Swords Studio", year: 2025, gd: "1YTg9jkd-p80nN1eQvSN1V9w0DFZc8cEU", breakdown: null },
         { title: "Match Star 3D — Wake Up", client: "7Swords Studio", year: 2025, gd: "1oXFsegJ0VLCFF0BLwcHBM_c97y1gu7Hg", breakdown: null },
@@ -265,7 +265,7 @@ window.SITE = {
   library: [
     { title: "Match Star 3D — Lost Island", note: { en: "Mobile game ad · 7Swords", vi: "Quảng cáo game · 7Swords" }, gd: "1YTg9jkd-p80nN1eQvSN1V9w0DFZc8cEU" },
     { title: "SaaS product explainer", note: { en: "Motion graphics", vi: "Motion graphic" }, gd: "1em8IiRy0CQVR_xHnVidasukGuBT0xUWS" },
-    { title: "Match Star 3D — Detective", note: { en: "Mobile game ad · 7Swords", vi: "Quảng cáo game · 7Swords" }, gd: "1nwEN6Z52quiA84u6K0gj666lLe9ekmha" },
+    { title: "Match Star 3D — Detective", note: { en: "Mobile game ad · 7Swords", vi: "Quảng cáo game · 7Swords" }, yt: "MW4y34fnB1Y" },
     { title: "Match Star 3D — Crime Scene", note: { en: "Mobile game ad · 7Swords", vi: "Quảng cáo game · 7Swords" }, gd: "1hKUNSbUCjePXN50r4-hD_DAGe3lbbYGu" },
     { title: "Match Star 3D — Wake Up", note: { en: "Mobile game ad · 7Swords", vi: "Quảng cáo game · 7Swords" }, gd: "1oXFsegJ0VLCFF0BLwcHBM_c97y1gu7Hg" },
     { title: "Match Star 3D — Sad Birthday", note: { en: "Mobile game ad · 7Swords", vi: "Quảng cáo game · 7Swords" }, gd: "17_YGuviQhoz4uOwEWFTsKPbyYJ-bFQXh", vertical: true },
