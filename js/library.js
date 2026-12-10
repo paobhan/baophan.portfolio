@@ -24,14 +24,14 @@
         const y = 10 + (1 - Math.pow(2 * x - 1, 2)) * (sag - 10) / 1.25;   // follow the curve
         const th = K.ytThumb(it);
         return `<figure class="photo" data-i="${i}" style="left:${x * 100}%;top:${y.toFixed(0)}px;--rot:${((i * 53) % 9) - 4}deg;--d:${(i % 5) * 0.4}s">${PEG}` +
-          `<div class="pic" style="${th ? `background-image:url('${th}')` : ""}">${it.yt ? `<span class="play"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z" fill="#f4e7c9"/></svg></span>` : `<span class="ph">🎞</span>`}</div>` +
+          `<div class="pic" style="${th ? `background-image:url('${th}')` : ""}">${K.playable(it) ? `<span class="play"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z" fill="#f4e7c9"/></svg></span>` : `<span class="ph">🎞</span>`}</div>` +
           `<figcaption><b>${t(it.title)}</b><span>${t(it.note)}</span></figcaption></figure>`;
       }).join("") + `</div>`).join("");
     window.DECOR && DECOR.shade();
   }
   lines.addEventListener("click", (e) => {
     const f = e.target.closest(".photo"); if (!f) return;
-    const it = S.library[+f.dataset.i]; if (it.yt) open(it.yt, it.vertical, t(it.title));
+    const it = S.library[+f.dataset.i]; if (K.playable(it)) open(it, f.querySelector(".pic"));
   });
   I.onChange(build);
   let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(build, 200); });
