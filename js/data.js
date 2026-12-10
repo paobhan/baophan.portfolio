@@ -113,8 +113,6 @@ window.SITE = {
         { title: "Match Star 3D — Lost Island", client: "7Swords Studio", year: 2025, gd: "1YTg9jkd-p80nN1eQvSN1V9w0DFZc8cEU", breakdown: null },
         { title: "Match Star 3D — Wake Up", client: "7Swords Studio", year: 2025, gd: "1oXFsegJ0VLCFF0BLwcHBM_c97y1gu7Hg", breakdown: null },
         { title: "Match Star 3D — Sad Birthday", client: "7Swords Studio", year: 2025, gd: "17_YGuviQhoz4uOwEWFTsKPbyYJ-bFQXh", vertical: true, breakdown: null },
-        { title: "Match Star 3D — Cheating (v1)", client: "7Swords Studio", year: 2025, gd: "1pWFIVOFpuGDuZMuVo4Pd2kWlkqi2dA5_", vertical: true, breakdown: null },
-        { title: "Match Star 3D — Cheating (v2)", client: "7Swords Studio", year: 2025, gd: "1cJCZigffuOcng8OuQASmQi7EylI52KG5", vertical: true, breakdown: null },
         { title: "Train Blast — CPI win (9:16)", client: "7Swords Studio", year: 2024, gd: "1NsHog8fAv9EoGRAfxF6DXKxoihIQIisL", vertical: true, breakdown: null },
         { title: "Train Blast — CPI win (4:5)", client: "7Swords Studio", year: 2024, gd: "1EM5_pc2hvhE40dBjDW-xEzRgDqBYH2-6", ar: "4/5", breakdown: null },
         { title: "Train Blast — CPI win (1:1)", client: "7Swords Studio", year: 2024, gd: "1mvfdmNejjt6KD_H2iecA0ggQVxpsaXyW", ar: "1/1", breakdown: null },
@@ -265,14 +263,14 @@ window.SITE = {
 
   /* ---------- LIBRARY: your favourite pieces, hung on the line ---------- */
   library: [
-    { title: "Favourite #1", note: { en: "Your best piece here", vi: "Video tâm đắc nhất" }, yt: null }, /* PLACEHOLDER */
-    { title: "Favourite #2", note: { en: "Coming soon", vi: "Sắp có" }, yt: null },
-    { title: "Favourite #3", note: { en: "Coming soon", vi: "Sắp có" }, yt: null },
-    { title: "Favourite #4", note: { en: "Coming soon", vi: "Sắp có" }, yt: null },
-    { title: "Favourite #5", note: { en: "Coming soon", vi: "Sắp có" }, yt: null },
-    { title: "Favourite #6", note: { en: "Coming soon", vi: "Sắp có" }, yt: null },
-    { title: "Favourite #7", note: { en: "Coming soon", vi: "Sắp có" }, yt: null },
-    { title: "Favourite #8", note: { en: "Coming soon", vi: "Sắp có" }, yt: null },
-    { title: "Favourite #9", note: { en: "Coming soon", vi: "Sắp có" }, yt: null }
+    { title: "Match Star 3D — Werewolf", note: { en: "Mobile game ad · 7Swords", vi: "Quảng cáo game · 7Swords" }, gd: "1XOTp9-FJiTSms-CqCciUVtaKTN6V8ZUA", vertical: true },
+    { title: "Match Star 3D — Detective", note: { en: "Mobile game ad · 7Swords", vi: "Quảng cáo game · 7Swords" }, gd: "1nwEN6Z52quiA84u6K0gj666lLe9ekmha" },
+    { title: "Match Star 3D — Crime Scene", note: { en: "Mobile game ad · 7Swords", vi: "Quảng cáo game · 7Swords" }, gd: "1hKUNSbUCjePXN50r4-hD_DAGe3lbbYGu" },
+    { title: "Match Star 3D — Lost Island", note: { en: "Mobile game ad · 7Swords", vi: "Quảng cáo game · 7Swords" }, gd: "1YTg9jkd-p80nN1eQvSN1V9w0DFZc8cEU" },
+    { title: "Match Star 3D — Wake Up", note: { en: "Mobile game ad · 7Swords", vi: "Quảng cáo game · 7Swords" }, gd: "1oXFsegJ0VLCFF0BLwcHBM_c97y1gu7Hg" },
+    { title: "Match Star 3D — Sad Birthday", note: { en: "Mobile game ad · 7Swords", vi: "Quảng cáo game · 7Swords" }, gd: "17_YGuviQhoz4uOwEWFTsKPbyYJ-bFQXh", vertical: true },
+    { title: "Goods Mansion — Promo", note: { en: "Game promo · 7Swords", vi: "Video quảng bá game · 7Swords" }, gd: "1gViXE2gGd9_fbInxX-nGQONhx28ML0lM", vertical: true },
+    { title: "The Biggest Conspiracy Theories in One Piece", note: { en: "Anime explainer · TheDonPiece", vi: "Anime explainer · TheDonPiece" }, gd: "16Vx4VCHut7d7TPLaUoYuglkLBi0hJEpP" },
+    { title: "SaaS product explainer", note: { en: "Motion graphics", vi: "Motion graphic" }, gd: "1em8IiRy0CQVR_xHnVidasukGuBT0xUWS" }
   ]
 };
