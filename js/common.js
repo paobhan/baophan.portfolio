@@ -127,9 +127,13 @@
       box.classList.toggle("v", rw < rh);
       box.style.setProperty("--ar", r);
       const f = document.createElement("iframe");
-      f.src = vid.yt ? `https://www.youtube.com/embed/${vid.yt}?autoplay=1&rel=0` : `https://drive.google.com/file/d/${vid.gd}/preview`;
+      f.src = vid.yt ? `https://www.youtube.com/embed/${vid.yt}?autoplay=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}` : `https://drive.google.com/file/d/${vid.gd}/preview`;
       f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
       f.allowFullscreen = true;
+      if (vid.yt) {   // start YouTube at a gentle volume (25%) instead of 100%
+        const send = (func, args) => f.contentWindow && f.contentWindow.postMessage(JSON.stringify({ event: "command", func, args: args || [] }), "*");
+        f.addEventListener("load", () => { send("addEventListener", ["onReady"]); [300, 900, 1800, 3000].forEach((ms) => setTimeout(() => send("setVolume", [25]), ms)); });
+      }
       box.prepend(f); lbl.textContent = label || ""; modal.classList.add("on");
       if (fromEl) {
         const s = fromEl.getBoundingClientRect(), e = box.getBoundingClientRect();

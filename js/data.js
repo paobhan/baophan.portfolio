@@ -89,7 +89,7 @@ window.SITE = {
       tags: ["YouTube", "Long-form", "SFX"],
       videos: [
         { title: "The Strongest Pirate From Each of the Four Blues", client: "TheDonPiece", year: 2026, gd: "1PeBywvP_WuU4lDPAjTxvd3gv_C__fYe8", breakdown: null },
-        { title: "The Biggest Conspiracy Theories in One Piece", client: "TheDonPiece", year: 2026, gd: "16Vx4VCHut7d7TPLaUoYuglkLBi0hJEpP", breakdown: null },
+        { title: "The Biggest Conspiracy Theories in One Piece", client: "TheDonPiece", year: 2026, gd: "16Vx4VCHut7d7TPLaUoYuglkLBi0hJEpP", thumb: "assets/thumbs/conspiracy.jpg", breakdown: null },
         { title: "The Worst Devil Fruits (demo)", client: "TheDonPiece", year: 2026, gd: "1bdJRAhvS50nkV17YP91oO_uAUcO44J_y", breakdown: null },
         { title: "What if Yoriichi fights Kokushibo", client: "Anime YouTube channel", year: 2024, gd: "1uIKVVPxbD9NCzcHvDY_xVrqvbWEGEHO_", breakdown: null },
         { title: "What if Tanjiro was the demon instead of Nezuko", client: "Anime YouTube channel", year: 2024, gd: "18JbhAOrxvUh3taxuiXgY1Qgr7JJXvm9N", breakdown: null },
@@ -107,7 +107,7 @@ window.SITE = {
       videos: [
         { title: "Goods Mansion — Ad #8", client: "7Swords Studio", year: 2025, yt: "1p-kqajYlFI", vertical: true, breakdown: null },
         { title: "Goods Mansion — Promo", client: "7Swords Studio", year: 2025, gd: "1gViXE2gGd9_fbInxX-nGQONhx28ML0lM", vertical: true, breakdown: null },
-        { title: "Match Star 3D — Werewolf", client: "7Swords Studio", year: 2025, gd: "1XOTp9-FJiTSms-CqCciUVtaKTN6V8ZUA", vertical: true, breakdown: null },
+        { title: "Match Star 3D — Werewolf", client: "7Swords Studio", year: 2025, gd: "1XOTp9-FJiTSms-CqCciUVtaKTN6V8ZUA", thumb: "assets/thumbs/ms3d-werewolf.jpg", vertical: true, breakdown: null },
         { title: "Match Star 3D — Detective", client: "7Swords Studio", year: 2025, gd: "1nwEN6Z52quiA84u6K0gj666lLe9ekmha", breakdown: null },
         { title: "Match Star 3D — Crime Scene", client: "7Swords Studio", year: 2025, gd: "1hKUNSbUCjePXN50r4-hD_DAGe3lbbYGu", breakdown: null },
         { title: "Match Star 3D — Lost Island", client: "7Swords Studio", year: 2025, gd: "1YTg9jkd-p80nN1eQvSN1V9w0DFZc8cEU", breakdown: null },
@@ -263,14 +263,14 @@ window.SITE = {
 
   /* ---------- LIBRARY: your favourite pieces, hung on the line ---------- */
   library: [
-    { title: "Match Star 3D — Werewolf", note: { en: "Mobile game ad · 7Swords", vi: "Quảng cáo game · 7Swords" }, gd: "1XOTp9-FJiTSms-CqCciUVtaKTN6V8ZUA", vertical: true },
+    { title: "Match Star 3D — Werewolf", note: { en: "Mobile game ad · 7Swords", vi: "Quảng cáo game · 7Swords" }, gd: "1XOTp9-FJiTSms-CqCciUVtaKTN6V8ZUA", thumb: "assets/thumbs/ms3d-werewolf.jpg", vertical: true },
     { title: "Match Star 3D — Detective", note: { en: "Mobile game ad · 7Swords", vi: "Quảng cáo game · 7Swords" }, gd: "1nwEN6Z52quiA84u6K0gj666lLe9ekmha" },
     { title: "Match Star 3D — Crime Scene", note: { en: "Mobile game ad · 7Swords", vi: "Quảng cáo game · 7Swords" }, gd: "1hKUNSbUCjePXN50r4-hD_DAGe3lbbYGu" },
     { title: "Match Star 3D — Lost Island", note: { en: "Mobile game ad · 7Swords", vi: "Quảng cáo game · 7Swords" }, gd: "1YTg9jkd-p80nN1eQvSN1V9w0DFZc8cEU" },
     { title: "Match Star 3D — Wake Up", note: { en: "Mobile game ad · 7Swords", vi: "Quảng cáo game · 7Swords" }, gd: "1oXFsegJ0VLCFF0BLwcHBM_c97y1gu7Hg" },
     { title: "Match Star 3D — Sad Birthday", note: { en: "Mobile game ad · 7Swords", vi: "Quảng cáo game · 7Swords" }, gd: "17_YGuviQhoz4uOwEWFTsKPbyYJ-bFQXh", vertical: true },
     { title: "Goods Mansion — Promo", note: { en: "Game promo · 7Swords", vi: "Video quảng bá game · 7Swords" }, gd: "1gViXE2gGd9_fbInxX-nGQONhx28ML0lM", vertical: true },
-    { title: "The Biggest Conspiracy Theories in One Piece", note: { en: "Anime explainer · TheDonPiece", vi: "Anime explainer · TheDonPiece" }, gd: "16Vx4VCHut7d7TPLaUoYuglkLBi0hJEpP" },
+    { title: "The Biggest Conspiracy Theories in One Piece", note: { en: "Anime explainer · TheDonPiece", vi: "Anime explainer · TheDonPiece" }, gd: "16Vx4VCHut7d7TPLaUoYuglkLBi0hJEpP", thumb: "assets/thumbs/conspiracy.jpg" },
     { title: "SaaS product explainer", note: { en: "Motion graphics", vi: "Motion graphic" }, gd: "1em8IiRy0CQVR_xHnVidasukGuBT0xUWS" }
   ]
 };
