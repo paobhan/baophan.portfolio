@@ -106,11 +106,11 @@ window.SITE = {
       tags: ["CPI", "Spine 2D", "4 sizes"],
       videos: [
         { title: "Goods Mansion — Ad #8", client: "7Swords Studio", year: 2025, yt: "1p-kqajYlFI", vertical: true, breakdown: null },
-        { title: "Goods Mansion — Promo", client: "7Swords Studio", year: 2025, gd: "1gViXE2gGd9_fbInxX-nGQONhx28ML0lM", vertical: true, breakdown: null },
+        { title: "Goods Mansion — Promo", client: "7Swords Studio", year: 2025, yt: "alt_LdofKxU", vertical: true, breakdown: null },
         { title: "Match Star 3D — Werewolf", client: "7Swords Studio", year: 2025, gd: "1XOTp9-FJiTSms-CqCciUVtaKTN6V8ZUA", thumb: "assets/thumbs/ms3d-werewolf.jpg", vertical: true, breakdown: null },
         { title: "Match Star 3D — Detective", client: "7Swords Studio", year: 2025, yt: "MW4y34fnB1Y", breakdown: null },
         { title: "Match Star 3D — Crime Scene", client: "7Swords Studio", year: 2025, yt: "gGGIISiy4ts", breakdown: null },
-        { title: "Match Star 3D — Lost Island", client: "7Swords Studio", year: 2025, gd: "1YTg9jkd-p80nN1eQvSN1V9w0DFZc8cEU", breakdown: null },
+        { title: "Match Star 3D — Lost Island", client: "7Swords Studio", year: 2025, yt: "MsH_LPfFQII", breakdown: null },
         { title: "Match Star 3D — Wake Up", client: "7Swords Studio", year: 2025, yt: "n275eeQJPBo", breakdown: null },
         { title: "Match Star 3D — Sad Birthday", client: "7Swords Studio", year: 2025, yt: "u6uotyVR8KA", vertical: true, breakdown: null },
         { title: "Train Blast — CPI win (9:16)", client: "7Swords Studio", year: 2024, gd: "1NsHog8fAv9EoGRAfxF6DXKxoihIQIisL", vertical: true, breakdown: null },
@@ -263,13 +263,13 @@ window.SITE = {
 
   /* ---------- LIBRARY: your favourite pieces, hung on the line ---------- */
   library: [
-    { title: "Match Star 3D — Lost Island", note: { en: "Mobile game ad · 7Swords", vi: "Quảng cáo game · 7Swords" }, gd: "1YTg9jkd-p80nN1eQvSN1V9w0DFZc8cEU" },
+    { title: "Match Star 3D — Lost Island", note: { en: "Mobile game ad · 7Swords", vi: "Quảng cáo game · 7Swords" }, yt: "MsH_LPfFQII" },
     { title: "SaaS product explainer", note: { en: "Motion graphics", vi: "Motion graphic" }, gd: "1em8IiRy0CQVR_xHnVidasukGuBT0xUWS" },
     { title: "Match Star 3D — Detective", note: { en: "Mobile game ad · 7Swords", vi: "Quảng cáo game · 7Swords" }, yt: "MW4y34fnB1Y" },
     { title: "Match Star 3D — Crime Scene", note: { en: "Mobile game ad · 7Swords", vi: "Quảng cáo game · 7Swords" }, yt: "gGGIISiy4ts" },
     { title: "Match Star 3D — Wake Up", note: { en: "Mobile game ad · 7Swords", vi: "Quảng cáo game · 7Swords" }, yt: "n275eeQJPBo" },
     { title: "Match Star 3D — Sad Birthday", note: { en: "Mobile game ad · 7Swords", vi: "Quảng cáo game · 7Swords" }, yt: "u6uotyVR8KA", vertical: true },
-    { title: "Goods Mansion — Promo", note: { en: "Game promo · 7Swords", vi: "Video quảng bá game · 7Swords" }, gd: "1gViXE2gGd9_fbInxX-nGQONhx28ML0lM", vertical: true },
+    { title: "Goods Mansion — Promo", note: { en: "Game promo · 7Swords", vi: "Video quảng bá game · 7Swords" }, yt: "alt_LdofKxU", vertical: true },
     { title: "The Biggest Conspiracy Theories in One Piece", note: { en: "Anime explainer · TheDonPiece", vi: "Anime explainer · TheDonPiece" }, gd: "16Vx4VCHut7d7TPLaUoYuglkLBi0hJEpP", thumb: "assets/thumbs/conspiracy.jpg" },
     { title: "Match Star 3D — Werewolf", note: { en: "Mobile game ad · 7Swords", vi: "Quảng cáo game · 7Swords" }, gd: "1XOTp9-FJiTSms-CqCciUVtaKTN6V8ZUA", thumb: "assets/thumbs/ms3d-werewolf.jpg", vertical: true }
   ]
