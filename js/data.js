@@ -71,6 +71,7 @@ window.SITE = {
       price: "from $25", unit: { en: "per minute", vi: "mỗi phút" },
       tags: ["YouTube", "2D", "Duik"],
       videos: [
+        { title: "What If… you had 24 hours left (stickman sample)", client: "Sample", year: 2026, yt: "MMqfkRD7n9s", breakdown: null },
         { title: "Why It Sucks to Be… Carthage", client: "YouTube history channel", year: 2026, gd: "1JtfFfa3kl3tD-pRVBEQQVwtBYCTxltEF", breakdown: null },
         { title: "How to Pitch Your Business Idea", client: "Business explainer channel", year: 2025, gd: "1v3RgaSwEbd_65AEtnt2OFln1ei0NcA3q", breakdown: null },
         { title: "ETFs vs Index Funds — beginner's guide", client: "Finance explainer channel", year: 2025, gd: "10DqJ4j6xsd4qkRTKBfkTREW8mMf8LXSr", breakdown: null },
@@ -81,23 +82,6 @@ window.SITE = {
       ]
     },
     {
-      id: "anime", icon: "anime",
-      name: { en: "Anime Explainer", vi: "Video Anime Explainer" },
-      desc: { en: "Faceless anime YouTube edits: scene sourcing, avatar host, callouts, SFX & pacing for retention.",
-              vi: "Dựng video anime YouTube: tìm cảnh, avatar dẫn chuyện, chữ callout, SFX và nhịp giữ chân người xem." },
-      price: "from $15", unit: { en: "per minute", vi: "mỗi phút" },
-      tags: ["YouTube", "Long-form", "SFX"],
-      videos: [
-        { title: "The Strongest Pirate From Each of the Four Blues", client: "TheDonPiece", year: 2026, gd: "1PeBywvP_WuU4lDPAjTxvd3gv_C__fYe8", breakdown: null },
-        { title: "The Biggest Conspiracy Theories in One Piece", client: "TheDonPiece", year: 2026, gd: "16Vx4VCHut7d7TPLaUoYuglkLBi0hJEpP", thumb: "assets/thumbs/conspiracy.jpg", breakdown: null },
-        { title: "The Worst Devil Fruits (demo)", client: "TheDonPiece", year: 2026, gd: "1bdJRAhvS50nkV17YP91oO_uAUcO44J_y", breakdown: null },
-        { title: "What if Yoriichi fights Kokushibo", client: "Anime YouTube channel", year: 2024, gd: "1uIKVVPxbD9NCzcHvDY_xVrqvbWEGEHO_", breakdown: null },
-        { title: "What if Tanjiro was the demon instead of Nezuko", client: "Anime YouTube channel", year: 2024, gd: "18JbhAOrxvUh3taxuiXgY1Qgr7JJXvm9N", breakdown: null },
-        { title: "What if demons couldn't regenerate", client: "Anime YouTube channel", year: 2024, gd: "1jAHw1fm6FrgCpibSkNk6UJ50UM0kBE8E", breakdown: null },
-        { title: "What if Yoriichi fought Tanjiro", client: "Anime YouTube channel", year: 2024, gd: "1L0O9o5aw8zNeFHUV6IKqxWBSyAOq-y8K", breakdown: null }
-      ]
-    },
-    {
       id: "gameads", icon: "game",
       name: { en: "Mobile Game Ads", vi: "Quảng cáo game mobile" },
       desc: { en: "Playable-style CPI ads: character animation, gameplay mockups, FX and every ad size.",
@@ -105,12 +89,12 @@ window.SITE = {
       price: "from $150", unit: { en: "per ad", vi: "mỗi video" },
       tags: ["CPI", "Spine 2D", "4 sizes"],
       videos: [
+        { title: "Match Star 3D — Lost Island", client: "7Swords Studio", year: 2025, yt: "MsH_LPfFQII", breakdown: null },
         { title: "Goods Mansion — Ad #8", client: "7Swords Studio", year: 2025, yt: "1p-kqajYlFI", vertical: true, breakdown: null },
         { title: "Goods Mansion — Promo", client: "7Swords Studio", year: 2025, yt: "alt_LdofKxU", vertical: true, breakdown: null },
         { title: "Match Star 3D — Werewolf", client: "7Swords Studio", year: 2025, gd: "1XOTp9-FJiTSms-CqCciUVtaKTN6V8ZUA", thumb: "assets/thumbs/ms3d-werewolf.jpg", vertical: true, breakdown: null },
         { title: "Match Star 3D — Detective", client: "7Swords Studio", year: 2025, yt: "MW4y34fnB1Y", breakdown: null },
         { title: "Match Star 3D — Crime Scene", client: "7Swords Studio", year: 2025, yt: "gGGIISiy4ts", breakdown: null },
-        { title: "Match Star 3D — Lost Island", client: "7Swords Studio", year: 2025, yt: "MsH_LPfFQII", breakdown: null },
         { title: "Match Star 3D — Wake Up", client: "7Swords Studio", year: 2025, yt: "n275eeQJPBo", breakdown: null },
         { title: "Match Star 3D — Sad Birthday", client: "7Swords Studio", year: 2025, yt: "u6uotyVR8KA", vertical: true, breakdown: null },
         { title: "Train Blast — CPI win (9:16)", client: "7Swords Studio", year: 2024, gd: "1NsHog8fAv9EoGRAfxF6DXKxoihIQIisL", vertical: true, breakdown: null },
@@ -118,24 +102,6 @@ window.SITE = {
         { title: "Train Blast — CPI win (1:1)", client: "7Swords Studio", year: 2024, gd: "1mvfdmNejjt6KD_H2iecA0ggQVxpsaXyW", ar: "1/1", breakdown: null },
         { title: "Match Star 3D — Video 2", client: "7Swords Studio", year: 2025, yt: null, breakdown: null }, /* PLACEHOLDER + breakdown */
         { title: "Match Star 3D — Video 8", client: "7Swords Studio", year: 2025, yt: null, breakdown: null } /* PLACEHOLDER + breakdown */
-      ]
-    },
-    {
-      id: "motion", icon: "motion",
-      name: { en: "Motion Graphics", vi: "Motion Graphic" },
-      desc: { en: "Flat 2D vector animation, kinetic type and brand explainers that move with purpose.",
-              vi: "Hoạt hình vector 2D, chữ chuyển động và video giải thích cho thương hiệu." },
-      price: "from $100", unit: { en: "per 30 sec", vi: "mỗi 30 giây" },
-      tags: ["Vector", "Brand", "Explainer"],
-      videos: [
-        { title: "EOP explainer video", client: "Upwork client", year: 2025, gd: "15cAm8oq6Tv9tUt4j7aBQqpFkMKK7RM4A", breakdown: null },
-        { title: "International Women's Day animation", client: "The Story Communication", year: 2020, yt: "ygnVhhF7jbU", breakdown: null },
-        { title: "Wolf Co. promotion", client: "Brand promo", year: 2025, gd: "1dOwp1_KgrRazAu8zL54VCkDkkN1BXtZk", vertical: true, breakdown: null },
-        { title: "City promotion", client: "Brand promo", year: 2025, gd: "1w6dxgmAJqshlp-Ww9dvhQBCUQENoCS0Z", vertical: true, breakdown: null },
-        { title: "Map & location animation", client: "Motion graphic test", year: 2025, gd: "1Kj2wQgYt3DmXb-dvpwSi9HHiNbvr_xhp", breakdown: null },
-        { title: "Pickdi motion graphic", client: "Motion graphic test", year: 2025, gd: "1CLEOKbF6zGj4HwMEP2mULldd2WwRts8P", vertical: true, breakdown: null },
-        { title: "Short intro", client: "Brand promo", year: 2025, gd: "10upA8ifopeWNwrsjEdyd2JySrxjP7rPm", breakdown: null },
-        { title: "Character animation workflow", client: "Process reel", year: 2025, gd: "1qsbA2CzN4U7CnaAwZu_qfKyuxbCdHdKP", breakdown: null }
       ]
     },
     {
@@ -150,6 +116,42 @@ window.SITE = {
         { title: "Talking head reel #2", client: "Coach / creator", year: 2025, gd: "1MxowqdtZrhhiTFrs5XyLo74AKozElgL3", vertical: true, breakdown: null },
         { title: "Talking head reel #3", client: "Coach / creator", year: 2025, gd: "1yQzLuQV9NsKMi_KRRAcxw_Olm0HaA04E", ar: "4/5", breakdown: null },
         { title: "Talking head reel #4", client: "Coach / creator", year: 2025, gd: "1sviJ6GO1fMRlldZEeawzcIzM6EMIV9fy", vertical: true, breakdown: null }
+      ]
+    },
+    {
+      id: "motion", icon: "motion",
+      name: { en: "Motion Graphics", vi: "Motion Graphic" },
+      desc: { en: "Flat 2D vector animation, kinetic type and brand explainers that move with purpose.",
+              vi: "Hoạt hình vector 2D, chữ chuyển động và video giải thích cho thương hiệu." },
+      price: "from $100", unit: { en: "per 30 sec", vi: "mỗi 30 giây" },
+      tags: ["Vector", "Brand", "Explainer"],
+      videos: [
+        { title: "SaaS product explainer", client: "Upwork client", year: 2025, yt: "DNeePwasN8g", breakdown: null },
+        { title: "EOP explainer video", client: "Upwork client", year: 2025, gd: "15cAm8oq6Tv9tUt4j7aBQqpFkMKK7RM4A", breakdown: null },
+        { title: "International Women's Day animation", client: "The Story Communication", year: 2020, yt: "ygnVhhF7jbU", breakdown: null },
+        { title: "Wolf Co. promotion", client: "Brand promo", year: 2025, gd: "1dOwp1_KgrRazAu8zL54VCkDkkN1BXtZk", vertical: true, breakdown: null },
+        { title: "City promotion", client: "Brand promo", year: 2025, gd: "1w6dxgmAJqshlp-Ww9dvhQBCUQENoCS0Z", vertical: true, breakdown: null },
+        { title: "Map & location animation", client: "Motion graphic test", year: 2025, gd: "1Kj2wQgYt3DmXb-dvpwSi9HHiNbvr_xhp", breakdown: null },
+        { title: "Pickdi motion graphic", client: "Motion graphic test", year: 2025, gd: "1CLEOKbF6zGj4HwMEP2mULldd2WwRts8P", vertical: true, breakdown: null },
+        { title: "Short intro", client: "Brand promo", year: 2025, gd: "10upA8ifopeWNwrsjEdyd2JySrxjP7rPm", breakdown: null },
+        { title: "Character animation workflow", client: "Process reel", year: 2025, gd: "1qsbA2CzN4U7CnaAwZu_qfKyuxbCdHdKP", breakdown: null }
+      ]
+    },
+    {
+      id: "anime", icon: "anime",
+      name: { en: "Anime Explainer", vi: "Video Anime Explainer" },
+      desc: { en: "Faceless anime YouTube edits: scene sourcing, avatar host, callouts, SFX & pacing for retention.",
+              vi: "Dựng video anime YouTube: tìm cảnh, avatar dẫn chuyện, chữ callout, SFX và nhịp giữ chân người xem." },
+      price: "from $15", unit: { en: "per minute", vi: "mỗi phút" },
+      tags: ["YouTube", "Long-form", "SFX"],
+      videos: [
+        { title: "The Biggest Conspiracy Theories in One Piece", client: "TheDonPiece", year: 2026, gd: "16Vx4VCHut7d7TPLaUoYuglkLBi0hJEpP", thumb: "assets/thumbs/conspiracy.jpg", breakdown: null },
+        { title: "The Strongest Pirate From Each of the Four Blues", client: "TheDonPiece", year: 2026, gd: "1PeBywvP_WuU4lDPAjTxvd3gv_C__fYe8", breakdown: null },
+        { title: "The Worst Devil Fruits (demo)", client: "TheDonPiece", year: 2026, gd: "1bdJRAhvS50nkV17YP91oO_uAUcO44J_y", breakdown: null },
+        { title: "What if Yoriichi fights Kokushibo", client: "Anime YouTube channel", year: 2024, gd: "1uIKVVPxbD9NCzcHvDY_xVrqvbWEGEHO_", breakdown: null },
+        { title: "What if Tanjiro was the demon instead of Nezuko", client: "Anime YouTube channel", year: 2024, gd: "18JbhAOrxvUh3taxuiXgY1Qgr7JJXvm9N", breakdown: null },
+        { title: "What if demons couldn't regenerate", client: "Anime YouTube channel", year: 2024, gd: "1jAHw1fm6FrgCpibSkNk6UJ50UM0kBE8E", breakdown: null },
+        { title: "What if Yoriichi fought Tanjiro", client: "Anime YouTube channel", year: 2024, gd: "1L0O9o5aw8zNeFHUV6IKqxWBSyAOq-y8K", breakdown: null }
       ]
     },
     {

@@ -97,6 +97,43 @@
   }
 
   const prev = document.getElementById("prev"), next = document.getElementById("next"), label = document.getElementById("pg");
+  /* big side arrows beside the open book, so visitors know how to turn pages */
+  const arrow = (dir) => {
+    const b = document.createElement("button");
+    b.className = "side-nav " + dir; b.type = "button";
+    b.innerHTML = `<svg viewBox="0 0 24 24" width="26" height="26"><path d="${dir === "prev" ? "M15 4 7 12l8 8" : "M9 4l8 8-8 8"}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span>`;
+    document.querySelector(".stage").appendChild(b);
+    return b;
+  };
+  const sPrev = arrow("prev"), sNext = arrow("next");
+  let placeT = 0;
+  function placeSideNav() {
+    const visible = [];
+    if (cur > 0 && leaves[cur - 1]) visible.push(leaves[cur - 1].querySelector(".face.back"));
+    if (cur < leaves.length && leaves[cur]) visible.push(leaves[cur].querySelector(".face.front"));
+    const rs = visible.filter(Boolean).map((f) => f.getBoundingClientRect()).filter((r) => r.width > 0);
+    if (!rs.length) return;
+    const st = document.querySelector(".stage").getBoundingClientRect();
+    const L = Math.min(...rs.map((r) => r.left)), R = Math.max(...rs.map((r) => r.right));
+    const T = Math.min(...rs.map((r) => r.top)), B = Math.max(...rs.map((r) => r.bottom));
+    const y = B - st.top - 70;   // lower corner of the page, where you'd grab it to turn
+    sPrev.style.top = sNext.style.top = y + "px";
+    sPrev.style.left = Math.max(8, L - st.left - 74) + "px";
+    sNext.style.left = Math.min(st.width - 70, R - st.left + 18) + "px";
+  }
+  function updateSideNav() {
+    const vi = I.lang === "vi";
+    sPrev.querySelector("span").textContent = vi ? "Trước" : "Back";
+    sNext.querySelector("span").textContent = cur === 0 ? (vi ? "Mở menu" : "Open") : (vi ? "Tiếp" : "Next");
+    sPrev.classList.toggle("off", cur === 0);
+    sNext.classList.toggle("off", cur === leaves.length);
+    sNext.classList.toggle("hint", cur === 0);
+    placeSideNav();
+    clearTimeout(placeT); placeT = setTimeout(placeSideNav, 950);
+  }
+  sPrev.onclick = () => go(cur - 1);
+  sNext.onclick = () => go(cur + 1);
+  addEventListener("resize", () => { clearTimeout(placeT); placeT = setTimeout(placeSideNav, 120); });
   function render() {
     // no transition while rebuilding: leaves already in place
     leaves.forEach((lf, i) => {
@@ -112,8 +149,13 @@
     label.textContent = u("pages")[cur];
     tabs.querySelectorAll("button").forEach((b) => b.classList.toggle("on", +b.dataset.go === cur));
     if (cur > 0) wrap.style.transform = "rotateX(3deg)";
+    updateSideNav();
   }
-  function go(n) { cur = Math.max(0, Math.min(leaves.length, n)); hideNote(true); render(); }
+  function go(n) {
+    cur = Math.max(0, Math.min(leaves.length, n)); hideNote(true);
+    flipping = true; clearTimeout(flipT); flipT = setTimeout(() => { flipping = false; }, 900);
+    render();
+  }
 
   book.addEventListener("click", (e) => {
     if (e.target.closest("a,button,summary,details,iframe")) return;
@@ -160,11 +202,14 @@
   }
   function placeNote(row) {
     const face = row.closest(".face"), fr = face.getBoundingClientRect(), rr = row.getBoundingClientRect();
-    const W = note.offsetWidth, H = note.offsetHeight, gap = 16;
+    const W = note.offsetWidth, H = note.offsetHeight;
     const right = (rr.left + rr.width / 2) > (wrap.getBoundingClientRect().left + wrap.getBoundingClientRect().width / 2) || cur === 1;
-    let x = right ? fr.right + gap : fr.left - W - gap;
+    let x = right ? fr.right + 16 : fr.left - W - 16;
     if (x < 8 || x + W > innerWidth - 8) return false;
-    const y = Math.max(70, Math.min(innerHeight - H - 12, rr.top + rr.height / 2 - H / 2));
+    // keep clear of the page-turn arrow on that side so it never gets covered
+    const arr = right ? sNext : sPrev, ar = arr.getBoundingClientRect();
+    const maxY = arr.classList.contains("off") ? innerHeight - H - 12 : Math.min(innerHeight - H - 12, ar.top - H - 14);
+    const y = Math.max(70, Math.min(maxY, rr.top + rr.height / 2 - H / 2));
     note.style.left = x + "px"; note.style.top = y + "px";
     note.classList.toggle("left", !right);
     return true;
@@ -186,11 +231,33 @@
     const h = () => { note.classList.remove("on", "pop"); noteDish = null; };
     if (now === true) h(); else hideT = setTimeout(h, 260);
   }
+  // a page is "facing" the reader only if it is the back of the last flipped leaf or the front of the next one;
+  // hidden pages underneath still get mouse events in some browsers, which made the wrong dish's note pop up
+  function facing(row) {
+    const face = row.closest(".face"), lf = face && face.parentElement;
+    if (!lf || !lf.classList.contains("leaf")) return false;
+    const i = +lf.dataset.i;
+    return face.classList.contains("back") ? i === cur - 1 : i === cur;
+  }
+  let flipping = false, flipT = 0;
   book.addEventListener("mouseover", (e) => {
-    if (!canHover.matches) return;
+    if (!canHover.matches || flipping) return;
     const row = e.target.closest(".dish");
-    if (row && book.contains(row)) showNote(row);
+    if (!row || !book.contains(row)) return;
+    if (!facing(row)) { hideNote(); return; }
+    const top = document.elementFromPoint(e.clientX, e.clientY);
+    if (top && top.closest(".dish") !== row) return;
+    showNote(row);
   });
+  // safety net: if the pointer is no longer over the dish row or the note, close the note
+  addEventListener("mousemove", (e) => {
+    if (!note.classList.contains("on")) return;
+    const el = document.elementFromPoint(e.clientX, e.clientY);
+    if (!el || note.contains(el)) return;
+    const row = el.closest(".dish");
+    if (!row || !facing(row)) hideNote();
+  }, { passive: true });
+  book.addEventListener("mouseleave", () => hideNote());
   book.addEventListener("mouseout", (e) => {
     const row = e.target.closest(".dish");
     if (row && !row.contains(e.relatedTarget) && !note.contains(e.relatedTarget)) hideNote();
