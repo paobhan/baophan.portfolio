@@ -90,6 +90,13 @@
     book.innerHTML = LEAVES.map((l, i) => `<div class="leaf" data-i="${i}">${P[l[0]]}${P[l[1]]}</div>`).join("") +
       `<div class="book-edge"></div><div class="ribbon-mark"></div><div class="book-shadow"></div>`;
     leaves = [...book.querySelectorAll(".leaf")];
+    // small chevron on the outer edge of each page: hints that the edge can be clicked to turn
+    const chev = (d) => `<span class="turn-hint ${d}" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="${d === "next" ? "M9 5l7 7-7 7" : "M15 5l-7 7 7 7"}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`;
+    leaves.forEach((lf, i) => {
+      const f = lf.querySelector(".face.front"), b = lf.querySelector(".face.back");
+      if (f && i < leaves.length) f.insertAdjacentHTML("beforeend", chev("next"));
+      if (b) b.insertAdjacentHTML("beforeend", chev("prev"));
+    });
     tabs.innerHTML = TAB_GO.map((g, i) => `<button data-go="${g[0]}" style="--c:${g[1]}">${u("tabs")[i]}</button>`).join("");
     document.getElementById("mobile").innerHTML = LEAVES.flat().map((k) => P[k]).join("");
     render();
@@ -97,43 +104,6 @@
   }
 
   const prev = document.getElementById("prev"), next = document.getElementById("next"), label = document.getElementById("pg");
-  /* big side arrows beside the open book, so visitors know how to turn pages */
-  const arrow = (dir) => {
-    const b = document.createElement("button");
-    b.className = "side-nav " + dir; b.type = "button";
-    b.innerHTML = `<svg viewBox="0 0 24 24" width="26" height="26"><path d="${dir === "prev" ? "M15 4 7 12l8 8" : "M9 4l8 8-8 8"}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span>`;
-    document.querySelector(".stage").appendChild(b);
-    return b;
-  };
-  const sPrev = arrow("prev"), sNext = arrow("next");
-  let placeT = 0;
-  function placeSideNav() {
-    const visible = [];
-    if (cur > 0 && leaves[cur - 1]) visible.push(leaves[cur - 1].querySelector(".face.back"));
-    if (cur < leaves.length && leaves[cur]) visible.push(leaves[cur].querySelector(".face.front"));
-    const rs = visible.filter(Boolean).map((f) => f.getBoundingClientRect()).filter((r) => r.width > 0);
-    if (!rs.length) return;
-    const st = document.querySelector(".stage").getBoundingClientRect();
-    const L = Math.min(...rs.map((r) => r.left)), R = Math.max(...rs.map((r) => r.right));
-    const T = Math.min(...rs.map((r) => r.top)), B = Math.max(...rs.map((r) => r.bottom));
-    const y = B - st.top - 70;   // lower corner of the page, where you'd grab it to turn
-    sPrev.style.top = sNext.style.top = y + "px";
-    sPrev.style.left = Math.max(8, L - st.left - 74) + "px";
-    sNext.style.left = Math.min(st.width - 70, R - st.left + 18) + "px";
-  }
-  function updateSideNav() {
-    const vi = I.lang === "vi";
-    sPrev.querySelector("span").textContent = vi ? "Trước" : "Back";
-    sNext.querySelector("span").textContent = cur === 0 ? (vi ? "Mở menu" : "Open") : (vi ? "Tiếp" : "Next");
-    sPrev.classList.toggle("off", cur === 0);
-    sNext.classList.toggle("off", cur === leaves.length);
-    sNext.classList.toggle("hint", cur === 0);
-    placeSideNav();
-    clearTimeout(placeT); placeT = setTimeout(placeSideNav, 950);
-  }
-  sPrev.onclick = () => go(cur - 1);
-  sNext.onclick = () => go(cur + 1);
-  addEventListener("resize", () => { clearTimeout(placeT); placeT = setTimeout(placeSideNav, 120); });
   function render() {
     // no transition while rebuilding: leaves already in place
     leaves.forEach((lf, i) => {
@@ -149,7 +119,6 @@
     label.textContent = u("pages")[cur];
     tabs.querySelectorAll("button").forEach((b) => b.classList.toggle("on", +b.dataset.go === cur));
     if (cur > 0) wrap.style.transform = "rotateX(3deg)";
-    updateSideNav();
   }
   function go(n) {
     cur = Math.max(0, Math.min(leaves.length, n)); hideNote(true);
@@ -206,10 +175,7 @@
     const right = (rr.left + rr.width / 2) > (wrap.getBoundingClientRect().left + wrap.getBoundingClientRect().width / 2) || cur === 1;
     let x = right ? fr.right + 16 : fr.left - W - 16;
     if (x < 8 || x + W > innerWidth - 8) return false;
-    // keep clear of the page-turn arrow on that side so it never gets covered
-    const arr = right ? sNext : sPrev, ar = arr.getBoundingClientRect();
-    const maxY = arr.classList.contains("off") ? innerHeight - H - 12 : Math.min(innerHeight - H - 12, ar.top - H - 14);
-    const y = Math.max(70, Math.min(maxY, rr.top + rr.height / 2 - H / 2));
+    const y = Math.max(70, Math.min(innerHeight - H - 12, rr.top + rr.height / 2 - H / 2));
     note.style.left = x + "px"; note.style.top = y + "px";
     note.classList.toggle("left", !right);
     return true;
