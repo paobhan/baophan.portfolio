@@ -138,15 +138,17 @@ window.SITE = {
       ]
     },
     {
-      id: "anime", icon: "anime",
+      id: "anime", icon: "anime", best: 2,  /* preview = One Piece Theories (Conspiracy) */
       name: { en: "Anime Explainer", vi: "Video Anime Explainer" },
       desc: { en: "Faceless anime YouTube edits: scene sourcing, avatar host, callouts, SFX & pacing for retention.",
               vi: "Dựng video anime YouTube: tìm cảnh, avatar dẫn chuyện, chữ callout, SFX và nhịp giữ chân người xem." },
       price: "from $15", unit: { en: "per minute", vi: "mỗi phút" },
       tags: ["YouTube", "Long-form", "SFX"],
       videos: [
-        { title: "The Biggest Conspiracy Theories in One Piece", client: "TheDonPiece", year: 2026, gd: "16Vx4VCHut7d7TPLaUoYuglkLBi0hJEpP", thumb: "assets/thumbs/conspiracy.jpg", breakdown: null },
-        { title: "The Strongest Pirate From Each of the Four Blues", client: "TheDonPiece", year: 2026, gd: "1PeBywvP_WuU4lDPAjTxvd3gv_C__fYe8", breakdown: null },
+        { title: "A Case File: Donquixote Doflamingo", client: "TheDonPiece", year: 2026, yt: "JqyG_D2J500", breakdown: null },
+        { title: "Bounties That Make No Sense in One Piece", client: "TheDonPiece", year: 2026, yt: "iarnsLnVd_s", breakdown: null },
+        { title: "One Piece Theories Worth Thinking About", client: "TheDonPiece", year: 2026, yt: "7c9tVvY4JwY", breakdown: null },
+        { title: "The Strongest Pirate From Each Sea Explained", client: "TheDonPiece", year: 2026, yt: "V8M_X-MY7yQ", breakdown: null },
         { title: "The Worst Devil Fruits (demo)", client: "TheDonPiece", year: 2026, gd: "1bdJRAhvS50nkV17YP91oO_uAUcO44J_y", breakdown: null },
         { title: "What if Yoriichi fights Kokushibo", client: "Anime YouTube channel", year: 2024, gd: "1uIKVVPxbD9NCzcHvDY_xVrqvbWEGEHO_", breakdown: null },
         { title: "What if Tanjiro was the demon instead of Nezuko", client: "Anime YouTube channel", year: 2024, gd: "18JbhAOrxvUh3taxuiXgY1Qgr7JJXvm9N", breakdown: null },
@@ -272,7 +274,7 @@ window.SITE = {
     { title: "Match Star 3D — Wake Up", note: { en: "Mobile game ad · 7Swords", vi: "Quảng cáo game · 7Swords" }, yt: "n275eeQJPBo" },
     { title: "Match Star 3D — Sad Birthday", note: { en: "Mobile game ad · 7Swords", vi: "Quảng cáo game · 7Swords" }, yt: "u6uotyVR8KA", vertical: true },
     { title: "Goods Mansion — Promo", note: { en: "Game promo · 7Swords", vi: "Video quảng bá game · 7Swords" }, yt: "alt_LdofKxU", vertical: true },
-    { title: "The Biggest Conspiracy Theories in One Piece", note: { en: "Anime explainer · TheDonPiece", vi: "Anime explainer · TheDonPiece" }, gd: "16Vx4VCHut7d7TPLaUoYuglkLBi0hJEpP", thumb: "assets/thumbs/conspiracy.jpg" },
+    { title: "One Piece Theories Worth Thinking About", note: { en: "Anime explainer · TheDonPiece", vi: "Anime explainer · TheDonPiece" }, yt: "7c9tVvY4JwY" },
     { title: "Match Star 3D — Werewolf", note: { en: "Mobile game ad · 7Swords", vi: "Quảng cáo game · 7Swords" }, gd: "1XOTp9-FJiTSms-CqCciUVtaKTN6V8ZUA", thumb: "assets/thumbs/ms3d-werewolf.jpg", vertical: true }
   ]
 };
