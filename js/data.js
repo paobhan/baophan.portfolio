@@ -112,6 +112,8 @@ window.SITE = {
         { title: "How Do You Build a Wall in the Middle of the Sea?", client: "Breakdown-3D", year: 2026, yt: "yQCCwREgf74", vertical: true, breakdown: null },
         { title: "How Power Banks Work: 5 Upgrades From a Lemon", client: "Upgrade Paws", year: 2026, yt: "sHz2Lo_SPTY", vertical: true, breakdown: null },
         { title: "How Earbuds Work: 5 Upgrades From Two Paper Cups", client: "Upgrade Paws", year: 2026, yt: "5GKp59p9T9c", vertical: true, breakdown: null },
+        { title: "Why Is It Called a Flashlight? A Cat Explains", client: "Upgrade Paws", year: 2026, yt: "h3GVpg0aiOY", vertical: true, breakdown: null },
+        { title: "Why Does Your Tea Go Cold? A Cat Fixes It", client: "Upgrade Paws", year: 2026, yt: "ovnvBMNzOsE", vertical: true, breakdown: null },
         { title: "How a Pile of Dirt Holds Back an Entire River", client: "Breakdown-3D", year: 2026, yt: "L62q5cTSwEo", vertical: true, breakdown: null },
         { title: "Christmas Trees Used to Burn Houses Down", client: "Upgrade Paws", year: 2026, yt: "OiB8uGZA84Q", vertical: true, breakdown: null },
         { title: "Beach island loop", client: "Personal · Blender", year: 2025, gd: "10JHIAd5zNSaQ2FL-KyUrrJnclR20CKJa", ar: "4/3", breakdown: null },
@@ -133,9 +135,7 @@ window.SITE = {
         { title: "Map & location animation", client: "Motion graphic test", year: 2025, gd: "1Kj2wQgYt3DmXb-dvpwSi9HHiNbvr_xhp", breakdown: null },
         { title: "Pickdi motion graphic", client: "Motion graphic test", year: 2025, gd: "1CLEOKbF6zGj4HwMEP2mULldd2WwRts8P", vertical: true, breakdown: null },
         { title: "Short intro", client: "Brand promo", year: 2025, gd: "10upA8ifopeWNwrsjEdyd2JySrxjP7rPm", breakdown: null },
-        { title: "Character animation workflow", client: "Process reel", year: 2025, gd: "1qsbA2CzN4U7CnaAwZu_qfKyuxbCdHdKP", breakdown: null },
-        { title: "Why Is It Called a Flashlight? A Cat Explains", client: "Upgrade Paws", year: 2026, yt: "h3GVpg0aiOY", vertical: true, breakdown: null },
-        { title: "Why Does Your Tea Go Cold? A Cat Fixes It", client: "Upgrade Paws", year: 2026, yt: "ovnvBMNzOsE", vertical: true, breakdown: null }
+        { title: "Character animation workflow", client: "Process reel", year: 2025, gd: "1qsbA2CzN4U7CnaAwZu_qfKyuxbCdHdKP", breakdown: null }
       ]
     },
     {
