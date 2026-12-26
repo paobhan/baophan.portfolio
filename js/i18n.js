@@ -5,7 +5,7 @@
       tapOpen: "TAP TO OPEN", holiday: "HOLIDAY MENU",
       chefKicker: "A note from the chef", chefTitle: "Welcome in",
       mainsKicker: "Main courses", mains1: "Signature Dishes", mains2: "From the Kitchen",
-      tapDish: "Tap a dish to taste the samples", quoteNote: "Prices are starting points — every order gets a custom quote",
+      tapDish: "Tap a dish to taste the samples", quoteNote: "Every order gets a custom quote — just send me a message",
       visitLib: "Visit Library", libHint: "My favourite pieces, hung on the line",
       sidesKicker: "On the side", sidesTitle: "Sides & Add-ons", stamp: "2 REVISIONS<br>INCLUDED<br>IN EVERY DISH",
       specialKicker: "Chef's special", specialTitle: "The Showreel", reelSoon: "Showreel coming soon", service: "TODAY'S SERVICE",
@@ -22,13 +22,14 @@
       alsoMenu: "Also on the menu", hungry: "Hungry for this dish?", hungryLead: "Send me your script or reference — I'll reply with a quote within 24 hours.",
       library: "Library", menu: "Menu", libTitle: "The Library", libLead: "My favourite pieces, pegged on the line. Click a photo to play.",
       copied: "Copied!", years: "years",
-      chefPick: "Chef's pick", seeAll: "See all samples", playNow: "Play"
+      chefPick: "Chef's pick", seeAll: "See all samples", playNow: "Play",
+      talk: "Let's talk", talkSub: "GET A FREE QUOTE"
     },
     vi: {
       tapOpen: "CHẠM ĐỂ MỞ", holiday: "THỰC ĐƠN MÙA LỄ",
       chefKicker: "Lời chào từ bếp trưởng", chefTitle: "Xin chào",
       mainsKicker: "Món chính", mains1: "Món đặc trưng", mains2: "Từ căn bếp",
-      tapDish: "Chạm vào món để xem video mẫu", quoteNote: "Giá khởi điểm — mỗi đơn đều được báo giá riêng",
+      tapDish: "Chạm vào món để xem video mẫu", quoteNote: "Mỗi đơn đều được báo giá riêng — cứ nhắn mình nhé",
       visitLib: "Ghé Thư viện", libHint: "Những video tâm đắc nhất, treo trên dây",
       sidesKicker: "Món phụ", sidesTitle: "Món phụ & Dịch vụ thêm", stamp: "MỖI MÓN<br>CÓ SẴN<br>2 LƯỢT SỬA",
       specialKicker: "Món đặc biệt", specialTitle: "Showreel", reelSoon: "Showreel sắp ra mắt", service: "PHỤC VỤ HÔM NAY",
@@ -45,7 +46,8 @@
       alsoMenu: "Các món khác", hungry: "Muốn gọi món này?", hungryLead: "Gửi mình kịch bản hoặc video mẫu — mình báo giá trong 24 giờ.",
       library: "Thư viện", menu: "Thực đơn", libTitle: "Thư viện", libLead: "Những video mình tâm đắc nhất, kẹp trên dây. Bấm vào ảnh để xem.",
       copied: "Đã sao chép!", years: "năm",
-      chefPick: "Món tâm đắc", seeAll: "Xem tất cả video mẫu", playNow: "Phát"
+      chefPick: "Món tâm đắc", seeAll: "Xem tất cả video mẫu", playNow: "Phát",
+      talk: "Nhắn mình", talkSub: "BÁO GIÁ MIỄN PHÍ"
     }
   };
 

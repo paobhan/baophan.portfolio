@@ -12,8 +12,8 @@
 
   const dishRow = (d) =>
     `<a class="dish" href="dish.html?d=${d.id}">${K.ICONS[d.icon] || K.ICONS.default}` +
-    `<span class="txt"><span class="row"><span class="nm">${t(d.name)}</span><span class="dots"></span><span class="pr">${t(d.price)}</span></span>` +
-    `<span class="ds">${t(d.desc)}</span><span class="un">/ ${t(d.unit)}</span></span></a>`;
+    `<span class="txt"><span class="row"><span class="nm">${t(d.name)}</span><span class="dots"></span><span class="pr">→</span></span>` +
+    `<span class="ds">${t(d.desc)}</span></span></a>`;
   const head = (k, ti) => `<div class="kicker">${k}</div><h2 class="ptitle">${ti}</h2><span class="flourish"></span>`;
   const statTile = (s) => s.tool
     ? `<div class="stat tool" style="--tc:${s.color || "#2b1d14"}">${s.logo ? `<img src="${s.logo}" alt="${s.tool}">` : `<i>${s.tool.split(" ").map((w) => w[0]).join("")}</i>`}<span>${s.tool}</span></div>`
@@ -48,7 +48,7 @@
 
       sides:
         `<div class="face front page">${head(u("sidesKicker"), u("sidesTitle"))}` +
-        `<ul class="sides">${S.sides.map((s) => `<li><span>${t(s.name)}</span><span class="dots"></span><b>${t(s.price)}</b></li>`).join("")}</ul>` +
+        `<ul class="sides">${S.sides.map((s) => `<li><b>✦</b><span>${t(s.name)}</span></li>`).join("")}</ul>` +
         `<div class="stamp">${u("stamp")}</div><div class="page-num">— 3 —</div></div>`,
 
       special:

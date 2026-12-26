@@ -19,7 +19,7 @@
     document.getElementById("head").innerHTML =
       `${K.ICONS[d.icon] || K.ICONS.default}<div><div class="kicker" style="text-align:left">${u("mainCourse")}</div><h1>${t(d.name)}</h1><p>${t(d.desc)}</p>` +
       `<div class="tags">${d.tags.map((x) => `<span>${x}</span>`).join("")}</div></div>` +
-      `<div class="price-tag"><b>${t(d.price)}</b><span>${t(d.unit).toUpperCase()}</span></div>`;
+      `<a class="price-tag" href="#cta"><b>${u("talk")}</b><span>${u("talkSub")}</span></a>`;
     grid.innerHTML = d.videos.map((v, i) => {
       const th = K.ytThumb(v), has = K.playable(v), r = ((i * 37) % 5) - 2;
       return `<article class="card" style="--r:${r}deg">` +
@@ -30,7 +30,7 @@
         `<button class="btn green" data-b="${i}" ${v.breakdown ? "" : "disabled"} title="${v.breakdown ? u("seeHow") : u("bdSoon")}">${u("breakdown")}</button></div></article>`;
     }).join("");
     document.getElementById("other").innerHTML = S.dishes.filter((x) => x.id !== d.id)
-      .map((x) => `<a href="dish.html?d=${x.id}">${t(x.name)} · ${t(x.price)}</a>`).join("");
+      .map((x) => `<a href="dish.html?d=${x.id}">${t(x.name)}</a>`).join("");
     document.getElementById("cta").innerHTML = K.contactsHTML(S.contacts);
     window.DECOR && DECOR.shade();
   }
