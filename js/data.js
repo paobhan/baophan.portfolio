@@ -109,12 +109,10 @@ window.SITE = {
               vi: "Video giải thích dựng bằng Blender: từng bước chế tạo, mặt cắt, sản phẩm." },
       tags: ["Blender", "Explainer", "Product"],
       videos: [
-        { title: "How Do You Build a Wall in the Middle of the Sea?", client: "Breakdown-3D", year: 2026, yt: "yQCCwREgf74", vertical: true, breakdown: null },
+        { title: "Why Does Your Tea Go Cold? A Cat Fixes It", client: "Upgrade Paws", year: 2026, yt: "ovnvBMNzOsE", vertical: true, breakdown: null },
+        { title: "Why Is It Called a Flashlight? A Cat Explains", client: "Upgrade Paws", year: 2026, yt: "h3GVpg0aiOY", vertical: true, breakdown: null },
         { title: "How Power Banks Work: 5 Upgrades From a Lemon", client: "Upgrade Paws", year: 2026, yt: "sHz2Lo_SPTY", vertical: true, breakdown: null },
         { title: "How Earbuds Work: 5 Upgrades From Two Paper Cups", client: "Upgrade Paws", year: 2026, yt: "5GKp59p9T9c", vertical: true, breakdown: null },
-        { title: "Why Is It Called a Flashlight? A Cat Explains", client: "Upgrade Paws", year: 2026, yt: "h3GVpg0aiOY", vertical: true, breakdown: null },
-        { title: "Why Does Your Tea Go Cold? A Cat Fixes It", client: "Upgrade Paws", year: 2026, yt: "ovnvBMNzOsE", vertical: true, breakdown: null },
-        { title: "How a Pile of Dirt Holds Back an Entire River", client: "Breakdown-3D", year: 2026, yt: "L62q5cTSwEo", vertical: true, breakdown: null },
         { title: "Christmas Trees Used to Burn Houses Down", client: "Upgrade Paws", year: 2026, yt: "OiB8uGZA84Q", vertical: true, breakdown: null },
         { title: "Beach island loop", client: "Personal · Blender", year: 2025, gd: "10JHIAd5zNSaQ2FL-KyUrrJnclR20CKJa", ar: "4/3", breakdown: null },
         { title: "Donut product shot", client: "Personal · Blender", year: 2025, gd: "1qBXtVKq24bIK0vAQT7yYFUJwDytlWVH1", breakdown: null }
