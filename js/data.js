@@ -68,7 +68,7 @@ window.SITE = {
       name: { en: "Stick Simple Explainer", vi: "Explainer người que" },
       desc: { en: "Clean stickman / doodle animation for 'Why It Sucks to Be…' and history explainers.",
               vi: "Hoạt hình người que / doodle cho kênh 'Why It Sucks to Be…' và video lịch sử." },
-      price: "from $25", unit: { en: "per minute", vi: "mỗi phút" },
+      price: "from $5", unit: { en: "per minute", vi: "mỗi phút" },
       tags: ["YouTube", "2D", "Duik"],
       videos: [
         { title: "What If… you had 24 hours left (stickman sample)", client: "Sample", year: 2026, yt: "MMqfkRD7n9s", breakdown: null },
@@ -83,11 +83,11 @@ window.SITE = {
     },
     {
       id: "gameads", icon: "game",
-      name: { en: "Mobile Game Ads", vi: "Quảng cáo game mobile" },
-      desc: { en: "Playable-style CPI ads: character animation, gameplay mockups, FX and every ad size.",
-              vi: "Video CPI dạng gameplay: animate nhân vật, dựng gameplay giả lập, hiệu ứng và đủ mọi kích thước." },
-      price: "from $150", unit: { en: "per ad", vi: "mỗi video" },
-      tags: ["CPI", "Spine 2D", "4 sizes"],
+      name: { en: "Ad Creatives", vi: "Ad Creatives" },
+      desc: { en: "Monthly UA package for mobile games: hooks, gameplay mockups, character animation and FX.",
+              vi: "Gói UA hằng tháng cho game mobile: hook, gameplay giả lập, animate nhân vật và hiệu ứng." },
+      price: "$500", unit: { en: "30 creatives per month", vi: "30 creative mỗi tháng" },
+      tags: ["UA", "CPI", "Spine 2D"],
       videos: [
         { title: "Match Star 3D — Lost Island", client: "7Swords Studio", year: 2025, yt: "MsH_LPfFQII", breakdown: null },
         { title: "Goods Mansion — Ad #8", client: "7Swords Studio", year: 2025, yt: "1p-kqajYlFI", vertical: true, breakdown: null },
@@ -106,10 +106,10 @@ window.SITE = {
     },
     {
       id: "motion3d", icon: "cube",
-      name: { en: "3D Motion", vi: "Chuyển động 3D" },
+      name: { en: "3D Animation", vi: "Hoạt hình 3D" },
       desc: { en: "Blender explainers: step-by-step builds, cutaways and product shots.",
               vi: "Video giải thích dựng bằng Blender: từng bước chế tạo, mặt cắt, sản phẩm." },
-      price: "from $150", unit: { en: "per 15 sec", vi: "mỗi 15 giây" },
+      price: "$50", unit: { en: "per video, under 3 min", vi: "mỗi video dưới 3 phút" },
       tags: ["Blender", "Explainer", "Product"],
       videos: [
         { title: "How Do You Build a Wall in the Middle of the Sea?", client: "Breakdown-3D", year: 2026, yt: "yQCCwREgf74", vertical: true, breakdown: null },
@@ -128,7 +128,7 @@ window.SITE = {
       name: { en: "Motion Graphics", vi: "Motion Graphic" },
       desc: { en: "Flat 2D vector animation, kinetic type and brand explainers that move with purpose.",
               vi: "Hoạt hình vector 2D, chữ chuyển động và video giải thích cho thương hiệu." },
-      price: "from $100", unit: { en: "per 30 sec", vi: "mỗi 30 giây" },
+      price: "from $25", unit: { en: "per 30 sec", vi: "mỗi 30 giây" },
       tags: ["Vector", "Brand", "Explainer"],
       videos: [
         { title: "SaaS product explainer", client: "Upwork client", year: 2025, yt: "DNeePwasN8g", breakdown: null },
@@ -147,7 +147,7 @@ window.SITE = {
       name: { en: "Anime Explainer", vi: "Video Anime Explainer" },
       desc: { en: "Faceless anime YouTube edits: scene sourcing, avatar host, callouts, SFX & pacing for retention.",
               vi: "Dựng video anime YouTube: tìm cảnh, avatar dẫn chuyện, chữ callout, SFX và nhịp giữ chân người xem." },
-      price: "from $15", unit: { en: "per minute", vi: "mỗi phút" },
+      price: "from $5", unit: { en: "per minute", vi: "mỗi phút" },
       tags: ["YouTube", "Long-form", "SFX"],
       videos: [
         { title: "One Piece Nicknames Ranked and Explained", client: "TheDonPiece", year: 2026, yt: "RBrCZNjT-ac", breakdown: null },
