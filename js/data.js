@@ -105,17 +105,22 @@ window.SITE = {
       ]
     },
     {
-      id: "talking", icon: "talk",
-      name: { en: "Talking Head Video", vi: "Video Talking Head" },
-      desc: { en: "Punchy cuts, captions, zooms, B-roll and sound for podcasts, coaches and founders.",
-              vi: "Cắt nhịp nhanh, phụ đề, zoom, chèn B-roll và âm thanh cho podcast, coach, founder." },
-      price: "from $30", unit: { en: "per video", vi: "mỗi video" },
-      tags: ["Captions", "B-roll", "Podcast"],
+      id: "motion3d", icon: "cube",
+      name: { en: "3D Motion", vi: "Chuyển động 3D" },
+      desc: { en: "Blender explainers: step-by-step builds, cutaways and product shots.",
+              vi: "Video giải thích dựng bằng Blender: từng bước chế tạo, mặt cắt, sản phẩm." },
+      price: "from $150", unit: { en: "per 15 sec", vi: "mỗi 15 giây" },
+      tags: ["Blender", "Explainer", "Product"],
       videos: [
-        { title: "Talking head reel #1", client: "Coach / creator", year: 2025, gd: "17nFIw419KHNA-1MzLXR_IzwIXZEUYU8v", vertical: true, breakdown: null },
-        { title: "Talking head reel #2", client: "Coach / creator", year: 2025, gd: "1MxowqdtZrhhiTFrs5XyLo74AKozElgL3", vertical: true, breakdown: null },
-        { title: "Talking head reel #3", client: "Coach / creator", year: 2025, gd: "1yQzLuQV9NsKMi_KRRAcxw_Olm0HaA04E", ar: "4/5", breakdown: null },
-        { title: "Talking head reel #4", client: "Coach / creator", year: 2025, gd: "1sviJ6GO1fMRlldZEeawzcIzM6EMIV9fy", vertical: true, breakdown: null }
+        { title: "How Do You Build a Wall in the Middle of the Sea?", client: "Breakdown-3D", year: 2026, yt: "yQCCwREgf74", vertical: true, breakdown: null },
+        { title: "How Power Banks Work: 5 Upgrades From a Lemon", client: "Upgrade Paws", year: 2026, yt: "sHz2Lo_SPTY", vertical: true, breakdown: null },
+        { title: "How Earbuds Work: 5 Upgrades From Two Paper Cups", client: "Upgrade Paws", year: 2026, yt: "5GKp59p9T9c", vertical: true, breakdown: null },
+        { title: "How a Pile of Dirt Holds Back an Entire River", client: "Breakdown-3D", year: 2026, yt: "L62q5cTSwEo", vertical: true, breakdown: null },
+        { title: "Why Is It Called a Flashlight? A Cat Explains", client: "Upgrade Paws", year: 2026, yt: "h3GVpg0aiOY", vertical: true, breakdown: null },
+        { title: "Why Does Your Tea Go Cold? A Cat Fixes It", client: "Upgrade Paws", year: 2026, yt: "ovnvBMNzOsE", vertical: true, breakdown: null },
+        { title: "Christmas Trees Used to Burn Houses Down", client: "Upgrade Paws", year: 2026, yt: "OiB8uGZA84Q", vertical: true, breakdown: null },
+        { title: "Beach island loop", client: "Personal · Blender", year: 2025, gd: "10JHIAd5zNSaQ2FL-KyUrrJnclR20CKJa", ar: "4/3", breakdown: null },
+        { title: "Donut product shot", client: "Personal · Blender", year: 2025, gd: "1qBXtVKq24bIK0vAQT7yYFUJwDytlWVH1", breakdown: null }
       ]
     },
     {
@@ -138,13 +143,16 @@ window.SITE = {
       ]
     },
     {
-      id: "anime", icon: "anime", best: 2,  /* preview = One Piece Theories (Conspiracy) */
+      id: "anime", icon: "anime", best: 5,  /* preview = One Piece Theories (Conspiracy) */
       name: { en: "Anime Explainer", vi: "Video Anime Explainer" },
       desc: { en: "Faceless anime YouTube edits: scene sourcing, avatar host, callouts, SFX & pacing for retention.",
               vi: "Dựng video anime YouTube: tìm cảnh, avatar dẫn chuyện, chữ callout, SFX và nhịp giữ chân người xem." },
       price: "from $15", unit: { en: "per minute", vi: "mỗi phút" },
       tags: ["YouTube", "Long-form", "SFX"],
       videos: [
+        { title: "One Piece Nicknames Ranked and Explained", client: "TheDonPiece", year: 2026, yt: "RBrCZNjT-ac", breakdown: null },
+        { title: "One Piece Arcs Carried by One Character", client: "TheDonPiece", year: 2026, yt: "G_UpJPBmpC0", breakdown: null },
+        { title: "The Character Combinations That Would Break One Piece", client: "TheDonPiece", year: 2026, yt: "h3PDs2kJgV8", breakdown: null },
         { title: "A Case File: Donquixote Doflamingo", client: "TheDonPiece", year: 2026, yt: "JqyG_D2J500", breakdown: null },
         { title: "Bounties That Make No Sense in One Piece", client: "TheDonPiece", year: 2026, yt: "iarnsLnVd_s", breakdown: null },
         { title: "One Piece Theories Worth Thinking About", client: "TheDonPiece", year: 2026, yt: "7c9tVvY4JwY", breakdown: null },
@@ -157,15 +165,17 @@ window.SITE = {
       ]
     },
     {
-      id: "motion3d", icon: "cube",
-      name: { en: "3D Motion", vi: "Chuyển động 3D" },
-      desc: { en: "Blender product shots, 3D props and loops composited in After Effects.",
-              vi: "Dựng sản phẩm, đạo cụ và vòng lặp 3D bằng Blender, ghép trong After Effects." },
-      price: "from $150", unit: { en: "per 15 sec", vi: "mỗi 15 giây" },
-      tags: ["Blender", "Product", "Loop"],
+      id: "talking", icon: "talk",
+      name: { en: "Talking Head Video", vi: "Video Talking Head" },
+      desc: { en: "Punchy cuts, captions, zooms, B-roll and sound for podcasts, coaches and founders.",
+              vi: "Cắt nhịp nhanh, phụ đề, zoom, chèn B-roll và âm thanh cho podcast, coach, founder." },
+      price: "from $30", unit: { en: "per video", vi: "mỗi video" },
+      tags: ["Captions", "B-roll", "Podcast"],
       videos: [
-        { title: "Beach island loop", client: "Personal · Blender", year: 2025, gd: "10JHIAd5zNSaQ2FL-KyUrrJnclR20CKJa", ar: "4/3", breakdown: null },
-        { title: "Donut product shot", client: "Personal · Blender", year: 2025, gd: "1qBXtVKq24bIK0vAQT7yYFUJwDytlWVH1", breakdown: null }
+        { title: "Talking head reel #1", client: "Coach / creator", year: 2025, gd: "17nFIw419KHNA-1MzLXR_IzwIXZEUYU8v", vertical: true, breakdown: null },
+        { title: "Talking head reel #2", client: "Coach / creator", year: 2025, gd: "1MxowqdtZrhhiTFrs5XyLo74AKozElgL3", vertical: true, breakdown: null },
+        { title: "Talking head reel #3", client: "Coach / creator", year: 2025, gd: "1yQzLuQV9NsKMi_KRRAcxw_Olm0HaA04E", ar: "4/5", breakdown: null },
+        { title: "Talking head reel #4", client: "Coach / creator", year: 2025, gd: "1sviJ6GO1fMRlldZEeawzcIzM6EMIV9fy", vertical: true, breakdown: null }
       ]
     },
     {
