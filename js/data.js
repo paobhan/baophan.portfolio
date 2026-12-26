@@ -113,8 +113,6 @@ window.SITE = {
         { title: "How Power Banks Work: 5 Upgrades From a Lemon", client: "Upgrade Paws", year: 2026, yt: "sHz2Lo_SPTY", vertical: true, breakdown: null },
         { title: "How Earbuds Work: 5 Upgrades From Two Paper Cups", client: "Upgrade Paws", year: 2026, yt: "5GKp59p9T9c", vertical: true, breakdown: null },
         { title: "How a Pile of Dirt Holds Back an Entire River", client: "Breakdown-3D", year: 2026, yt: "L62q5cTSwEo", vertical: true, breakdown: null },
-        { title: "Why Is It Called a Flashlight? A Cat Explains", client: "Upgrade Paws", year: 2026, yt: "h3GVpg0aiOY", vertical: true, breakdown: null },
-        { title: "Why Does Your Tea Go Cold? A Cat Fixes It", client: "Upgrade Paws", year: 2026, yt: "ovnvBMNzOsE", vertical: true, breakdown: null },
         { title: "Christmas Trees Used to Burn Houses Down", client: "Upgrade Paws", year: 2026, yt: "OiB8uGZA84Q", vertical: true, breakdown: null },
         { title: "Beach island loop", client: "Personal · Blender", year: 2025, gd: "10JHIAd5zNSaQ2FL-KyUrrJnclR20CKJa", ar: "4/3", breakdown: null },
         { title: "Donut product shot", client: "Personal · Blender", year: 2025, gd: "1qBXtVKq24bIK0vAQT7yYFUJwDytlWVH1", breakdown: null }
@@ -127,7 +125,7 @@ window.SITE = {
               vi: "Hoạt hình vector 2D, chữ chuyển động và video giải thích cho thương hiệu." },
       tags: ["Vector", "Brand", "Explainer"],
       videos: [
-        { title: "SaaS product explainer", client: "Upwork client", year: 2025, yt: "DNeePwasN8g", breakdown: null },
+        { title: "SaaS product explainer", client: "Concept project", year: 2025, yt: "DNeePwasN8g", breakdown: null },
         { title: "EOP explainer video", client: "Upwork client", year: 2025, gd: "15cAm8oq6Tv9tUt4j7aBQqpFkMKK7RM4A", breakdown: null },
         { title: "International Women's Day animation", client: "The Story Communication", year: 2020, yt: "ygnVhhF7jbU", breakdown: null },
         { title: "Wolf Co. promotion", client: "Brand promo", year: 2025, gd: "1dOwp1_KgrRazAu8zL54VCkDkkN1BXtZk", vertical: true, breakdown: null },
@@ -135,7 +133,9 @@ window.SITE = {
         { title: "Map & location animation", client: "Motion graphic test", year: 2025, gd: "1Kj2wQgYt3DmXb-dvpwSi9HHiNbvr_xhp", breakdown: null },
         { title: "Pickdi motion graphic", client: "Motion graphic test", year: 2025, gd: "1CLEOKbF6zGj4HwMEP2mULldd2WwRts8P", vertical: true, breakdown: null },
         { title: "Short intro", client: "Brand promo", year: 2025, gd: "10upA8ifopeWNwrsjEdyd2JySrxjP7rPm", breakdown: null },
-        { title: "Character animation workflow", client: "Process reel", year: 2025, gd: "1qsbA2CzN4U7CnaAwZu_qfKyuxbCdHdKP", breakdown: null }
+        { title: "Character animation workflow", client: "Process reel", year: 2025, gd: "1qsbA2CzN4U7CnaAwZu_qfKyuxbCdHdKP", breakdown: null },
+        { title: "Why Is It Called a Flashlight? A Cat Explains", client: "Upgrade Paws", year: 2026, yt: "h3GVpg0aiOY", vertical: true, breakdown: null },
+        { title: "Why Does Your Tea Go Cold? A Cat Fixes It", client: "Upgrade Paws", year: 2026, yt: "ovnvBMNzOsE", vertical: true, breakdown: null }
       ]
     },
     {
