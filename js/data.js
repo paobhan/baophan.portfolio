@@ -1,6 +1,6 @@
 /* =========================================================
    BAO PHAN'S MOTION KITCHEN — all site content lives here.
-   Edit this file to change prices, dishes, videos and contacts.
+   Edit this file to change dishes, videos and contacts.
 
    Text can be a plain string (same in both languages)
    or { en: "...", vi: "..." } for English / Vietnamese.
@@ -68,7 +68,6 @@ window.SITE = {
       name: { en: "Stick Simple Explainer", vi: "Explainer người que" },
       desc: { en: "Clean stickman / doodle animation for 'Why It Sucks to Be…' and history explainers.",
               vi: "Hoạt hình người que / doodle cho kênh 'Why It Sucks to Be…' và video lịch sử." },
-      price: "from $5", unit: { en: "per minute", vi: "mỗi phút" },
       tags: ["YouTube", "2D", "Duik"],
       videos: [
         { title: "What If… you had 24 hours left (stickman sample)", client: "Sample", year: 2026, yt: "MMqfkRD7n9s", breakdown: null },
@@ -86,7 +85,6 @@ window.SITE = {
       name: { en: "Ad Creatives", vi: "Ad Creatives" },
       desc: { en: "Monthly UA package for mobile games: hooks, gameplay mockups, character animation and FX.",
               vi: "Gói UA hằng tháng cho game mobile: hook, gameplay giả lập, animate nhân vật và hiệu ứng." },
-      price: "$500", unit: { en: "30 creatives per month", vi: "30 creative mỗi tháng" },
       tags: ["UA", "CPI", "Spine 2D"],
       videos: [
         { title: "Match Star 3D — Lost Island", client: "7Swords Studio", year: 2025, yt: "MsH_LPfFQII", breakdown: null },
@@ -109,7 +107,6 @@ window.SITE = {
       name: { en: "3D Animation", vi: "Hoạt hình 3D" },
       desc: { en: "Blender explainers: step-by-step builds, cutaways and product shots.",
               vi: "Video giải thích dựng bằng Blender: từng bước chế tạo, mặt cắt, sản phẩm." },
-      price: "$50", unit: { en: "per video, under 3 min", vi: "mỗi video dưới 3 phút" },
       tags: ["Blender", "Explainer", "Product"],
       videos: [
         { title: "How Do You Build a Wall in the Middle of the Sea?", client: "Breakdown-3D", year: 2026, yt: "yQCCwREgf74", vertical: true, breakdown: null },
@@ -128,7 +125,6 @@ window.SITE = {
       name: { en: "Motion Graphics", vi: "Motion Graphic" },
       desc: { en: "Flat 2D vector animation, kinetic type and brand explainers that move with purpose.",
               vi: "Hoạt hình vector 2D, chữ chuyển động và video giải thích cho thương hiệu." },
-      price: "from $25", unit: { en: "per 30 sec", vi: "mỗi 30 giây" },
       tags: ["Vector", "Brand", "Explainer"],
       videos: [
         { title: "SaaS product explainer", client: "Upwork client", year: 2025, yt: "DNeePwasN8g", breakdown: null },
@@ -147,7 +143,6 @@ window.SITE = {
       name: { en: "Anime Explainer", vi: "Video Anime Explainer" },
       desc: { en: "Faceless anime YouTube edits: scene sourcing, avatar host, callouts, SFX & pacing for retention.",
               vi: "Dựng video anime YouTube: tìm cảnh, avatar dẫn chuyện, chữ callout, SFX và nhịp giữ chân người xem." },
-      price: "from $5", unit: { en: "per minute", vi: "mỗi phút" },
       tags: ["YouTube", "Long-form", "SFX"],
       videos: [
         { title: "One Piece Nicknames Ranked and Explained", client: "TheDonPiece", year: 2026, yt: "RBrCZNjT-ac", breakdown: null },
@@ -169,7 +164,6 @@ window.SITE = {
       name: { en: "Talking Head Video", vi: "Video Talking Head" },
       desc: { en: "Punchy cuts, captions, zooms, B-roll and sound for podcasts, coaches and founders.",
               vi: "Cắt nhịp nhanh, phụ đề, zoom, chèn B-roll và âm thanh cho podcast, coach, founder." },
-      price: "from $30", unit: { en: "per video", vi: "mỗi video" },
       tags: ["Captions", "B-roll", "Podcast"],
       videos: [
         { title: "Talking head reel #1", client: "Coach / creator", year: 2025, gd: "17nFIw419KHNA-1MzLXR_IzwIXZEUYU8v", vertical: true, breakdown: null },
@@ -183,7 +177,6 @@ window.SITE = {
       name: { en: "App Promo & Templates", vi: "Video giới thiệu app" },
       desc: { en: "App promo videos, AE template customising and landscape → portrait conversions.",
               vi: "Video quảng bá app, chỉnh template AE và chuyển khung ngang sang dọc." },
-      price: "from $80", unit: { en: "per video", vi: "mỗi video" },
       tags: ["App", "Template", "Resize"],
       videos: [
         { title: "Website promo", client: "Upwork client", year: 2025, gd: "1kN-9vBhwo99xHS5LVXQE7iLfSmyfjXRw", breakdown: null },
@@ -197,7 +190,6 @@ window.SITE = {
       name: { en: "Shorts & Reels", vi: "Shorts & Reels" },
       desc: { en: "Vertical short-form edits with captions, character overlays and hooks in the first second.",
               vi: "Video dọc ngắn có phụ đề, nhân vật overlay và hook ngay giây đầu." },
-      price: "from $25", unit: { en: "per short", vi: "mỗi video" },
       tags: ["9:16", "Captions", "Hooks"],
       videos: [
         { title: "Shorts sample", client: "Coming soon", year: 2026, yt: null, vertical: true, breakdown: null } /* PLACEHOLDER */
@@ -208,7 +200,6 @@ window.SITE = {
       name: { en: "Stickers & Lottie", vi: "Sticker & Lottie" },
       desc: { en: "Animated stickers, GIFs and Lottie loops for apps, chats and websites.",
               vi: "Sticker động, GIF và Lottie cho app, chat và website." },
-      price: "from $20", unit: { en: "per sticker", vi: "mỗi sticker" },
       tags: ["GIF", "Lottie", "Loop"],
       videos: [
         { title: "Nuania sticker animation", client: "Facebook sticker", year: 2021, yt: null, breakdown: null } /* PLACEHOLDER */
@@ -219,7 +210,6 @@ window.SITE = {
       name: { en: "VFX & Clean-up", vi: "VFX & Xử lý hậu kỳ" },
       desc: { en: "Logo / text removal, tracking, compositing and screen replacements.",
               vi: "Xoá logo / chữ, tracking, ghép cảnh và thay màn hình." },
-      price: "from $25", unit: { en: "per shot", vi: "mỗi cảnh" },
       tags: ["Tracking", "Compositing"],
       videos: [
         { title: "Remove logo / text in product video", client: "Upwork client", year: 2025, yt: null, breakdown: null } /* PLACEHOLDER */
@@ -229,13 +219,13 @@ window.SITE = {
 
   /* ---------- SIDES & ADD-ONS ---------- */
   sides: [
-    { name: { en: "Extra ad size (9:16 / 1:1 / 4:5)", vi: "Thêm kích thước (9:16 / 1:1 / 4:5)" }, price: "+$20" },
-    { name: { en: "Burned-in captions", vi: "Phụ đề gắn sẵn" }, price: { en: "+$5 / min", vi: "+$5 / phút" } },
-    { name: { en: "Character rig (Spine 2D or Duik Angela – After Effects)", vi: "Rig nhân vật (Spine 2D hoặc Duik Angela – After Effects)" }, price: "from $80" },
-    { name: { en: "Rush delivery (24h)", vi: "Giao gấp (24h)" }, price: "+30%" },
-    { name: { en: "Extra revision round", vi: "Thêm 1 lượt chỉnh sửa" }, price: "+$15" },
-    { name: { en: "Project files (.aep / .spine)", vi: "File project (.aep / .spine)" }, price: "+$30" },
-    { name: { en: "AI voice-over (ElevenLabs)", vi: "Lồng tiếng AI (ElevenLabs)" }, price: "from $10" }
+    { name: { en: "Extra ad size (9:16 / 1:1 / 4:5)", vi: "Thêm kích thước (9:16 / 1:1 / 4:5)" } },
+    { name: { en: "Burned-in captions", vi: "Phụ đề gắn sẵn" } },
+    { name: { en: "Character rig (Spine 2D or Duik Angela – After Effects)", vi: "Rig nhân vật (Spine 2D hoặc Duik Angela – After Effects)" } },
+    { name: { en: "Rush delivery (24h)", vi: "Giao gấp (24h)" } },
+    { name: { en: "Extra revision round", vi: "Thêm 1 lượt chỉnh sửa" } },
+    { name: { en: "Project files (.aep / .spine)", vi: "File project (.aep / .spine)" } },
+    { name: { en: "AI voice-over (ElevenLabs)", vi: "Lồng tiếng AI (ElevenLabs)" } }
   ],
 
   /* ---------- REVIEWS — real 5★ feedback from Upwork (keep them real) ---------- */
