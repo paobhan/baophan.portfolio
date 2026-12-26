@@ -114,3 +114,6 @@
 @keyframes edgeNudgeR{0%,70%,100%{transform:translateX(0)}82%{transform:translateX(4px)}}
 @keyframes edgeNudgeL{0%,70%,100%{transform:translateX(0)}82%{transform:translateX(-4px)}}
 .mobile-menu .turn-hint{display:none}
+
+/* ---------- short screens: keep the page big enough for its text (the site scrolls) instead of cropping dishes ---------- */
+@media (min-width:821px){ :root{--pw:min(440px, 44vw);--ph:max(calc(var(--pw) * 1.42), 625px)} }
