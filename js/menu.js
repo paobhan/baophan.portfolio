@@ -5,10 +5,10 @@
   I.renderToggle();
 
   const upwork = S.contacts.find((c) => c.id === "upwork").href;
-  const LEAVES = [["cover", "chef"], ["mains1", "mains2"], ["sides", "special"], ["reviews", "order"], ["contact", "backcover"]];
+  const LEAVES = [["cover", "chef"], ["special", "mains1"], ["reviews", "order"], ["contact", "backcover"]];
   const TAB_GO = window.THEME && THEME.newyear
-    ? [[1, "#8e1f24"], [2, "#6b4a1c"], [3, "#a8772a"], [4, "#5c1216"]]
-    : [[1, "#8e1f24"], [2, "#1d3b2a"], [3, "#8a6a25"], [4, "#0068ff"]];
+    ? [[1, "#8e1f24"], [2, "#6b4a1c"], [3, "#5c1216"]]
+    : [[1, "#8e1f24"], [2, "#1d3b2a"], [3, "#0068ff"]];
   const book = document.getElementById("book"), tabs = document.getElementById("tabs");
   let leaves = [], cur = 0;
 
@@ -38,48 +38,38 @@
         `<div class="tools">${S.tools.map((x) => `<span>${x}</span>`).join("")}</div><div class="page-num">— i —</div></div>`,
 
       mains1:
-        `<div class="face front page">${head(u("mainsKicker"), u("mains1"))}` +
+        `<div class="face back page">${head(u("mainsKicker"), u("mains1"))}` +
         `<div class="dishes">${S.dishes.slice(0, half).map(dishRow).join("")}</div>` +
         `<a class="libbtn" href="library.html"><span class="pins"></span>${u("visitLib")} →</a>` +
-        `<div class="order-hint">${u("tapDish")}</div><div class="page-num">— 1 —</div></div>`,
-
-      mains2:
-        `<div class="face back page">${head(u("mainsKicker"), u("mains2"))}` +
-        `<div class="dishes">${S.dishes.slice(half).map(dishRow).join("")}</div>` +
-        `<div class="order-hint">${u("quoteNote")}</div><div class="page-num">— 2 —</div></div>`,
-
-      sides:
-        `<div class="face front page">${head(u("sidesKicker"), u("sidesTitle"))}` +
-        `<ul class="sides">${S.sides.map((s) => `<li><b>✦</b><span>${t(s.name)}</span></li>`).join("")}</ul>` +
-        `<div class="stamp">${u("stamp")}</div><div class="page-num">— 3 —</div></div>`,
+        `<div class="order-hint">${u("tapDish")}</div><div class="page-num">— 2 —</div></div>`,
 
       special:
-        `<div class="face back page">${head(u("specialKicker"), u("specialTitle"))}` +
+        `<div class="face front page">${head(u("specialKicker"), u("specialTitle"))}` +
         `<div class="reel">${S.showreel.mp4
           ? `<button class="reelbtn" data-reel aria-label="Showreel" style="background-image:url('${S.showreel.poster}')"><span class="play"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z" fill="#f4e7c9"/></svg></span></button>`
           : S.showreel.yt
           ? `<iframe src="https://www.youtube.com/embed/${S.showreel.yt}" title="Showreel" allowfullscreen loading="lazy"></iframe>`
           : `<div style="text-align:center"><div class="play" style="margin:0 auto 10px"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z" fill="#f4e7c9"/></svg></div>${u("reelSoon")}</div>`}</div>` +
         `<div class="ribbon">${u("service")}</div><ul class="facts"><li>${t(S.turnaround)}</li><li>${u("sizes")}</li>` +
-        `<li>${u("breakdowns")}</li><li>${t(S.location)}</li></ul><div class="page-num">— 4 —</div></div>`,
+        `<li>${u("breakdowns")}</li><li>${t(S.location)}</li></ul><div class="page-num">— 1 —</div></div>`,
 
       reviews:
         `<div class="face front page">${head(u("reviewsKicker"), u("reviewsTitle"))}<div class="reviews">` +
         S.reviews.map((r) => `<div class="review"><div class="stars">★★★★★</div><q>${I.lang === "vi" && r.vi ? r.vi : r.quote}</q><cite>— ${r.who}</cite></div>`).join("") +
         `</div><div class="small" style="text-align:center;padding:6px 0 18px">${u("moreReviews")} <a href="${upwork}" target="_blank" rel="noopener">${u("upworkProfile")}</a></div>` +
-        `<div class="page-num">— 5 —</div></div>`,
+        `<div class="page-num">— 3 —</div></div>`,
 
       order:
         `<div class="face back page">${head(u("orderKicker"), u("orderTitle"))}` +
         `<ol class="steps">${S.steps.map((s) => `<li><span><b>${t(s.title)}.</b> ${t(s.text)}</span></li>`).join("")}</ol>` +
-        `<div class="faq">${S.faq.map((f) => `<details><summary>${t(f.q)}</summary>${t(f.a)}</details>`).join("")}</div><div class="page-num">— 6 —</div></div>`,
+        `<div class="faq">${S.faq.map((f) => `<details><summary>${t(f.q)}</summary>${t(f.a)}</details>`).join("")}</div><div class="page-num">— 4 —</div></div>`,
 
       contact:
         `<div class="face front page">${head(u("contactKicker"), u("contactTitle"))}` +
         `<div class="ptext" style="text-align:center">${u("contactLead")}</div>` +
         `<div class="contacts">${K.contactsHTML(S.contacts)}</div>` +
         `<a class="reserve" href="${upwork}" target="_blank" rel="noopener">${u("orderUpwork")}</a>` +
-        `<div class="meta">${t(S.availability)} · ${t(S.location)}</div><div class="page-num">— 7 —</div></div>`,
+        `<div class="meta">${t(S.availability)} · ${t(S.location)}</div><div class="page-num">— 5 —</div></div>`,
 
       backcover:
         `<div class="face back back-cover"><i class="leather-stitch"></i><i class="leather-panel"></i><i class="corner tl"></i><i class="corner bl"></i>` +
@@ -156,7 +146,7 @@
 
   /* ---------- hover note: chef's pick video slides out beside the page ---------- */
   const openVideo = K.player();
-  book.addEventListener("click", (e) => { const b = e.target.closest("[data-reel]"); if (b) { e.stopPropagation(); openVideo(S.showreel, b); } }, true);
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-reel]"); if (b) { e.stopPropagation(); openVideo(S.showreel, b); } }, true);
   const note = document.createElement("aside");
   note.className = "chefnote"; note.setAttribute("aria-hidden", "true");
   document.body.appendChild(note);
@@ -180,10 +170,11 @@
     const W = note.offsetWidth, H = note.offsetHeight;
     const right = (rr.left + rr.width / 2) > (wrap.getBoundingClientRect().left + wrap.getBoundingClientRect().width / 2) || cur === 1;
     let x = right ? fr.right + 16 : fr.left - W - 16;
+    if (!right && x < 8) x = fr.right + 16;   // no room on the left: lay the note over the facing page
     if (x < 8 || x + W > innerWidth - 8) return false;
     const y = Math.max(70, Math.min(innerHeight - H - 12, rr.top + rr.height / 2 - H / 2));
     note.style.left = x + "px"; note.style.top = y + "px";
-    note.classList.toggle("left", !right);
+    note.classList.toggle("left", x < fr.left);
     return true;
   }
   function showNote(row) {
@@ -251,7 +242,7 @@
     requestAnimationFrame(() => requestAnimationFrame(() => book.classList.remove("no-anim")));
   });
 
-  const HASH = { "#menu": 1, "#sides": 2, "#reviews": 3, "#contact": 4 };
+  const HASH = { "#showreel": 1, "#menu": 2, "#reviews": 2, "#contact": 3 };
   build();
   if (HASH[location.hash]) setTimeout(() => go(HASH[location.hash]), 400);
   addEventListener("hashchange", () => { if (HASH[location.hash]) go(HASH[location.hash]); });
