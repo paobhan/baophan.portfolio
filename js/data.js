@@ -20,7 +20,7 @@
 window.SITE = {
   name: "Bao Phan",
   kitchen: "Bao Phan's Motion Kitchen",
-  tagline: { en: "Video editing & 2D animation", vi: "Dựng video & hoạt hình 2D" },
+  tagline: { en: "Motion Design Generalist<br>2D · 3D · Video Ads", vi: "Motion Design Generalist<br>2D · 3D · Video quảng cáo" },
   established: "Est. 2019",
   location: { en: "Ho Chi Minh City, Vietnam (GMT+7)", vi: "TP. Hồ Chí Minh, Việt Nam (GMT+7)" },
   languages: { en: "English · Vietnamese", vi: "Tiếng Anh · Tiếng Việt" },
