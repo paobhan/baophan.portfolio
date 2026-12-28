@@ -7,7 +7,7 @@
   const upwork = S.contacts.find((c) => c.id === "upwork").href;
   const LEAVES = [["cover", "chef"], ["mains1", "mains2"], ["sides", "special"], ["reviews", "order"], ["contact", "backcover"]];
   const TAB_GO = window.THEME && THEME.newyear
-    ? [[1, "#26306e"], [2, "#b4356a"], [3, "#a8772a"], [4, "#1c7f86"]]
+    ? [[1, "#8e1f24"], [2, "#6b4a1c"], [3, "#a8772a"], [4, "#5c1216"]]
     : [[1, "#8e1f24"], [2, "#1d3b2a"], [3, "#8a6a25"], [4, "#0068ff"]];
   const book = document.getElementById("book"), tabs = document.getElementById("tabs");
   let leaves = [], cur = 0;

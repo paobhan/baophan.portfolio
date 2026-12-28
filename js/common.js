@@ -1,7 +1,7 @@
 /* Shared helpers: icons, snow, string lights, contacts */
 (function () {
   const NY = window.THEME && THEME.newyear;
-  const R = NY ? "#c23a6c" : "#8e1f24", G = NY ? "#2f45a0" : "#1d3b2a", Y = "#c9a24a", C = "#f4e7c9", K = "#2b1d14";
+  const R = "#8e1f24", G = NY ? "#7a5222" : "#1d3b2a", Y = "#c9a24a", C = "#f4e7c9", K = "#2b1d14";
 
   // small retro "plate" icons for each dish
   const plate = (inner) =>
