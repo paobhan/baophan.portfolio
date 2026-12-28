@@ -1,6 +1,7 @@
 /* Shared helpers: icons, snow, string lights, contacts */
 (function () {
-  const R = "#8e1f24", G = "#1d3b2a", Y = "#c9a24a", C = "#f4e7c9", K = "#2b1d14";
+  const NY = window.THEME && THEME.newyear;
+  const R = NY ? "#c23a6c" : "#8e1f24", G = NY ? "#2f45a0" : "#1d3b2a", Y = "#c9a24a", C = "#f4e7c9", K = "#2b1d14";
 
   // small retro "plate" icons for each dish
   const plate = (inner) =>
@@ -21,7 +22,7 @@
   ICONS.cube = plate(`<path d="M32 16l14 8v16l-14 8-14-8V24z" fill="${Y}" stroke="${K}" stroke-width="2"/><path d="M18 24l14 8 14-8M32 32v16" stroke="${K}" stroke-width="2" fill="none"/><path d="M32 32l14-8v16l-14 8z" fill="${R}" opacity=".85"/>`);
   ICONS.default = ICONS.motion;
 
-  const WREATH =
+  const WREATH = (NY && THEME.emblem) ||
     `<svg class="wreath" viewBox="0 0 120 120" aria-hidden="true">` +
     Array.from({ length: 22 }, (_, i) => {
       const a = (i / 22) * Math.PI * 2, x = 60 + Math.cos(a) * 38, y = 60 + Math.sin(a) * 38, r = (a * 180) / Math.PI + 90;
@@ -67,6 +68,7 @@
   }
 
   function snow() {
+    if (NY && THEME.snow) return THEME.snow();
     const cv = document.createElement("canvas");
     cv.id = "snow";
     document.body.appendChild(cv);

@@ -51,6 +51,11 @@
     }
   };
 
+  if (window.THEME && THEME.newyear) {
+    Object.assign(UI.en, { holiday: "NEW YEAR MENU", xmas: `Happy New Year<br>${THEME.year}` });
+    Object.assign(UI.vi, { holiday: "THỰC ĐƠN NĂM MỚI", xmas: `Chúc mừng năm mới<br>${THEME.year}` });
+  }
+
   let lang = "en";
   try { lang = new URLSearchParams(location.search).get("lang") || localStorage.getItem("lang") || (navigator.language || "").startsWith("vi") && "vi" || "en"; } catch (e) {}
   if (lang !== "vi") lang = "en";

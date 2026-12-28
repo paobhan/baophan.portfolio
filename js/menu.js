@@ -6,7 +6,9 @@
 
   const upwork = S.contacts.find((c) => c.id === "upwork").href;
   const LEAVES = [["cover", "chef"], ["mains1", "mains2"], ["sides", "special"], ["reviews", "order"], ["contact", "backcover"]];
-  const TAB_GO = [[1, "#8e1f24"], [2, "#1d3b2a"], [3, "#8a6a25"], [4, "#0068ff"]];
+  const TAB_GO = window.THEME && THEME.newyear
+    ? [[1, "#26306e"], [2, "#b4356a"], [3, "#a8772a"], [4, "#1c7f86"]]
+    : [[1, "#8e1f24"], [2, "#1d3b2a"], [3, "#8a6a25"], [4, "#0068ff"]];
   const book = document.getElementById("book"), tabs = document.getElementById("tabs");
   let leaves = [], cur = 0;
 
@@ -26,7 +28,7 @@
         `<div class="face front cover" data-open><i class="leather-stitch"></i><i class="leather-panel"></i><i class="corner tr"></i><i class="corner br"></i>` +
         `${K.WREATH}<div class="est">${S.established}</div>` +
         `<h1>${S.kitchen.replace("'s ", "'s<br>")}</h1><div class="rule"></div>` +
-        `<div class="sub">${t(S.tagline)}</div><div class="plate">${u("holiday")}</div><div class="tap">${u("tapOpen")}</div></div>`,
+        `<div class="sub">${t(S.tagline)}</div><div class="plate">${u("holiday")}</div>${window.THEME && THEME.newyear ? `<div class="nycount"></div>` : ""}<div class="tap">${u("tapOpen")}</div></div>`,
 
       chef:
         `<div class="face back page">${head(u("chefKicker"), u("chefTitle"))}` +
@@ -164,7 +166,7 @@
     note.innerHTML =
       `<i class="tape"></i><div class="nk">★ ${u("chefPick")}</div>` +
       `<button class="nshot ${rw < rh ? "tall" : ""}" ${ok ? "" : "disabled"} style="${th ? `background-image:url('${th}')` : ""}" aria-label="${u("playNow")}">` +
-      (ok ? `<span class="nplay">${playSvg}</span>` : `<span class="nsoon">🎄<br>${u("soon")}</span>`) + `</button>` +
+      (ok ? `<span class="nplay">${playSvg}</span>` : `<span class="nsoon">${window.THEME ? THEME.emoji : "🎄"}<br>${u("soon")}</span>`) + `</button>` +
       `<div class="nt">${t(v.title)}</div><div class="nw">${v.client} · ${v.year}</div>` +
       `<a class="nmore" href="dish.html?d=${d.id}">${u("seeAll")} (${d.videos.length}) →</a>`;
     note._v = v;

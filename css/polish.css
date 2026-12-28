@@ -6,11 +6,11 @@
   /* generic 5-tone shading laid over any base colour */
   --shade: linear-gradient(180deg, rgba(255,255,255,.42) 0%, rgba(255,255,255,.16) 20%, rgba(255,255,255,0) 45%, rgba(0,0,0,.14) 72%, rgba(0,0,0,.36) 100%);
   --bevel: inset 0 1px 0 rgba(255,255,255,.5), inset 0 -2px 3px rgba(0,0,0,.28), inset 0 0 0 1px rgba(0,0,0,.18);
-  --g-red:   linear-gradient(180deg,#e06a5c 0%,#c2443a 18%,#9b2529 42%,#7a191e 68%,#5a1014 86%,#3e0a0d 100%);
-  --g-green: linear-gradient(180deg,#6aa37c 0%,#3f7454 18%,#28503a 42%,#1d3b2a 66%,#132a1d 86%,#0a1810 100%);
+  --g-red:   linear-gradient(180deg,var(--t-e06a5c,#e06a5c) 0%,var(--t-c2443a,#c2443a) 18%,var(--t-9b2529,#9b2529) 42%,var(--t-7a191e,#7a191e) 68%,var(--t-5a1014,#5a1014) 86%,var(--t-3e0a0d,#3e0a0d) 100%);
+  --g-green: linear-gradient(180deg,var(--t-6aa37c,#6aa37c) 0%,var(--t-3f7454,#3f7454) 18%,var(--t-28503a,#28503a) 42%,var(--t-1d3b2a,#1d3b2a) 66%,var(--t-132a1d,#132a1d) 86%,var(--t-0a1810,#0a1810) 100%);
   --g-gold:  linear-gradient(180deg,#fffbe2 0%,#f6dc86 16%,#e8c977 38%,#c9a24a 62%,#a37a26 84%,#6e541b 100%);
   --g-cream: linear-gradient(180deg,#ffffff 0%,#fbf4e2 18%,#f4e7c9 42%,#e6d3a8 66%,#d3bb87 86%,#b89c64 100%);
-  --g-ink:   linear-gradient(180deg,#6b5a4a 0%,#4a3b2d 20%,#33261b 45%,#251a12 70%,#170f09 100%);
+  --g-ink:   linear-gradient(180deg,var(--t-6b5a4a,#6b5a4a) 0%,var(--t-4a3b2d,#4a3b2d) 20%,var(--t-33261b,#33261b) 45%,var(--t-251a12,#251a12) 70%,var(--t-170f09,#170f09) 100%);
 }
 body{font-feature-settings:"ss01","cv11";-webkit-font-smoothing:antialiased}
 
@@ -20,7 +20,7 @@ body{font-feature-settings:"ss01","cv11";-webkit-font-smoothing:antialiased}
 .pill{font-size:13px;font-weight:600}
 .kicker{font-size:11px;font-weight:700;letter-spacing:.18em}
 .ptitle{font-weight:800;letter-spacing:-.02em;font-size:calc(var(--pw) * .066)}
-.ptext{font-size:calc(var(--pw) * .032);line-height:1.5;color:#3a2a1d}
+.ptext{font-size:calc(var(--pw) * .032);line-height:1.5;color:var(--t-3a2a1d,#3a2a1d)}
 .chef .sign{font-style:normal;font-weight:700;font-size:calc(var(--pw)*.038)}
 .stat b{font-weight:800;font-size:calc(var(--pw)*.046)}
 .stat span{font-size:10.5px;font-weight:500;line-height:1.2}
@@ -67,33 +67,33 @@ footer.foot{font-size:12px}
 /* ---------- pseudo-3D surfaces ---------- */
 .pill{background:var(--g-gold);box-shadow:var(--bevel),0 3px 0 #6e541b,0 8px 14px rgba(0,0,0,.45)}
 .pill .dot{background:radial-gradient(circle at 35% 30%,#d9ffe4,#5fd38a 30%,#2f8a4a 60%,#1c5a2f 85%,#0d3018)}
-.controls{background:linear-gradient(180deg,rgba(60,34,20,.85),rgba(38,20,11,.85) 40%,rgba(20,10,6,.9));box-shadow:inset 0 1px 0 rgba(255,220,170,.25),inset 0 0 0 1px rgba(232,201,119,.35),0 8px 16px rgba(0,0,0,.5)}
+.controls{background:linear-gradient(180deg,rgb(var(--a-3c2214,60 34 20) / .85),rgb(var(--a-26140b,38 20 11) / .85) 40%,rgb(var(--a-140a06,20 10 6) / .9));box-shadow:inset 0 1px 0 rgba(255,220,170,.25),inset 0 0 0 1px rgba(232,201,119,.35),0 8px 16px rgba(0,0,0,.5)}
 .controls button{background:var(--g-gold);box-shadow:var(--bevel),0 3px 0 #5e4315,0 6px 10px rgba(0,0,0,.4)}
 .controls button:active{transform:translateY(2px);box-shadow:var(--bevel),0 1px 0 #5e4315}
-.tools span{background:var(--g-green);box-shadow:var(--bevel),0 2px 0 #0a1810}
-.stat{border:none;border-radius:8px;background:var(--g-cream);box-shadow:var(--bevel),0 3px 6px rgba(80,50,20,.25)}
-.steps li::before{background:var(--g-red);box-shadow:var(--bevel),0 2px 0 #3e0a0d,0 4px 6px rgba(0,0,0,.25)}
-.reserve{background:var(--g-red);box-shadow:var(--bevel),0 4px 0 #3e0a0d,0 10px 16px rgba(0,0,0,.35)}
-.contact{border:none;background:var(--g-cream);box-shadow:var(--bevel),0 3px 0 #b89c64,0 6px 10px rgba(80,50,20,.25)}
+.tools span{background:var(--g-green);box-shadow:var(--bevel),0 2px 0 var(--t-0a1810,#0a1810)}
+.stat{border:none;border-radius:8px;background:var(--g-cream);box-shadow:var(--bevel),0 3px 6px rgb(var(--a-503214,80 50 20) / .25)}
+.steps li::before{background:var(--g-red);box-shadow:var(--bevel),0 2px 0 var(--t-3e0a0d,#3e0a0d),0 4px 6px rgba(0,0,0,.25)}
+.reserve{background:var(--g-red);box-shadow:var(--bevel),0 4px 0 var(--t-3e0a0d,#3e0a0d),0 10px 16px rgba(0,0,0,.35)}
+.contact{border:none;background:var(--g-cream);box-shadow:var(--bevel),0 3px 0 #b89c64,0 6px 10px rgb(var(--a-503214,80 50 20) / .25)}
 .contact .ic{background-image:var(--shade);box-shadow:var(--bevel),0 2px 0 rgba(0,0,0,.35)}
-.review{border-left:none;background:var(--g-cream);border-radius:8px;position:relative;padding-left:18px;box-shadow:var(--bevel),0 4px 8px rgba(80,50,20,.22)}
+.review{border-left:none;background:var(--g-cream);border-radius:8px;position:relative;padding-left:18px;box-shadow:var(--bevel),0 4px 8px rgb(var(--a-503214,80 50 20) / .22)}
 .review::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;border-radius:8px 0 0 8px;background:var(--g-red)}
-.ribbon{background:var(--g-green);box-shadow:var(--bevel),0 3px 0 #0a1810,0 6px 10px rgba(0,0,0,.3)}
-.stamp{background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,.12) 30%,rgba(29,59,42,.06) 60%,rgba(29,59,42,.14));box-shadow:inset 0 0 0 1px rgba(29,59,42,.3)}
+.ribbon{background:var(--g-green);box-shadow:var(--bevel),0 3px 0 var(--t-0a1810,#0a1810),0 6px 10px rgba(0,0,0,.3)}
+.stamp{background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,.12) 30%,rgb(var(--a-1d3b2a,29 59 42) / .06) 60%,rgb(var(--a-1d3b2a,29 59 42) / .14));box-shadow:inset 0 0 0 1px rgb(var(--a-1d3b2a,29 59 42) / .3)}
 .reel{border:none;box-shadow:0 0 0 2px #fff,0 0 0 6px #f1e6cc,0 0 0 7px #cdb88a,0 10px 18px rgba(0,0,0,.35);
-  background:radial-gradient(ellipse at 50% 30%,#3a2a20,#241812 45%,#150d09 75%,#0a0604)}
+  background:radial-gradient(ellipse at 50% 30%,var(--t-3a2a20,#3a2a20),var(--t-241812,#241812) 45%,var(--t-150d09,#150d09) 75%,var(--t-0a0604,#0a0604))}
 .reel .play,.thumb .play{background:var(--g-red);box-shadow:var(--bevel),0 0 0 6px rgba(255,255,255,.18),0 6px 12px rgba(0,0,0,.5)}
 .chef img{border:none;box-shadow:0 0 0 5px #fff,0 0 0 6px #e8dcc0,0 6px 14px rgba(0,0,0,.35)}
-.dish:hover{background:linear-gradient(90deg,rgba(142,31,36,.04),rgba(142,31,36,.1) 30%,rgba(142,31,36,.06) 70%,rgba(142,31,36,0))}
-.price-tag{background:var(--g-red);box-shadow:var(--bevel),0 5px 0 #3e0a0d,0 12px 18px rgba(0,0,0,.35)}
+.dish:hover{background:linear-gradient(90deg,rgb(var(--a-8e1f24,142 31 36) / .04),rgb(var(--a-8e1f24,142 31 36) / .1) 30%,rgb(var(--a-8e1f24,142 31 36) / .06) 70%,rgb(var(--a-8e1f24,142 31 36) / 0))}
+.price-tag{background:var(--g-red);box-shadow:var(--bevel),0 5px 0 var(--t-3e0a0d,#3e0a0d),0 12px 18px rgba(0,0,0,.35)}
 .dish-head .tags span{background:var(--g-green);box-shadow:var(--bevel)}
-.btn.red{background:var(--g-red);box-shadow:var(--bevel),0 3px 0 #3e0a0d}
-.btn.green{background:var(--g-green);box-shadow:var(--bevel),0 3px 0 #0a1810}
+.btn.red{background:var(--g-red);box-shadow:var(--bevel),0 3px 0 var(--t-3e0a0d,#3e0a0d)}
+.btn.green{background:var(--g-green);box-shadow:var(--bevel),0 3px 0 var(--t-0a1810,#0a1810)}
 .other a{background:var(--g-cream);box-shadow:var(--bevel),0 3px 0 #b89c64,0 6px 10px rgba(0,0,0,.3)}
 .cta{background:var(--g-green);box-shadow:var(--bevel),0 14px 30px rgba(0,0,0,.5)}
-.modal .close{background:var(--g-red);box-shadow:var(--bevel),0 3px 0 #3e0a0d}
+.modal .close{background:var(--g-red);box-shadow:var(--bevel),0 3px 0 var(--t-3e0a0d,#3e0a0d)}
 .confetti{background-image:var(--shade) !important}
-.thumb{background-color:#1a120d}
+.thumb{background-color:var(--t-1a120d,#1a120d)}
 .thumb .soon{font-weight:600}
 
 /* ---------- tablecloth: cream & pine tartan so the red menu pops ---------- */
@@ -105,12 +105,12 @@ footer.foot{font-size:12px}
     /* tartan: thin gold + red pinstripe, wide pine bands on cream */
     repeating-linear-gradient(90deg, transparent 0 21px, rgba(201,162,74,.75) 21px 23px, transparent 23px 56px),
     repeating-linear-gradient(0deg,  transparent 0 21px, rgba(201,162,74,.75) 21px 23px, transparent 23px 56px),
-    repeating-linear-gradient(90deg, transparent 0 40px, rgba(142,31,36,.55) 40px 42px, transparent 42px 56px),
-    repeating-linear-gradient(0deg,  transparent 0 40px, rgba(142,31,36,.55) 40px 42px, transparent 42px 56px),
-    repeating-linear-gradient(90deg, rgba(29,59,42,.55) 0 16px, transparent 16px 56px),
-    repeating-linear-gradient(0deg,  rgba(29,59,42,.55) 0 16px, transparent 16px 56px),
+    repeating-linear-gradient(90deg, transparent 0 40px, rgb(var(--a-8e1f24,142 31 36) / .55) 40px 42px, transparent 42px 56px),
+    repeating-linear-gradient(0deg,  transparent 0 40px, rgb(var(--a-8e1f24,142 31 36) / .55) 40px 42px, transparent 42px 56px),
+    repeating-linear-gradient(90deg, rgb(var(--a-1d3b2a,29 59 42) / .55) 0 16px, transparent 16px 56px),
+    repeating-linear-gradient(0deg,  rgb(var(--a-1d3b2a,29 59 42) / .55) 0 16px, transparent 16px 56px),
     linear-gradient(135deg,#efe3c4,#e4d3aa 40%,#d6c294 70%,#c9b283);
-  box-shadow:0 30px 60px rgba(0,0,0,.6), inset 0 0 0 1px rgba(0,0,0,.2), inset 0 0 90px rgba(60,35,15,.45)}
+  box-shadow:0 30px 60px rgba(0,0,0,.6), inset 0 0 0 1px rgba(0,0,0,.2), inset 0 0 90px rgb(var(--a-3c230f,60 35 15) / .45)}
 .runner::before,.runner::after{background:repeating-linear-gradient(90deg,#f6dc86 0 1px,#c9a24a 1px 3px,#8a6420 3px 4px,transparent 4px 7px)}
 
 /* SVG shapes get the bevel filter (injected in decor.js) — keep text crisp */

@@ -2,20 +2,20 @@
 
 /* ---------- top bar ---------- */
 .top-right{display:flex;align-items:center;gap:10px}
-.lang{display:flex;padding:3px;border-radius:999px;background:linear-gradient(180deg,#2a170f,#3d2416 40%,#1d0f09);
+.lang{display:flex;padding:3px;border-radius:999px;background:linear-gradient(180deg,var(--t-2a170f,#2a170f),var(--t-3d2416,#3d2416) 40%,var(--t-1d0f09,#1d0f09));
   box-shadow:inset 0 1px 2px rgba(0,0,0,.6), 0 1px 0 rgba(255,220,170,.15)}
 .lang button{font-family:var(--body);font-weight:700;font-size:12px;letter-spacing:.06em;color:#e8d8b4;padding:6px 11px;border-radius:999px}
 .lang button.on{color:#3b2a0c;background:var(--g-gold);box-shadow:var(--bevel),0 2px 0 #6e541b}
 .pill.ghost{padding:8px 11px;font-size:15px}
 
 /* ---------- blurred, dreamy backdrop (book stays sharp) ---------- */
-body{background:#26140b}
+body{background:var(--t-26140b,#26140b)}
 body::before{content:"";position:fixed;inset:-30px;z-index:-1;pointer-events:none;filter:blur(5px) saturate(.95) brightness(.92);
   background:
     radial-gradient(ellipse at 50% 42%, rgba(255,186,110,.22), transparent 55%),
     var(--tex-knots), var(--tex-wood),
     repeating-linear-gradient(180deg, transparent 0 158px, rgba(0,0,0,.55) 158px 161px, rgba(255,210,160,.06) 161px 163px),
-    linear-gradient(180deg, #4a2a18 0%, #3a2012 50%, #26140b 100%);
+    linear-gradient(180deg, var(--t-4a2a18,#4a2a18) 0%, var(--t-3a2012,#3a2012) 50%, var(--t-26140b,#26140b) 100%);
   background-size:auto,900px 500px,800px 240px,auto,auto}
 .props{filter:blur(4px) brightness(.9)}
 .props .runner{filter:none}
@@ -38,10 +38,10 @@ body::before{content:"";position:fixed;inset:-30px;z-index:-1;pointer-events:non
 /* ---------- library button on the menu page ---------- */
 .libbtn{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;margin:6px auto 2px;padding:10px 22px 10px 26px;border-radius:999px;
   text-decoration:none;color:#f4e7c9;font-weight:800;font-size:13px;letter-spacing:.06em;background:var(--g-green);
-  box-shadow:var(--bevel),0 3px 0 #0a1810,0 8px 14px rgba(0,0,0,.25);transition:transform .2s}
+  box-shadow:var(--bevel),0 3px 0 var(--t-0a1810,#0a1810),0 8px 14px rgba(0,0,0,.25);transition:transform .2s}
 .libbtn:hover{transform:translateY(-2px)}
 .libbtn .pins{width:18px;height:14px;background:
-  radial-gradient(circle at 4px 4px,#ffd36a 3px,transparent 3.5px),radial-gradient(circle at 14px 8px,#ff6a5a 3px,transparent 3.5px);
+  radial-gradient(circle at 4px 4px,#ffd36a 3px,transparent 3.5px),radial-gradient(circle at 14px 8px,var(--t-ff6a5a,#ff6a5a) 3px,transparent 3.5px);
   filter:drop-shadow(0 0 3px rgba(255,210,120,.8))}
 
 /* ---------- reviews fit the page ---------- */
@@ -82,8 +82,8 @@ button.contact{text-align:left;width:100%;cursor:pointer}
 .photo:hover{animation-play-state:paused;z-index:3}
 @keyframes sway{0%,100%{transform:translateX(-50%) rotate(var(--rot))}50%{transform:translateX(-50%) rotate(calc(var(--rot) * -1 + 1deg))}}
 .photo .peg{position:absolute;top:-30px;left:50%;width:20px;transform:translateX(-50%);filter:drop-shadow(0 3px 2px rgba(0,0,0,.5))}
-.photo .pic{aspect-ratio:4/3;display:grid;place-items:center;background:#1a120d center/cover no-repeat;
-  background-image:radial-gradient(ellipse at 50% 35%,#4a3424,#2a1c13 55%,#160e09);box-shadow:inset 0 0 20px rgba(0,0,0,.6)}
+.photo .pic{aspect-ratio:4/3;display:grid;place-items:center;background:var(--t-1a120d,#1a120d) center/cover no-repeat;
+  background-image:radial-gradient(ellipse at 50% 35%,var(--t-4a3424,#4a3424),var(--t-2a1c13,#2a1c13) 55%,var(--t-160e09,#160e09));box-shadow:inset 0 0 20px rgba(0,0,0,.6)}
 .photo .pic .ph{font-size:34px;opacity:.55}
 .photo .play{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--g-red);box-shadow:var(--bevel),0 0 0 5px rgba(255,255,255,.18)}
 .photo figcaption{text-align:center;margin-top:8px;color:var(--ink)}
