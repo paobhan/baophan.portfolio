@@ -11,6 +11,7 @@ A retro seasonal "menu" portfolio: a 3D menu book on the home page, one page per
 - `css/style.css`, `js/common.js`, `js/menu.js`, `js/dish.js` — look & behaviour
 
 Adding a video: in `js/data.js`, add `{ title, client, year, yt: "YouTubeId", vertical: true/false, breakdown: "YouTubeId or null" }` to a dish's `videos`.
+A `breakdown` (and `showreel`) can also be a file on the site: `{ mp4: "assets/video/name.mp4", poster: "assets/video/name.jpg" }`.
 
 Hosted on GitHub Pages (static, no build step).
 

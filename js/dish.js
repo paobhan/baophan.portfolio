@@ -37,7 +37,7 @@
 
   grid.addEventListener("click", (e) => {
     const w = e.target.closest("[data-i]"), b = e.target.closest("[data-b]");
-    if (b && !b.disabled) { const v = d.videos[+b.dataset.b]; open(v.breakdown, false, `Breakdown · ${t(v.title)}`); return; }
+    if (b && !b.disabled) { const v = d.videos[+b.dataset.b]; const ttl = `Breakdown · ${t(v.title)}`; typeof v.breakdown === "string" ? open(v.breakdown, false, ttl) : open({ ...v.breakdown, title: ttl }, b.closest(".card")?.querySelector(".thumb")); return; }
     if (w && !w.disabled) {
       const v = d.videos[+w.dataset.i];
       open(v, w.closest(".card")?.querySelector(".thumb"));

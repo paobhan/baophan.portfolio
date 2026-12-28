@@ -55,7 +55,9 @@
 
       special:
         `<div class="face back page">${head(u("specialKicker"), u("specialTitle"))}` +
-        `<div class="reel">${S.showreel.yt
+        `<div class="reel">${S.showreel.mp4
+          ? `<button class="reelbtn" data-reel aria-label="Showreel" style="background-image:url('${S.showreel.poster}')"><span class="play"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z" fill="#f4e7c9"/></svg></span></button>`
+          : S.showreel.yt
           ? `<iframe src="https://www.youtube.com/embed/${S.showreel.yt}" title="Showreel" allowfullscreen loading="lazy"></iframe>`
           : `<div style="text-align:center"><div class="play" style="margin:0 auto 10px"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z" fill="#f4e7c9"/></svg></div>${u("reelSoon")}</div>`}</div>` +
         `<div class="ribbon">${u("service")}</div><ul class="facts"><li>${t(S.turnaround)}</li><li>${u("sizes")}</li>` +
@@ -139,6 +141,7 @@
   next.onclick = () => go(cur + 1);
   tabs.addEventListener("click", (e) => { const b = e.target.closest("[data-go]"); if (b) go(+b.dataset.go); });
   addEventListener("keydown", (e) => {
+    if (document.querySelector(".modal.on")) return;   // arrows belong to the video while it is open
     if (e.key === "ArrowRight") go(cur + 1);
     if (e.key === "ArrowLeft") go(cur - 1);
   });
@@ -153,6 +156,7 @@
 
   /* ---------- hover note: chef's pick video slides out beside the page ---------- */
   const openVideo = K.player();
+  book.addEventListener("click", (e) => { const b = e.target.closest("[data-reel]"); if (b) { e.stopPropagation(); openVideo(S.showreel, b); } }, true);
   const note = document.createElement("aside");
   note.className = "chefnote"; note.setAttribute("aria-hidden", "true");
   document.body.appendChild(note);

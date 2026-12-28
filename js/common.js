@@ -97,14 +97,14 @@
 
   function ytThumb(v) {
     if (!v) return "";
-    if (v.thumb) return v.thumb;
+    if (v.thumb || v.poster) return v.thumb || v.poster;
     if (v.gd) return `https://drive.google.com/thumbnail?id=${v.gd}&sz=w800`;
     return v.yt ? `https://i.ytimg.com/vi/${v.yt}/hqdefault.jpg` : "";
   }
-  const playable = (v) => !!(v && (v.yt || v.gd || v.drive));
+  const playable = (v) => !!(v && (v.mp4 || v.yt || v.gd || v.drive));
   const ratio = (v) => (v && (v.vertical ? "9/16" : v.ar)) || "16/9";
 
-  // shared modal player — YouTube or Google Drive; opens with a zoom from `fromEl` if given
+  // shared modal player — self-hosted mp4, YouTube or Google Drive; opens with a zoom from `fromEl` if given
   function player() {
     let modal = document.getElementById("modal");
     if (!modal) {
@@ -114,7 +114,8 @@
       document.body.appendChild(modal);
     }
     const box = modal.querySelector(".box"), lbl = modal.querySelector(".label");
-    const close = () => { modal.classList.remove("on"); box.querySelector("iframe")?.remove(); };
+    const clear = () => box.querySelectorAll("iframe,video").forEach((el) => { if (el.pause) { el.pause(); el.removeAttribute("src"); el.load(); } el.remove(); });
+    const close = () => { modal.classList.remove("on"); clear(); };
     modal.querySelector(".close").onclick = close;
     modal.onclick = (e) => { if (e.target === modal) close(); };
     addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
@@ -123,16 +124,22 @@
       let vid, fromEl = null, label;
       if (typeof v === "string") { vid = { yt: v, vertical: a }; label = b; }
       else { vid = v; fromEl = a && a.getBoundingClientRect ? a : null; label = (window.I18N ? I18N.t(v.title) : v.title); }
-      if (!vid.yt && !vid.gd) { if (vid.drive) window.open(vid.drive, "_blank", "noopener"); return; }
-      box.querySelector("iframe")?.remove();
+      if (!vid.mp4 && !vid.yt && !vid.gd) { if (vid.drive) window.open(vid.drive, "_blank", "noopener"); return; }
+      clear();
       const r = ratio(vid), [rw, rh] = r.split("/").map(Number);
       box.classList.toggle("v", rw < rh);
       box.style.setProperty("--ar", r);
-      const f = document.createElement("iframe");
-      f.src = vid.yt ? `https://www.youtube.com/embed/${vid.yt}?autoplay=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}` : `https://drive.google.com/file/d/${vid.gd}/preview`;
-      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-      f.allowFullscreen = true;
-      if (vid.yt) {   // start YouTube at a gentle volume (25%) instead of 100%
+      const f = document.createElement(vid.mp4 ? "video" : "iframe");
+      if (vid.mp4) {
+        f.controls = true; f.autoplay = true; f.playsInline = true; f.preload = "auto"; f.volume = 0.4;
+        if (vid.poster) f.poster = vid.poster;
+        f.src = vid.mp4;
+      } else {
+        f.src = vid.yt ? `https://www.youtube.com/embed/${vid.yt}?autoplay=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}` : `https://drive.google.com/file/d/${vid.gd}/preview`;
+        f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+        f.allowFullscreen = true;
+      }
+      if (vid.yt && !vid.mp4) {   // start YouTube at a gentle volume (25%) instead of 100%
         const send = (func, args) => f.contentWindow && f.contentWindow.postMessage(JSON.stringify({ event: "command", func, args: args || [] }), "*");
         f.addEventListener("load", () => { send("addEventListener", ["onReady"]); [300, 900, 1800, 3000].forEach((ms) => setTimeout(() => send("setVolume", [25]), ms)); });
       }
