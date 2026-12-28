@@ -24,7 +24,7 @@
       const th = K.ytThumb(v), has = K.playable(v), r = ((i * 37) % 5) - 2;
       return `<article class="card" style="--r:${r}deg">` +
         `<div class="thumb ${v.vertical || /^(4\/5|1\/1|3\/4)$/.test(v.ar || "") ? "v" : ""}" data-i="${i}" style="${th ? `background-image:url('${th}')` : ""}">` +
-        (has ? play : `<div class="soon">🎄<br>${u("soon")}</div>`) + `</div>` +
+        (has ? play : `<div class="soon">${window.THEME ? THEME.emoji : "🎄"}<br>${u("soon")}</div>`) + `</div>` +
         `<h3>${t(v.title)}</h3><div class="who">${v.client} · ${v.year}</div>` +
         `<div class="acts"><button class="btn red" data-i="${i}" ${has ? "" : "disabled"}>${u("watch")}</button>` +
         `<button class="btn green" data-b="${i}" ${v.breakdown ? "" : "disabled"} title="${v.breakdown ? u("seeHow") : u("bdSoon")}">${u("breakdown")}</button></div></article>`;
