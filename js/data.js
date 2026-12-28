@@ -59,7 +59,8 @@ window.SITE = {
     { id: "upwork",   label: "Upwork",   value: "Top Rated · Thai Bao P.",   href: "https://www.upwork.com/freelancers/~01620cf0ac615ef7c3" }
   ],
 
-  showreel: { yt: null },  /* PLACEHOLDER: put your showreel YouTube id */
+  /* self-hosted mp4. To switch to YouTube later: showreel: { yt: "YouTubeId" } */
+  showreel: { title: "Showreel 2027", mp4: "assets/video/showreel-2027.mp4", poster: "assets/video/showreel-2027.jpg" },
 
   /* ---------- MAIN COURSES (starting prices) ---------- */
   dishes: [
@@ -87,19 +88,17 @@ window.SITE = {
               vi: "Gói UA hằng tháng cho game mobile: hook, gameplay giả lập, animate nhân vật và hiệu ứng." },
       tags: ["UA", "CPI", "Spine 2D"],
       videos: [
-        { title: "Match Star 3D — Lost Island", client: "7Swords Studio", year: 2025, yt: "MsH_LPfFQII", breakdown: null },
+        { title: "Match Star 3D — Lost Island", client: "7Swords Studio", year: 2025, yt: "MsH_LPfFQII", breakdown: { mp4: "assets/video/breakdown-lost-island.mp4", poster: "assets/video/breakdown-lost-island.jpg" } },
         { title: "Goods Mansion — Ad #8", client: "7Swords Studio", year: 2025, yt: "1p-kqajYlFI", vertical: true, breakdown: null },
         { title: "Goods Mansion — Promo", client: "7Swords Studio", year: 2025, yt: "alt_LdofKxU", vertical: true, breakdown: null },
         { title: "Match Star 3D — Werewolf", client: "7Swords Studio", year: 2025, gd: "1XOTp9-FJiTSms-CqCciUVtaKTN6V8ZUA", thumb: "assets/thumbs/ms3d-werewolf.jpg", vertical: true, breakdown: null },
         { title: "Match Star 3D — Detective", client: "7Swords Studio", year: 2025, yt: "MW4y34fnB1Y", breakdown: null },
-        { title: "Match Star 3D — Crime Scene", client: "7Swords Studio", year: 2025, yt: "gGGIISiy4ts", breakdown: null },
+        { title: "Match Star 3D — Crime Scene", client: "7Swords Studio", year: 2025, yt: "gGGIISiy4ts", breakdown: { mp4: "assets/video/breakdown-crime-scene.mp4", poster: "assets/video/breakdown-crime-scene.jpg" } },
         { title: "Match Star 3D — Wake Up", client: "7Swords Studio", year: 2025, yt: "n275eeQJPBo", breakdown: null },
-        { title: "Match Star 3D — Sad Birthday", client: "7Swords Studio", year: 2025, yt: "u6uotyVR8KA", vertical: true, breakdown: null },
+        { title: "Match Star 3D — Sad Birthday", client: "7Swords Studio", year: 2025, yt: "u6uotyVR8KA", vertical: true, breakdown: { mp4: "assets/video/breakdown-sad-birthday.mp4", poster: "assets/video/breakdown-sad-birthday.jpg" } },
         { title: "Train Blast — CPI win (9:16)", client: "7Swords Studio", year: 2024, gd: "1NsHog8fAv9EoGRAfxF6DXKxoihIQIisL", vertical: true, breakdown: null },
         { title: "Train Blast — CPI win (4:5)", client: "7Swords Studio", year: 2024, gd: "1EM5_pc2hvhE40dBjDW-xEzRgDqBYH2-6", ar: "4/5", breakdown: null },
-        { title: "Train Blast — CPI win (1:1)", client: "7Swords Studio", year: 2024, gd: "1mvfdmNejjt6KD_H2iecA0ggQVxpsaXyW", ar: "1/1", breakdown: null },
-        { title: "Match Star 3D — Video 2", client: "7Swords Studio", year: 2025, yt: null, breakdown: null }, /* PLACEHOLDER + breakdown */
-        { title: "Match Star 3D — Video 8", client: "7Swords Studio", year: 2025, yt: null, breakdown: null } /* PLACEHOLDER + breakdown */
+        { title: "Train Blast — CPI win (1:1)", client: "7Swords Studio", year: 2024, gd: "1mvfdmNejjt6KD_H2iecA0ggQVxpsaXyW", ar: "1/1", breakdown: null }
       ]
     },
     {
