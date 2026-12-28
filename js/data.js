@@ -259,7 +259,7 @@ window.SITE = {
     { q: { en: "Do you take small test orders?", vi: "Có nhận đơn test nhỏ không?" }, a: { en: "Yes — paid tests are welcome so you can taste the work first.", vi: "Có — mình nhận test có trả phí để bạn thử trước." } },
     { q: { en: "Which time zone are you in?", vi: "Bạn ở múi giờ nào?" }, a: { en: "GMT+7. I work while you sleep, so drafts land in your inbox by morning.", vi: "GMT+7. Mình làm trong lúc bạn ngủ, sáng ra là có bản nháp." } },
     { q: { en: "How do I pay?", vi: "Thanh toán thế nào?" }, a: { en: "Through Upwork for full payment protection, or bank transfer for local clients.", vi: "Qua Upwork để được bảo vệ thanh toán, hoặc chuyển khoản với khách trong nước." } },
-    { q: { en: "How many revisions?", vi: "Được sửa mấy lần?" }, a: { en: "Two rounds are included in every dish. More are available as a side.", vi: "Mỗi món có sẵn 2 lượt sửa. Muốn thêm thì gọi món phụ." } }
+    { q: { en: "How many revisions?", vi: "Được sửa mấy lần?" }, a: { en: "Two rounds are included in every dish. Need more? Just ask and I'll quote it.", vi: "Mỗi món có sẵn 2 lượt sửa. Muốn thêm thì cứ nhắn mình báo giá." } }
   ],
 
   /* ---------- LIBRARY: your favourite pieces, hung on the line ---------- */

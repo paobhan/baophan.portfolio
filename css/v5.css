@@ -129,3 +129,8 @@ a.price-tag:hover{transform:rotate(0) scale(1.05);filter:brightness(1.12)}
 .reel .reelbtn{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0 5% 5% 0;cursor:pointer;display:grid;place-items:end;background:#120d1f center/cover no-repeat}
 .reel .reelbtn .play{width:46px;height:46px;transition:transform .2s}
 .reel .reelbtn:hover .play,.reel .reelbtn:focus-visible .play{transform:scale(1.12)}
+
+/* the leaf and its hidden side lie in the same 3D plane as the visible page and used to steal clicks from it */
+.leaf{pointer-events:none}
+.leaf:not(.flipped)>.front,.leaf.flipped>.back{pointer-events:auto}
+.leaf.flipped>.front,.leaf.flipped>.front *,.leaf:not(.flipped)>.back,.leaf:not(.flipped)>.back *{pointer-events:none!important}
